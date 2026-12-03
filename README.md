@@ -4,6 +4,10 @@ A free tool for Minneapolis homeowners: look up a house and see how the city's a
 
 **Live site:** https://kennedyjohnson.github.io/twin-cities-property-assessment/ (Minneapolis single-family homes, 2026 assessment)
 
+A quick look at the live site. Click it for the full-quality video.
+
+[![Looking up a Minneapolis house and comparing the city's value with similar nearby sales](media/demo.gif)](media/demo.mp4)
+
 ## What it shows
 
 - **The comparison:** the city's value next to time-adjusted prices of similar nearby sales (close in location, house size, age and lot size), in plain language: *about the same*, *on the high side*, *on the low side*, or *mixed*.
