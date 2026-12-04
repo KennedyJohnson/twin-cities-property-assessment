@@ -1,31 +1,31 @@
 {
  "assessment_year": 2026,
  "value_date": "2026-01-01",
- "built": "2026-11-03",
+ "built": "2026-12-04",
  "parcels": 74614,
- "with_context": 73727,
- "training_sales": 13530,
- "estimate_month": "2026-11",
+ "with_context": 73724,
+ "training_sales": 13395,
+ "estimate_month": "2026-12",
  "backtest": {
   "2025": {
-   "train_sales": 15180,
-   "test_sales": 1992,
-   "model_median_abs_pct_error": 0.09272916557144378,
-   "model_median_ratio": 0.959343190448406,
-   "assessor_median_ratio": 0.8953682437605268,
-   "assessor_median_abs_pct_error": 0.1358370204696845,
-   "interval_coverage": 0.9016064257028112,
-   "likely_range_coverage": 0.5070281124497992
+   "train_sales": 15104,
+   "test_sales": 1986,
+   "model_median_abs_pct_error": 0.089807031604966,
+   "model_median_ratio": 0.9595356250631542,
+   "assessor_median_ratio": 0.8947159090909091,
+   "assessor_median_abs_pct_error": 0.1359652470871836,
+   "interval_coverage": 0.8932527693856999,
+   "likely_range_coverage": 0.49748237663645517
   },
   "2026": {
-   "train_sales": 14573,
-   "test_sales": 1947,
-   "model_median_abs_pct_error": 0.09565062911402467,
-   "model_median_ratio": 0.9975232806434321,
-   "assessor_median_ratio": 0.926046511627907,
-   "assessor_median_abs_pct_error": 0.12060000000000004,
-   "interval_coverage": 0.8936825885978429,
-   "likely_range_coverage": 0.5187467899332306
+   "train_sales": 14506,
+   "test_sales": 2058,
+   "model_median_abs_pct_error": 0.09219910927390279,
+   "model_median_ratio": 0.9993855913391303,
+   "assessor_median_ratio": 0.926066734074823,
+   "assessor_median_abs_pct_error": 0.11910611735330834,
+   "interval_coverage": 0.8979591836734694,
+   "likely_range_coverage": 0.5213799805636541
   }
  },
  "flag_backtest": {
@@ -33,192 +33,192 @@
    "model_margin": 0.0,
    "comp_margin": 0.1,
    "min_comps": 5,
-   "flagged_share_all_parcels": 0.007862730390055722,
-   "not_enough_data_share": 0.2012430347192456,
-   "flagged_test_sales": 13,
-   "flagged_sold_at_or_above_assessed": 0.3076923076923077,
-   "flagged_median_sale_to_assessed": 0.9013698630136986,
-   "in_line_sold_below_90pct_of_assessed": 0.09860788863109049
+   "flagged_share_all_parcels": 0.00941652378911273,
+   "not_enough_data_share": 0.20176543077582512,
+   "flagged_test_sales": 12,
+   "flagged_sold_at_or_above_assessed": 0.16666666666666666,
+   "flagged_median_sale_to_assessed": 0.898483051249551,
+   "in_line_sold_below_90pct_of_assessed": 0.09709302325581395
   },
   "2026": {
    "model_margin": 0.0,
    "comp_margin": 0.1,
    "min_comps": 5,
-   "flagged_share_all_parcels": 0.0067815691425201705,
-   "not_enough_data_share": 0.1996140134559198,
-   "flagged_test_sales": 4,
-   "flagged_sold_at_or_above_assessed": 0.25,
-   "flagged_median_sale_to_assessed": 0.8412571884074475,
-   "in_line_sold_below_90pct_of_assessed": 0.14385964912280702
+   "flagged_share_all_parcels": 0.006593936794703407,
+   "not_enough_data_share": 0.19957380652424478,
+   "flagged_test_sales": 6,
+   "flagged_sold_at_or_above_assessed": 0.3333333333333333,
+   "flagged_median_sale_to_assessed": 0.842908052239892,
+   "in_line_sold_below_90pct_of_assessed": 0.13656387665198239
   }
  },
  "fairness": {
   "overall": {
-   "n": 1795,
-   "median_ratio": 0.919,
+   "n": 2003,
+   "median_ratio": 0.921,
    "cod": 11.4,
    "prd": 1.01,
-   "share_over_110": 0.1
+   "share_over_110": 0.099
   },
-  "trimmed": 152,
+  "trimmed": 173,
   "by_price_decile": [
    {
-    "n": 184,
+    "n": 201,
     "median_ratio": 0.92,
-    "cod": 16.6,
+    "cod": 16.2,
     "prd": 1.005,
-    "share_over_110": 0.245,
-    "price_min": 100000,
-    "price_max": 225000
-   },
-   {
-    "n": 175,
-    "median_ratio": 0.942,
-    "cod": 14.0,
-    "prd": 1.001,
-    "share_over_110": 0.171,
-    "price_min": 225400,
-    "price_max": 267000
-   },
-   {
-    "n": 185,
-    "median_ratio": 0.943,
-    "cod": 11.5,
-    "prd": 1.0,
-    "share_over_110": 0.141,
-    "price_min": 267500,
-    "price_max": 300000
-   },
-   {
-    "n": 186,
-    "median_ratio": 0.957,
-    "cod": 10.8,
-    "prd": 1.0,
-    "share_over_110": 0.129,
-    "price_min": 301000,
-    "price_max": 330000
-   },
-   {
-    "n": 170,
-    "median_ratio": 0.937,
-    "cod": 10.4,
-    "prd": 1.0,
-    "share_over_110": 0.106,
-    "price_min": 331000,
-    "price_max": 362500
+    "share_over_110": 0.229,
+    "price_min": 99900,
+    "price_max": 224000
    },
    {
     "n": 200,
-    "median_ratio": 0.901,
-    "cod": 9.0,
-    "prd": 1.0,
-    "share_over_110": 0.045,
-    "price_min": 363000,
-    "price_max": 400000
+    "median_ratio": 0.952,
+    "cod": 14.0,
+    "prd": 1.001,
+    "share_over_110": 0.185,
+    "price_min": 224900,
+    "price_max": 264000
    },
    {
-    "n": 166,
-    "median_ratio": 0.929,
-    "cod": 10.0,
+    "n": 216,
+    "median_ratio": 0.955,
+    "cod": 11.5,
     "prd": 1.0,
-    "share_over_110": 0.078,
-    "price_min": 400500,
-    "price_max": 440000
+    "share_over_110": 0.13,
+    "price_min": 264999,
+    "price_max": 300000
    },
    {
-    "n": 173,
-    "median_ratio": 0.88,
+    "n": 185,
+    "median_ratio": 0.956,
+    "cod": 10.3,
+    "prd": 1.0,
+    "share_over_110": 0.103,
+    "price_min": 301000,
+    "price_max": 329900
+   },
+   {
+    "n": 201,
+    "median_ratio": 0.94,
     "cod": 10.4,
     "prd": 1.0,
-    "share_over_110": 0.012,
-    "price_min": 441000,
+    "share_over_110": 0.124,
+    "price_min": 330000,
+    "price_max": 360000
+   },
+   {
+    "n": 202,
+    "median_ratio": 0.908,
+    "cod": 9.1,
+    "prd": 1.0,
+    "share_over_110": 0.05,
+    "price_min": 360500,
+    "price_max": 399000
+   },
+   {
+    "n": 197,
+    "median_ratio": 0.925,
+    "cod": 10.0,
+    "prd": 1.0,
+    "share_over_110": 0.081,
+    "price_min": 399900,
+    "price_max": 439900
+   },
+   {
+    "n": 206,
+    "median_ratio": 0.876,
+    "cod": 10.7,
+    "prd": 1.0,
+    "share_over_110": 0.015,
+    "price_min": 440000,
     "price_max": 510000
    },
    {
-    "n": 184,
-    "median_ratio": 0.894,
+    "n": 194,
+    "median_ratio": 0.898,
     "cod": 9.2,
     "prd": 1.0,
-    "share_over_110": 0.022,
+    "share_over_110": 0.031,
     "price_min": 512000,
-    "price_max": 650000
+    "price_max": 647500
    },
    {
-    "n": 172,
-    "median_ratio": 0.888,
+    "n": 201,
+    "median_ratio": 0.887,
     "cod": 9.6,
     "prd": 0.996,
-    "share_over_110": 0.047,
-    "price_min": 651000,
+    "share_over_110": 0.045,
+    "price_min": 650000,
     "price_max": 2400000
    }
   ],
   "by_community": {
    "CAMDEN": {
-    "n": 301,
-    "median_ratio": 0.898,
-    "cod": 12.3,
-    "prd": 1.005,
-    "share_over_110": 0.09
+    "n": 325,
+    "median_ratio": 0.895,
+    "cod": 12.4,
+    "prd": 1.003,
+    "share_over_110": 0.086
    },
    "LONGFELLOW": {
-    "n": 165,
-    "median_ratio": 0.901,
-    "cod": 11.7,
-    "prd": 1.026,
-    "share_over_110": 0.103
+    "n": 186,
+    "median_ratio": 0.902,
+    "cod": 11.6,
+    "prd": 1.025,
+    "share_over_110": 0.097
    },
    "NEAR NORTH": {
-    "n": 133,
-    "median_ratio": 0.922,
-    "cod": 16.5,
-    "prd": 1.003,
-    "share_over_110": 0.211
+    "n": 156,
+    "median_ratio": 0.948,
+    "cod": 15.9,
+    "prd": 1.004,
+    "share_over_110": 0.218
    },
    "NOKOMIS": {
-    "n": 350,
-    "median_ratio": 0.92,
-    "cod": 10.3,
+    "n": 376,
+    "median_ratio": 0.919,
+    "cod": 10.2,
     "prd": 1.013,
-    "share_over_110": 0.063
+    "share_over_110": 0.059
    },
    "NORTHEAST": {
-    "n": 215,
-    "median_ratio": 0.916,
-    "cod": 10.3,
-    "prd": 1.013,
-    "share_over_110": 0.084
-   },
-   "POWDERHORN": {
-    "n": 196,
-    "median_ratio": 0.935,
-    "cod": 11.8,
+    "n": 246,
+    "median_ratio": 0.917,
+    "cod": 10.6,
     "prd": 1.012,
-    "share_over_110": 0.102
-   },
-   "SOUTHWEST": {
-    "n": 282,
-    "median_ratio": 0.926,
-    "cod": 9.9,
-    "prd": 1.021,
     "share_over_110": 0.089
    },
+   "POWDERHORN": {
+    "n": 227,
+    "median_ratio": 0.933,
+    "cod": 11.6,
+    "prd": 1.011,
+    "share_over_110": 0.101
+   },
+   "SOUTHWEST": {
+    "n": 317,
+    "median_ratio": 0.926,
+    "cod": 10.0,
+    "prd": 1.021,
+    "share_over_110": 0.091
+   },
    "UNIVERSITY": {
-    "n": 37,
-    "median_ratio": 0.939,
-    "cod": 12.0,
-    "prd": 1.005,
-    "share_over_110": 0.135
+    "n": 42,
+    "median_ratio": 0.908,
+    "cod": 12.7,
+    "prd": 1.008,
+    "share_over_110": 0.119
    },
    "UPTOWN": {
-    "n": 96,
-    "median_ratio": 0.935,
-    "cod": 10.2,
+    "n": 105,
+    "median_ratio": 0.937,
+    "cod": 9.9,
     "prd": 1.003,
-    "share_over_110": 0.125
+    "share_over_110": 0.124
    }
   }
  },
  "live": [],
- "fairness_window": "sales Jan 2026\u2013Sep 2026"
+ "fairness_window": "sales Jan 2026\u2013Oct 2026"
 }
