@@ -32,7 +32,6 @@ from years import local_assessment_year
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 
-ALPHA = 0.10          # wide range: 90% prediction interval (used for flags)
 ALPHAS = (0.10, 0.50)  # wide (90%) and likely (50%) ranges
 WIDE_MARGIN_SCALE = 1.15  # widens only the 90% margin; prices rising faster than the trend left 2025 at ~88% coverage
 MIN_COMPS = 5
@@ -337,8 +336,7 @@ def predict(models, df, when=None):
 def market_index(sales):
     """Monthly citywide median price-per-sqft index, used to time-adjust comps."""
     s = sales.assign(m=sales.SALE_DATE.dt.to_period("M"), ppsf=sales.SALE_PRICE / sales.ABOVEGROUNDAREA)
-    idx = s.groupby("m").ppsf.median().rolling(3, center=True, min_periods=1).median()
-    return idx
+    return s.groupby("m").ppsf.median().rolling(3, center=True, min_periods=1).median()
 
 
 def comps(parcels, sales, value_date):

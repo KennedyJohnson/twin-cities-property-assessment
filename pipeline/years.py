@@ -6,7 +6,7 @@ import requests
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 ASMT_URL = "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Assessing_Department_Parcel_Data_{year}/FeatureServer/0"
-SNAPSHOT_URL = "https://arcgis.metc.state.mn.us/data1/rest/services/parcels/Parcel_Points_{year}/FeatureServer/3"
+SNAPSHOT_URL = "https://arcgis.metc.state.mn.us/data1/rest/services/parcels/Parcel_Points_{year}/FeatureServer/3"  # layer 3 = Hennepin
 
 
 def _exists(url):
