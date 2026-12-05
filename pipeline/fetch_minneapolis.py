@@ -12,9 +12,8 @@ import sys
 from pathlib import Path
 
 from arcgis import fetch_layer
-from years import published_assessment_year
+from years import ASMT_URL, published_assessment_year
 
-URL = "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Assessing_Department_Parcel_Data_{year}/FeatureServer/0"
 OUT = Path(__file__).resolve().parent.parent / "data"
 FIELDS = [
     "ObjectId", "ASMTYEAR", "HOUSE_NO", "ADRSTR", "UNITNO", "ZIP1", "ADDRESSFORMATTED", "NEIGHBORHOOD", "COMMUNITY",
@@ -28,7 +27,7 @@ if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     latest = published_assessment_year()
     for year in sys.argv[1:] or [latest - 1, latest]:
-        df = fetch_layer(URL.format(year=year), "PROPERTYTYPE = 'RESIDENTIAL 1 UNIT'", FIELDS)
+        df = fetch_layer(ASMT_URL.format(year=year), "PROPERTYTYPE = 'RESIDENTIAL 1 UNIT'", FIELDS)
         path = OUT / f"minneapolis_{year}.csv.gz"
         df.to_csv(path, index=False)
         print(f"{year}: {len(df)} rows -> {path}")

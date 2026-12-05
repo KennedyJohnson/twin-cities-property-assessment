@@ -88,4 +88,5 @@
   $("near-chips").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-q]"); if (b) pick(b.dataset.q);
   });
+  $("try-example").addEventListener("click", function (e) { pick(e.currentTarget.dataset.q); });
 })();

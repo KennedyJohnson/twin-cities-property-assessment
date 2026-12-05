@@ -7,7 +7,6 @@
   let index = null, keys = [], summary = null;
   const zipCache = {};
 
-
   const ABBR = { STREET: "ST", AVENUE: "AVE", ROAD: "RD", PLACE: "PL", TERRACE: "TER", BOULEVARD: "BLVD", DRIVE: "DR", LANE: "LN",
     PARKWAY: "PKWY", NORTHEAST: "NE", NORTHWEST: "NW", SOUTHEAST: "SE", SOUTHWEST: "SW", NORTH: "N", SOUTH: "S", EAST: "E", WEST: "W" };
   const norm = (s) => s.toUpperCase().replace(/[.,#]/g, " ").replace(/\b[A-Z]+\b/g, (w) => ABBR[w] || w)
@@ -203,7 +202,6 @@
   // ---- citywide + methods ----
   fetch("data/summary.json").then((r) => r.json()).then((s) => {
     summary = s;
-    if ($("year")) $("year").textContent = s.assessment_year;
     // Data refreshes monthly; warn if the refresh job has stopped.
     if ((Date.now() - new Date(s.built)) / 86400000 > 60) {
       const b = document.createElement("div");
