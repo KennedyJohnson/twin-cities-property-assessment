@@ -125,14 +125,6 @@ footer .byline { font-family: var(--type); font-weight: 700; color: var(--ink); 
   </footer>
 </main>
 <script src="app.js"></script>
-<script>
-document.getElementById("try-example").addEventListener("click", function (e) {
-  var q = document.getElementById("q");
-  q.value = e.currentTarget.dataset.q;
-  q.dispatchEvent(new Event("input"));
-  setTimeout(function () { var b = document.querySelector("#suggest button"); if (b) b.click(); }, 50);
-});
-</script>
 <script src="nearby.js"></script>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3d8de94c97044ab3a52df3918fc58f61"}'></script><!-- End Cloudflare Web Analytics -->
