@@ -5,6 +5,10 @@
   const pct = (v, d = 0) => (v * 100).toFixed(d) + "%";
   const NS = "http://www.w3.org/2000/svg";
   let index = null, keys = [], summary = null;
+  // A whole ZIP is several megabytes of homes, and a lookup needs one of them: build_site.py splits
+  // each ZIP into SHARDS files by an address checksum, and this is the same checksum.
+  const SHARDS = 16;
+  const shardOf = (addr) => { let s = 0; for (let i = 0; i < addr.length; i++) s += addr.charCodeAt(i); return s % SHARDS; };
   const zipCache = {};
 
   const ABBR = { STREET: "ST", AVENUE: "AVE", ROAD: "RD", PLACE: "PL", TERRACE: "TER", BOULEVARD: "BLVD", DRIVE: "DR", LANE: "LN",
@@ -75,15 +79,16 @@
   });
   document.addEventListener("click", (e) => { if (!e.target.closest(".search")) $("suggest").hidden = true; });
 
-  // Only the latest pick may render (a slow zip file for an earlier pick must not replace it).
+  // Only the latest pick may render (a slow slice file for an earlier pick must not replace it).
   let pickSeq = 0;
   async function choose(addr) {
     const pick = ++pickSeq;
     $("suggest").hidden = true;
     $("q").value = title(addr);
     const zc = index[addr];
+    const slice = `${zc}/${shardOf(addr)}`;
     try {
-      if (!zipCache[zc]) zipCache[zc] = await getJSON(`data/zip/${zc}.json`);
+      if (!zipCache[slice]) zipCache[slice] = await getJSON(`data/zip/${slice}.json`);
     } catch (err) {
       console.error(err);
       if (pick !== pickSeq) return;
@@ -91,7 +96,7 @@
       return;
     }
     if (pick !== pickSeq) return;
-    render(zipCache[zc][addr], zc);
+    render(zipCache[slice][addr], zc);
     history.replaceState(null, "", "#" + encodeURIComponent(addr));
   }
 
