@@ -19,7 +19,7 @@ Static site comparing a Minneapolis home's assessed value with comparable sales 
 
 ## Edit together
 - `summary.json` keys used by `site/app.js` (`assessment_year`, `built`, `backtest`, `live`, `fairness`) ↔ `pipeline/build_site.py` / `model.py`.
-- README backtest table ← `site/data/summary.json` `backtest` (the profile/portfolio quote the 2026 numbers).
+- README backtest table ← `site/data/summary.json` `backtest` (the profile/portfolio quote the 2026 numbers). `python scripts/check_docs.py` fails on drift; CI runs it.
 
 ## Notes
 - `live_coverage.py` (called by `build_site.py`) snapshots published estimates to `tracking/` and scores old snapshots against later sales → `summary.live`.
