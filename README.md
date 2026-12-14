@@ -52,6 +52,16 @@ python -m http.server -d ../site 8000
 | [Cook County Assessor's Office open-source model](https://github.com/ccao-data/model-res-avm) | Approach for the price index, nearby-sales features and boosted trees |
 | [IAAO Standard on Ratio Studies](https://www.iaao.org/wp-content/uploads/Standard_on_Ratio_Studies.pdf) | Ratio-study statistics |
 | [Romano, Patterson & Candès (2019)](https://arxiv.org/abs/1905.03222) | Conformalized quantile regression |
+| [Pedregosa et al. (2011)](https://jmlr.org/papers/v12/pedregosa11a.html) | scikit-learn, for the gradient-boosted trees |
+
+## Methods
+
+- **Model:** scikit-learn's `HistGradientBoostingRegressor`, 600 iterations, 31 leaves, on log price with the monthly price index removed ([pipeline/model.py](pipeline/model.py)). The published estimate averages five models (different seeds), each fit with **absolute-error (median) loss**: a renovated or distressed sale sharing a leaf with ordinary homes can't drag the estimate, and median percentage error is what the backtest reports.
+- **Ranges:** quantile-loss models plus split-conformal calibration (CQR, above); the point estimate and the bands are separate fits.
+- **Index:** monthly hedonic index — residual medians from a model that can't see time, smoothed over three months, then projected with trend and seasonality.
+- **Libraries:** pandas and scikit-learn; plain JavaScript in the browser.
+
+**Similar tools:** [Redfin Estimate](https://www.redfin.com/redfin-estimate) and [Hennepin County's property search](https://www.hennepin.us/en/residents/property/property-information-search) (the official value this compares against). Those give a single number; this puts that number next to nearby sales and shows both errors on a backtest.
 
 Property records are public data under the [Minnesota Government Data Practices Act](https://mn.gov/admin/data-practices/data/rules/laws/) (Minn. Stat. ch. 13).
 
