@@ -444,15 +444,27 @@ def score(res, test, **flag_kw):
     }
 
 
+def band_stats(t):
+    """Typical error and range coverage for a group of scored sales."""
+    return {
+        "sales": int(len(t)),
+        "model_median_abs_pct_error": float(np.median(np.abs(t.est / t.later_price - 1))),
+        "model_median_ratio": float(np.median(t.est / t.later_price)),
+        "assessor_median_ratio": float(np.median(t.TOTALVALUE / t.later_price)),
+        "assessor_median_abs_pct_error": float(np.median(np.abs(t.TOTALVALUE / t.later_price - 1))),
+        "interval_coverage": float(((t.later_price >= t.low) & (t.later_price <= t.high)).mean()),
+        "likely_range_coverage": float(((t.later_price >= t.low50) & (t.later_price <= t.high50)).mean()),
+        "median_range_pct": float(np.median(t.high / t.low - 1)),
+    }
+
+
 def accuracy(res, test):
+    tiers = pd.qcut(test.later_price, 5, labels=False)
     return {
         "train_sales": res.attrs["train_sales"], "test_sales": int(len(test)),
-        "model_median_abs_pct_error": float(np.median(np.abs(test.est / test.later_price - 1))),
-        "model_median_ratio": float(np.median(test.est / test.later_price)),
-        "assessor_median_ratio": float(np.median(test.TOTALVALUE / test.later_price)),
-        "assessor_median_abs_pct_error": float(np.median(np.abs(test.TOTALVALUE / test.later_price - 1))),
-        "interval_coverage": float(((test.later_price >= test.low) & (test.later_price <= test.high)).mean()),
-        "likely_range_coverage": float(((test.later_price >= test.low50) & (test.later_price <= test.high50)).mean()),
+        **band_stats(test),
+        # Overall coverage can hide tiers where the ranges are off; report them separately.
+        "by_price_quintile": [band_stats(g) for _, g in test.groupby(tiers)],
     }
 
 
