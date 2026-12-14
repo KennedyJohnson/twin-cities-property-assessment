@@ -22,8 +22,8 @@ Trained only on data before each year's January 2 valuation date, then scored on
 
 | Assessment year | Sales tested | Model's typical error | City's typical error | In the 90% range | In the 50% range |
 |---|---|---|---|---|---|
-| 2025 | 1,992 | 9.3% | 13.6% | 90.2% | 51% |
-| 2026 | 1,947 | 9.6% | 12.1% | 89.4% | 52% |
+| 2025 | 1,986 | 9.0% | 13.6% | 89.3% | 49.7% |
+| 2026 | 2,058 | 9.2% | 11.9% | 89.8% | 52.1% |
 
 ## Run it
 
