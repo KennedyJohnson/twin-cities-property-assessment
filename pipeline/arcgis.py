@@ -19,6 +19,8 @@ def fetch_layer(layer_url, where, fields, page=1000):
                 data = resp.json()
                 if "error" in data:
                     raise RuntimeError(data["error"])
+                if "features" not in data:
+                    raise RuntimeError(f"{layer_url}: response has no 'features' field (layer moved or query rejected)")
                 break
             except Exception:
                 if attempt == 4:

@@ -16,6 +16,7 @@ from pathlib import Path
 
 import pandas as pd
 
+import validate
 from arcgis import fetch_layer
 from years import SNAPSHOT_URL, snapshot_years
 
@@ -31,4 +32,5 @@ if __name__ == "__main__":
     hist["SALE_DATE"] = pd.to_datetime(hist.SALE_DATE, unit="ms", errors="coerce")
     hist = hist.drop_duplicates(["COUNTY_PIN", "SALE_DATE", "SALE_VALUE"]).drop(columns="OBJECTID")
     hist.to_csv(OUT / "sale_history.csv.gz", index=False)
+    validate.check_csv(OUT / "sale_history.csv.gz", "sale_history")
     print(f"{len(hist)} distinct sales, {hist.COUNTY_PIN.nunique()} parcels -> {OUT / 'sale_history.csv.gz'}")

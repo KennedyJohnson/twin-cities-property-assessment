@@ -14,6 +14,7 @@ from pathlib import Path
 
 import pandas as pd
 
+import validate
 from arcgis import fetch_layer
 
 URL = "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/CCS_Permits/FeatureServer/0"
@@ -28,4 +29,5 @@ if __name__ == "__main__":
         df[c] = pd.to_datetime(df[c], unit="ms", errors="coerce")
     OUT.mkdir(exist_ok=True)
     df.to_csv(OUT / "permits_sfd.csv.gz", index=False)
+    validate.check_csv(OUT / "permits_sfd.csv.gz", "permits")
     print(f"{len(df)} permits -> {OUT / 'permits_sfd.csv.gz'}")

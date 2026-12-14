@@ -27,6 +27,7 @@ import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.neighbors import BallTree
 
+import validate
 from years import local_assessment_year
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -469,6 +470,7 @@ def accuracy(res, test):
 
 
 if __name__ == "__main__":
+    validate.check_inputs(DATA)
     grid = [dict(model_margin=mm, comp_margin=cm, min_comps=mc)
             for mm in (0.0, 0.05, 0.10) for cm in (0.10, 0.15, 0.20) for mc in (5, 8)]
     report = {}
@@ -478,4 +480,6 @@ if __name__ == "__main__":
         res, test = backtest_frame(year, county_file)
         report[year] = {"accuracy": accuracy(res, test), "grid": [{**g, **score(res, test, **g)} for g in grid]}
     print(json.dumps(report, indent=1))
-    (DATA / "backtest.json").write_text(json.dumps(report, indent=1))
+    tmp = DATA / "backtest.json.tmp"
+    tmp.write_text(json.dumps(report, indent=1))
+    tmp.replace(DATA / "backtest.json")

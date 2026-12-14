@@ -11,6 +11,7 @@ Usage: python pipeline/fetch_minneapolis.py [year ...]  (default: newest publish
 import sys
 from pathlib import Path
 
+import validate
 from arcgis import fetch_layer
 from years import ASMT_URL, published_assessment_year
 
@@ -30,4 +31,5 @@ if __name__ == "__main__":
         df = fetch_layer(ASMT_URL.format(year=year), "PROPERTYTYPE = 'RESIDENTIAL 1 UNIT'", FIELDS)
         path = OUT / f"minneapolis_{year}.csv.gz"
         df.to_csv(path, index=False)
+        validate.check_csv(path, "minneapolis")
         print(f"{year}: {len(df)} rows -> {path}")

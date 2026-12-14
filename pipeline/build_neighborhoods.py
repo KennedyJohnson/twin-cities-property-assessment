@@ -22,9 +22,9 @@ ALIASES = {
 }
 
 
-def main():
+def main(site: Path = OUT) -> None:
     groups = defaultdict(list)
-    for f in sorted((OUT / "zip").glob("*.json")):
+    for f in sorted((site / "zip").glob("*/*.json")):
         for h in json.loads(f.read_text(encoding="utf-8")).values():
             if h.get("nb"):
                 groups[ALIASES.get(h["nb"], h["nb"])].append(h)
@@ -42,9 +42,9 @@ def main():
             "share_high": round(high / len(ok), 3),
             "share_low": round(low / len(ok), 3),
         }
-    summary = json.loads((OUT / "summary.json").read_text(encoding="utf-8"))
+    summary = json.loads((site / "summary.json").read_text(encoding="utf-8"))
     doc = {"built": summary["built"], "assessment_year": summary["assessment_year"], "neighborhoods": out}
-    (OUT / "neighborhoods.json").write_text(json.dumps(doc, indent=1), encoding="utf-8")
+    (site / "neighborhoods.json").write_text(json.dumps(doc, indent=1), encoding="utf-8")
     print(f"{len(out)} neighborhoods")
 
 

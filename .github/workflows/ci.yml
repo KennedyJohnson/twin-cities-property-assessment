@@ -1,0 +1,37 @@
+name: CI
+
+# Runs on every change and weekly with no new data, so a dependency break or an ArcGIS field change
+# is caught without waiting for the monthly refresh.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 8 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+          cache: pip
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - run: pip install -r requirements.lock.txt
+      - run: python -m py_compile pipeline/*.py scripts/*.py
+      - name: Schema checks (downloads, exported site data)
+        working-directory: pipeline
+        run: python -m unittest test_validate -v
+      - name: Check the committed site data
+        run: python pipeline/validate.py site/data
+      - name: Browser JS syntax
+        run: for f in site/*.js; do node --check "$f"; done
+      - name: README table matches summary.json
+        run: python scripts/check_docs.py
