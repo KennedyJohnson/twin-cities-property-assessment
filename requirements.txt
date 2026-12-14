@@ -2,4 +2,4 @@
 # requirements.lock.txt is the full resolved environment (including transitives) for reference.
 pandas==3.1.0
 requests==2.34.2
-scikit-learn==1.9.1
+scikit-learn==1.10.0
