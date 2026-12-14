@@ -14,6 +14,7 @@ from pathlib import Path
 
 import pandas as pd
 
+import validate
 from arcgis import fetch_layer
 
 BASE = "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/{name}/FeatureServer/0"
@@ -26,10 +27,12 @@ if __name__ == "__main__":
                         "Inspection_Type", "Completed_Date"], page=2000)
     insp["Completed_Date"] = pd.to_datetime(insp.Completed_Date, unit="ms", errors="coerce")
     insp.to_csv(OUT / "inspections.csv.gz", index=False)
+    validate.check_csv(OUT / "inspections.csv.gz", "inspections")
     print(f"{len(insp)} inspections")
 
     rent = fetch_layer(BASE.format(name="Active_Rental_Licenses"), "1=1",
                        ["OBJECTID", "apn", "category", "tier", "status", "issueDate", "licensedUnits"], page=2000)
     rent["issueDate"] = pd.to_datetime(rent.issueDate, unit="ms", errors="coerce")
     rent.to_csv(OUT / "rental_licenses.csv.gz", index=False)
+    validate.check_csv(OUT / "rental_licenses.csv.gz", "rental")
     print(f"{len(rent)} rental licenses")

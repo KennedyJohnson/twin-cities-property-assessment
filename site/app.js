@@ -96,7 +96,12 @@
       return;
     }
     if (pick !== pickSeq) return;
-    render(zipCache[slice][addr], zc);
+    const h = zipCache[slice][addr];
+    if (!h) {
+      $("result").innerHTML = `<div class="card"><p>This home isn't in the published data any more; the site may have been updated. Reload and search again.</p></div>`;
+      return;
+    }
+    render(h, zc);
     history.replaceState(null, "", "#" + encodeURIComponent(addr));
   }
 
@@ -207,7 +212,13 @@
   }
 
   // ---- citywide + methods ----
-  fetch("data/summary.json").then((r) => r.json()).then((s) => {
+  // Optional: when the data was last published, shown if summary.json can't be loaded.
+  let stamp = null;
+  fetch("data/last_updated.json").then((r) => (r.ok ? r.json() : null)).then((s) => { stamp = s; }).catch(() => {});
+  fetch("data/summary.json").then((r) => {
+    if (!r.ok) throw new Error(`data/summary.json: HTTP ${r.status}`);
+    return r.json();
+  }).then((s) => {
     summary = s;
     // Data refreshes monthly; warn if the refresh job has stopped.
     if ((Date.now() - new Date(s.built)) / 86400000 > 60) {
@@ -289,5 +300,12 @@
         else { $("q").value = hash; $("q").dispatchEvent(new Event("input")); $("q").focus(); }
       });
     }
+  }).catch((err) => {
+    // A missing, truncated or old-format summary used to leave the stats panels blank; say so instead.
+    console.error(err);
+    const b = document.createElement("div");
+    b.style.cssText = "background:#fff4e5;color:#663c00;border-bottom:1px solid #f0c36d;padding:6px 12px;font-size:13px;text-align:center";
+    b.textContent = `Citywide statistics couldn't load. Reload the page to retry.${stamp?.updated ? ` Data last updated ${stamp.updated.slice(0, 10)}.` : ""}`;
+    document.body.prepend(b);
   });
 })();

@@ -219,3 +219,6 @@ __marimo__/
 
 # Local data snapshots (public, but large; rebuilt by the pipeline)
 /data/
+
+# Staging directory: only swapped into site/data after validation
+/site/data.new/

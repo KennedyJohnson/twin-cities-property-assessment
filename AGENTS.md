@@ -4,7 +4,7 @@ Static site comparing a Minneapolis home's assessed value with comparable sales 
 
 ## Commands
 - Setup: `cd ~/Documents/Github/twin-cities-property-assessment && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`
-- Tests: none. Quick check: `.venv/bin/python -m py_compile pipeline/*.py`
+- Tests: `cd ~/Documents/Github/twin-cities-property-assessment/pipeline && ../.venv/bin/python -m unittest test_validate -v` (schema checks: downloads + exported site data, good + corrupt fixtures). Quick check: `.venv/bin/python -m py_compile pipeline/*.py`. Check a committed export without rebuilding: `.venv/bin/python pipeline/validate.py site/data` (CI runs it).
 - Full pipeline (run from `pipeline/`, order in README "Run it"): `fetch_*.py` download public ArcGIS data (several minutes, network, no keys) into gitignored repo-root `data/`, then `model.py`, `build_site.py` → `site/data/`. `data/` is usually absent locally; leave full runs to CI unless asked.
 - Preview: `cd ~/Documents/Github/twin-cities-property-assessment && python3 -m http.server 8000 -d site`
 - Visual check: `mobile-check ~/Documents/Github/twin-cities-property-assessment/site`
@@ -26,3 +26,10 @@ Static site comparing a Minneapolis home's assessed value with comparable sales 
 - Site shows a stale banner when `summary.built` is > 60 days old. `refresh.yml` fails (→ `stale-data` issue) if by June the current year's assessment layer isn't published.
 
 Done when: an address search shows a result with no console errors, `mobile-check` passes at 375px, and `site/data/summary.json` still has `assessment_year` and `built`.
+
+## When a check fails (ArcGIS field change, broken export)
+- **Nothing half-updated is live.** `build_site.py` writes `site/data.new/`, runs `validate.check_outputs()` and only then swaps entries into `site/data/` (`pipeline/atomic.py`), so a failed refresh leaves the last published site. `tracking/` snapshots are written after the swap, so they always describe numbers that went live.
+- **Check order:** (1) each `fetch_*.py` → `validate.check_csv()` after writing — a renamed/removed ArcGIS field fails as `minneapolis_2026.csv.gz: missing column(s) ['PARCELAREA']`, a truncated page as `only N rows`; (2) `model.py` / `build_site.py` → `validate.check_inputs()` — every file, row count and date range before the joins; (3) `build_site.py` → `check_outputs()` — `summary.json` keys (incl. `backtest[*].interval_coverage` in [0,1]), every address present in its ZIP shard, estimate ranges ordered, `neighborhoods.json` counts.
+- **Fix the mapping:** expected fields live in `pipeline/validate.py FIELDS` and the `fetch_*.py` field lists; update both (ArcGIS also rejects an unknown `outFields` name). `site/app.js` field names are in `check_entry` (`COMP_KEYS`, `ESTIMATE_KEYS`).
+- **Rollback:** `git revert <data commit>` (refresh commits touch `site/data/` and `tracking/`), or re-run the last green "Monthly data refresh" run from Actions. Never hand-edit `site/data/`.
+- **Dependency drift:** CI installs `requirements.lock.txt` and runs weekly (Mondays). Dependabot is monthly with semver-major ignored; a major bump is a reviewed change.

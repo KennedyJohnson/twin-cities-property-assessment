@@ -15,6 +15,7 @@ from pathlib import Path
 
 import pandas as pd
 
+import validate
 from arcgis import fetch_layer
 
 LAYER = "https://gis.hennepin.us/arcgis/rest/services/HennepinData/LAND_PROPERTY/MapServer/1"
@@ -38,4 +39,5 @@ if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     path = OUT / f"hennepin_{date.today():%Y%m}.csv.gz"
     df.to_csv(path, index=False)
+    validate.check_csv(path, "hennepin")
     print(f"{len(df)} rows -> {path}")

@@ -12,6 +12,7 @@ range, and nearby comparable sales (public sale records). No owner names.
 Usage: python pipeline/build_site.py
 """
 import json
+import shutil
 from pathlib import Path
 
 import numpy as np
@@ -21,10 +22,15 @@ from sklearn.neighbors import BallTree
 import build_neighborhoods
 import live_coverage
 import model as M
+import validate
+from atomic import publish
 from years import local_assessment_year
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "data"
+# Everything is written to site/data.new and swapped into site/data only after validate.check_outputs()
+# passes, so a failed refresh leaves the last published site serving.
+STAGE = OUT.with_name("data.new")
 ASMT_YEAR = local_assessment_year()
 VALUE_DATE = f"{ASMT_YEAR}-01-01"
 MAX_COMPS = 8
@@ -118,6 +124,7 @@ def fairness(res, sales_after):
 
 
 def main():
+    validate.check_inputs(M.DATA)
     df = M.load(ASMT_YEAR, sorted(M.DATA.glob("hennepin_*.csv.gz"))[-1].name)
     sales = M.qualified_sales(df)
     before = sales[sales.SALE_DATE < VALUE_DATE]
@@ -134,8 +141,8 @@ def main():
     complete = res.ABOVEGROUNDAREA.gt(300) & res.YEARBUILT.gt(1800) & (res.PETITION_REVIEW_IND != "T")
     w, comps, tiers = comp_lists(res, before, VALUE_DATE)
 
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "zip").mkdir(exist_ok=True)
+    shutil.rmtree(STAGE, ignore_errors=True)
+    (STAGE / "zip").mkdir(parents=True)
     by_zip, index, oks = {}, {}, []
     for i, r in enumerate(res.itertuples()):
         addr = r.county_addr if isinstance(r.county_addr, str) else " ".join(str(r.ADDRESSFORMATTED).split())
@@ -170,14 +177,14 @@ def main():
         # One file per ZIP would be several megabytes to show a single home, so each ZIP is split
         # 16 ways by an address checksum. site/app.js computes the same slice (shardOf) and fetches
         # only that one; the empty slices are still written so the set of URLs is fixed.
-        (OUT / "zip" / zc).mkdir(parents=True, exist_ok=True)
+        (STAGE / "zip" / zc).mkdir(parents=True, exist_ok=True)
         for s in range(SHARDS):
             part = {a: e for a, e in entries.items() if shard_of(a) == s}
-            (OUT / "zip" / zc / f"{s}.json").write_text(json.dumps(part, separators=(",", ":")), encoding="utf-8")
-    (OUT / "addresses.json").write_text(json.dumps(index, separators=(",", ":")), encoding="utf-8")
+            (STAGE / "zip" / zc / f"{s}.json").write_text(json.dumps(part, separators=(",", ":")), encoding="utf-8")
+    (STAGE / "addresses.json").write_text(json.dumps(index, separators=(",", ":")), encoding="utf-8")
 
     # Save what was published this month so later builds can check it against sales that close afterwards.
-    live_coverage.snapshot(res, oks, now, pd.Timestamp.today().normalize())
+    # Done after publish: tracking must describe numbers that actually went live.
 
     backtest = json.loads((M.DATA / "backtest.json").read_text())
     summary = {
@@ -191,8 +198,11 @@ def main():
         "live": live_coverage.report(sales),
         "fairness_window": f"sales {after.SALE_DATE.min():%b %Y}–{after.SALE_DATE.max():%b %Y}",
     }
-    (OUT / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
-    build_neighborhoods.main()
+    (STAGE / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
+    build_neighborhoods.main(STAGE)
+    print(validate.check_outputs(STAGE))
+    publish(STAGE, OUT)
+    live_coverage.snapshot(res, oks, now, pd.Timestamp.today().normalize())
     print(json.dumps({k: summary[k] for k in ["parcels", "with_context", "training_sales", "fairness_window"]}))
     print(json.dumps(summary["fairness"]["overall"]), [d["median_ratio"] for d in summary["fairness"]["by_price_decile"]])
 
