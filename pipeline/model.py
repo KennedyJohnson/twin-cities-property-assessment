@@ -335,8 +335,17 @@ def predict(models, df, when=None):
                             if isinstance(when, (str, pd.Timestamp)) else pd.to_datetime(when))
     level = index_at(models["idx"], when.to_period("M"))
     mid = np.mean([mdl.predict(X) for mdl in models["mids"]], axis=0)
-    return np.exp(mid + level), {a: (np.exp(lo.predict(X) + level - q), np.exp(hi.predict(X) + level + q))
-                                 for a, (lo, hi, q) in models["ranges"].items()}
+    bands = {}
+    for a, (lo, hi, q) in models["ranges"].items():
+        p_lo, p_hi = lo.predict(X) + level, hi.predict(X) + level
+        bands[a] = (np.minimum(p_lo - q, p_hi + q), np.maximum(p_lo - q, p_hi + q))
+    # The quantile models are fit independently, so their bands can cross or fail to nest; widen the
+    # outer range to contain the inner one rather than publishing an inverted or non-nested range.
+    for a in sorted(bands, reverse=True):
+        for b in sorted(bands):
+            if b < a:
+                bands[b] = (np.minimum(bands[b][0], bands[a][0]), np.maximum(bands[b][1], bands[a][1]))
+    return np.exp(mid + level), {a: (np.exp(lo), np.exp(hi)) for a, (lo, hi) in bands.items()}
 
 
 def market_index(sales):
