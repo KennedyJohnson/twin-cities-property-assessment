@@ -2,7 +2,7 @@
 
 Outputs (site/data/):
   addresses.json   address -> ZIP, for the search box
-  zip/<zip>.json   per-parcel context for one ZIP code
+  zip/<zip>/<n>.json  per-parcel context for one ZIP code, split into SHARDS files
   summary.json     backtest accuracy + citywide assessment-fairness statistics
 
 Published per parcel: address, the city's assessed value and building
@@ -28,6 +28,12 @@ OUT = ROOT / "site" / "data"
 ASMT_YEAR = local_assessment_year()
 VALUE_DATE = f"{ASMT_YEAR}-01-01"
 MAX_COMPS = 8
+SHARDS = 16  # app.js shardOf() has to agree
+
+
+def shard_of(addr: str) -> int:
+    """Which slice of a ZIP's homes this address is in (a lookup downloads one slice, not the ZIP)."""
+    return sum(map(ord, addr)) % SHARDS
 MIN_GROUP = 30  # minimum sales to report a group's fairness statistics
 
 
@@ -161,7 +167,13 @@ def main():
         by_zip.setdefault(zc, {})[addr] = entry
         index[addr] = zc
     for zc, entries in by_zip.items():
-        (OUT / "zip" / f"{zc}.json").write_text(json.dumps(entries, separators=(",", ":")), encoding="utf-8")
+        # One file per ZIP would be several megabytes to show a single home, so each ZIP is split
+        # 16 ways by an address checksum. site/app.js computes the same slice (shardOf) and fetches
+        # only that one; the empty slices are still written so the set of URLs is fixed.
+        (OUT / "zip" / zc).mkdir(parents=True, exist_ok=True)
+        for s in range(SHARDS):
+            part = {a: e for a, e in entries.items() if shard_of(a) == s}
+            (OUT / "zip" / zc / f"{s}.json").write_text(json.dumps(part, separators=(",", ":")), encoding="utf-8")
     (OUT / "addresses.json").write_text(json.dumps(index, separators=(",", ":")), encoding="utf-8")
 
     # Save what was published this month so later builds can check it against sales that close afterwards.
