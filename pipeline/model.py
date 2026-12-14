@@ -210,7 +210,10 @@ def spatial_lag(pool, df, ref_dates):
     """
     p = pool.assign(m=pool.SALE_DATE.dt.to_period("M"))
     lp = np.log(p.SALE_PRICE / p.ABOVEGROUNDAREA)
-    idx = lp.groupby(p.m).median().rolling(3, center=True, min_periods=1).mean()
+    # Trailing 3-month average: the level a sale is deflated with never includes sales from its own or a
+    # later month, so a neighbour sold in December cannot borrow January's prices (which are after the
+    # valuation date).
+    idx = lp.groupby(p.m).median().rolling(3, min_periods=1).mean()
     v_all, xy_all, pid_all = (lp - p.m.map(idx).astype(float)).to_numpy(), p[["X", "Y"]].to_numpy(), p.PID.to_numpy()
     m_all = p.m.to_numpy()
     refm = ref_dates.dt.to_period("M").to_numpy()
