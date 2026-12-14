@@ -319,7 +319,10 @@ def fit_interval_model(train, value_date):
         if alpha == 0.10:
             q *= WIDE_MARGIN_SCALE
         ranges[alpha] = (*quantile_pair(alpha, Xa, ya_adj), q)
-    mids = [_hgb(seed).fit(Xa, ya_adj) for seed in range(SEEDS)]
+    # The point estimate is a conditional median (absolute loss). With ~15k sales and 31 leaves, a
+    # renovated or distressed sale shares a leaf with ordinary homes; the median ignores those tails,
+    # and median error is what the backtest reports.
+    mids = [_hgb(seed, loss="absolute_error").fit(Xa, ya_adj) for seed in range(SEEDS)]
     return dict(mids=mids, ranges=ranges, idx=idx_a, pool=train, value_date=value_date)
 
 
