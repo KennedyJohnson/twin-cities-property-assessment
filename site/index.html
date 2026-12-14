@@ -41,6 +41,9 @@ th, td { text-align: right; padding: 7px 8px; border-bottom: 1px dotted var(--mu
 th:first-child, td:first-child { text-align: left; white-space: normal; }
 th { color: var(--muted); font-weight: 500; font-size: 12px; }
 .tablewrap { overflow-x: auto; }
+/* Hold the chart's box before summary.json loads, so the sections below don't jump. */
+#decile { aspect-ratio: 800 / 260; }
+#decile:not(:empty) { aspect-ratio: auto; }
 svg { display: block; width: 100%; height: auto; }
 svg text { fill: var(--muted); font: 12px "IBM Plex Sans", sans-serif; }
 svg .lbl { fill: var(--ink2); font-weight: 500; }
