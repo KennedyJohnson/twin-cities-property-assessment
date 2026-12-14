@@ -164,7 +164,6 @@ class InputChecks(unittest.TestCase):
         write_inputs(self.tmp)
         path = self.tmp / "minneapolis_2026.csv.gz"
         rows = []
-        fields = validate.FIELDS["minneapolis"]
         with gzip.open(path, "rt") as f:
             header = f.readline().strip().split(",")
             rows = f.read().splitlines()
