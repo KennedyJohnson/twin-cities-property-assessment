@@ -210,7 +210,10 @@ def spatial_lag(pool, df, ref_dates):
     """
     p = pool.assign(m=pool.SALE_DATE.dt.to_period("M"))
     lp = np.log(p.SALE_PRICE / p.ABOVEGROUNDAREA)
-    idx = lp.groupby(p.m).median().rolling(3, center=True, min_periods=1).mean()
+    # Trailing 3-month average: the level a sale is deflated with never includes sales from its own or a
+    # later month, so a neighbour sold in December cannot borrow January's prices (which are after the
+    # valuation date).
+    idx = lp.groupby(p.m).median().rolling(3, min_periods=1).mean()
     v_all, xy_all, pid_all = (lp - p.m.map(idx).astype(float)).to_numpy(), p[["X", "Y"]].to_numpy(), p.PID.to_numpy()
     m_all = p.m.to_numpy()
     refm = ref_dates.dt.to_period("M").to_numpy()
@@ -316,7 +319,10 @@ def fit_interval_model(train, value_date):
         if alpha == 0.10:
             q *= WIDE_MARGIN_SCALE
         ranges[alpha] = (*quantile_pair(alpha, Xa, ya_adj), q)
-    mids = [_hgb(seed).fit(Xa, ya_adj) for seed in range(SEEDS)]
+    # The point estimate is a conditional median (absolute loss). With ~15k sales and 31 leaves, a
+    # renovated or distressed sale shares a leaf with ordinary homes; the median ignores those tails,
+    # and median error is what the backtest reports.
+    mids = [_hgb(seed, loss="absolute_error").fit(Xa, ya_adj) for seed in range(SEEDS)]
     return dict(mids=mids, ranges=ranges, idx=idx_a, pool=train, value_date=value_date)
 
 
@@ -329,8 +335,17 @@ def predict(models, df, when=None):
                             if isinstance(when, (str, pd.Timestamp)) else pd.to_datetime(when))
     level = index_at(models["idx"], when.to_period("M"))
     mid = np.mean([mdl.predict(X) for mdl in models["mids"]], axis=0)
-    return np.exp(mid + level), {a: (np.exp(lo.predict(X) + level - q), np.exp(hi.predict(X) + level + q))
-                                 for a, (lo, hi, q) in models["ranges"].items()}
+    bands = {}
+    for a, (lo, hi, q) in models["ranges"].items():
+        p_lo, p_hi = lo.predict(X) + level, hi.predict(X) + level
+        bands[a] = (np.minimum(p_lo - q, p_hi + q), np.maximum(p_lo - q, p_hi + q))
+    # The quantile models are fit independently, so their bands can cross or fail to nest; widen the
+    # outer range to contain the inner one rather than publishing an inverted or non-nested range.
+    for a in sorted(bands, reverse=True):
+        for b in sorted(bands):
+            if b < a:
+                bands[b] = (np.minimum(bands[b][0], bands[a][0]), np.maximum(bands[b][1], bands[a][1]))
+    return np.exp(mid + level), {a: (np.exp(lo), np.exp(hi)) for a, (lo, hi) in bands.items()}
 
 
 def market_index(sales):
@@ -429,15 +444,27 @@ def score(res, test, **flag_kw):
     }
 
 
+def band_stats(t):
+    """Typical error and range coverage for a group of scored sales."""
+    return {
+        "sales": int(len(t)),
+        "model_median_abs_pct_error": float(np.median(np.abs(t.est / t.later_price - 1))),
+        "model_median_ratio": float(np.median(t.est / t.later_price)),
+        "assessor_median_ratio": float(np.median(t.TOTALVALUE / t.later_price)),
+        "assessor_median_abs_pct_error": float(np.median(np.abs(t.TOTALVALUE / t.later_price - 1))),
+        "interval_coverage": float(((t.later_price >= t.low) & (t.later_price <= t.high)).mean()),
+        "likely_range_coverage": float(((t.later_price >= t.low50) & (t.later_price <= t.high50)).mean()),
+        "median_range_pct": float(np.median(t.high / t.low - 1)),
+    }
+
+
 def accuracy(res, test):
+    tiers = pd.qcut(test.later_price, 5, labels=False)
     return {
         "train_sales": res.attrs["train_sales"], "test_sales": int(len(test)),
-        "model_median_abs_pct_error": float(np.median(np.abs(test.est / test.later_price - 1))),
-        "model_median_ratio": float(np.median(test.est / test.later_price)),
-        "assessor_median_ratio": float(np.median(test.TOTALVALUE / test.later_price)),
-        "assessor_median_abs_pct_error": float(np.median(np.abs(test.TOTALVALUE / test.later_price - 1))),
-        "interval_coverage": float(((test.later_price >= test.low) & (test.later_price <= test.high)).mean()),
-        "likely_range_coverage": float(((test.later_price >= test.low50) & (test.later_price <= test.high50)).mean()),
+        **band_stats(test),
+        # Overall coverage can hide tiers where the ranges are off; report them separately.
+        "by_price_quintile": [band_stats(g) for _, g in test.groupby(tiers)],
     }
 
 

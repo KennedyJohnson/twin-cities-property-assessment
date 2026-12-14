@@ -251,6 +251,16 @@
       row("Our model was typically off by*", (a) => pct(a.model_median_abs_pct_error)) +
       row("The city's value was typically off by", (a) => pct(a.assessor_median_abs_pct_error));
     $("bt").insertAdjacentHTML("afterend", `<p class="small muted">*Our model estimates the price for the month each home sold, using only data from before January. The city's value is set for January 2 and isn't adjusted for later price changes, so part of its gap is timing.</p>`);
+    const latest = s.backtest[years[years.length - 1]];
+    if (latest?.by_price_quintile) {
+      // Citywide coverage hides tiers where the ranges are off, so show the same check tier by tier.
+      const names = ["cheapest fifth", "second fifth", "middle fifth", "fourth fifth", "most expensive fifth"];
+      $("bt").closest(".tablewrap").insertAdjacentHTML("afterend",
+        `<p class="small muted" style="margin-top:16px">The same check split by sale price (${years[years.length - 1]}). A 90% range should hold about 9 in 10 prices in every tier, not only overall:</p>` +
+        `<div class="tablewrap"><table><tr><th>Sale price</th><th>Off by</th><th>In 90%</th><th>In 50%</th></tr>` +
+        latest.by_price_quintile.map((t, i) => `<tr title="${t.sales} sales"><td>${names[i] ?? ""}</td><td>${pct(t.model_median_abs_pct_error)}</td><td>${pct(t.interval_coverage)}</td><td>${pct(t.likely_range_coverage)}</td></tr>`).join("") +
+        `</table></div>`);
+    }
     if (s.live?.length) {
       const live = s.live.slice(-12).reverse();
       $("bt").closest(".tablewrap").insertAdjacentHTML("afterend", `<h4>Checking our published estimates as homes sell</h4>` +

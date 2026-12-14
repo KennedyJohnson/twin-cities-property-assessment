@@ -51,7 +51,9 @@ def comp_lists(parcels, sales, value_date):
     oldest = max(t[3] for t in COMP_TIERS)
     w = sales[(sales.SALE_DATE.dt.to_period("M") < ref)
               & (sales.SALE_DATE >= pd.Timestamp(value_date) - pd.DateOffset(months=oldest))].copy()
-    idx = M.market_index(sales)
+    # The price index behind the adjustment is built from the same pre-valuation sales, so a comparison
+    # never leans on sales that closed after the valuation date.
+    idx = M.market_index(w)
     base = idx[idx.index < ref].iloc[-1]
     w["adj"] = w.SALE_PRICE * base / w.SALE_DATE.dt.to_period("M").map(idx).astype(float)
     w = w.reset_index(drop=True)
