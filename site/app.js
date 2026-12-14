@@ -56,6 +56,8 @@
     else if (!ok) $("suggest").hidden = true;
   });
   $("q").addEventListener("keydown", (e) => {
+    // The box keeps its old buttons after a pick; only arrow/Enter while it's on screen.
+    if ($("suggest").hidden) return;
     const btns = [...$("suggest").querySelectorAll("button")];
     if (!btns.length) return;
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
