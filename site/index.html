@@ -17,25 +17,35 @@
   --type: "Courier Prime", "Courier New", monospace;
 }
 * { box-sizing: border-box; }
+html { background: var(--bg); }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "IBM Plex Sans", system-ui, sans-serif; }
-main { max-width: 880px; margin: 0 auto; padding: 40px 16px 80px; }
+main { max-width: 880px; margin: 0 auto; padding: 40px 16px 72px; }
 h1 { font-family: var(--type); font-weight: 700; font-size: clamp(30px, 5vw, 42px); line-height: 1.15; margin: 4px 0 12px; letter-spacing: -0.01em; }
-h2 { font-family: var(--type); font-size: 22px; margin: 48px 0 8px; }
-h3 { font-size: 14px; margin: 0 0 4px; text-transform: uppercase; letter-spacing: .06em; }
-.eyebrow { font-family: var(--type); color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
-.lede { color: var(--ink2); font-size: 18px; max-width: 640px; }
+h2 { font-family: var(--type); font-size: 22px; line-height: 1.25; margin: 44px 0 10px; }
+h3 { font-size: 13px; margin: 0 0 6px; text-transform: uppercase; letter-spacing: .07em; }
+h4 { font-size: 13px; margin: 24px 0 6px; text-transform: uppercase; letter-spacing: .07em; }
+.eyebrow { font-family: var(--type); color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; font-weight: 600; }
+.lede { color: var(--ink2); font-size: 18px; line-height: 1.55; max-width: 640px; margin: 0; }
 .card { background: var(--card); border: 2px solid var(--border); border-radius: 0; padding: 20px; margin-top: 16px; box-shadow: 4px 4px 0 var(--grid); }
-.search { position: relative; margin-top: 24px; }
-.search input { width: 100%; font: inherit; font-size: 17px; font-family: var(--type); padding: 14px 16px; border-radius: 0; border: 2px solid var(--border); background: var(--card); color: var(--ink); }
+.search { position: relative; margin-top: 22px; }
+.search input { width: 100%; font: inherit; font-size: 16px; font-family: var(--type); padding: 13px 14px; border-radius: 0; border: 2px solid var(--border); background: var(--card); color: var(--ink); }
+.search input::placeholder { color: var(--muted); opacity: 1; }
 .search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .suggest { position: absolute; left: 0; right: 0; top: 100%; margin-top: 4px; background: var(--card); border: 2px solid var(--border); border-radius: 0; overflow: hidden; z-index: 5; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
-.suggest button { display: block; width: 100%; text-align: left; font: inherit; padding: 10px 16px; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.suggest button { display: block; width: 100%; text-align: left; font: inherit; padding: 10px 14px; border: 0; background: none; color: var(--ink); cursor: pointer; }
 .suggest button:hover, .suggest button.active { background: var(--accent-soft); }
-.hint { color: var(--muted); font-size: 13px; margin-top: 8px; }
-.big { font-size: 19px; margin: 8px 0; }
-.verdict { display: inline-block; font-size: 19px; font-weight: 700; color: var(--ink); border: 3px solid var(--warm); padding: 4px 12px; margin: 16px 0 8px; transform: rotate(-1.5deg); }
+.hint { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 8px 0 0; max-width: 680px; }
+.big { font-size: 18px; line-height: 1.5; margin: 10px 0; }
+.verdict { display: inline-block; font-size: 17px; line-height: 1.4; font-weight: 700; color: var(--ink); border: 3px solid var(--warm); padding: 6px 12px; margin: 16px 0 10px; transform: rotate(-1.5deg); }
 details summary { cursor: pointer; }
-.muted { color: var(--muted); } .small { font-size: 13px; }
+details.card > summary { padding: 1px 0; }
+details.card[open] > summary { margin-bottom: 12px; }
+details.card summary:hover { color: var(--accent); }
+details summary::marker { color: var(--accent); }
+.muted { color: var(--muted); } .small { font-size: 13px; } .small.muted { line-height: 1.5; }
+#result h2 { font-size: 24px; line-height: 1.2; }
+#result details { margin-top: 18px; border-top: 1px dotted var(--grid); padding-top: 14px; }
+#result details summary { margin-bottom: 6px; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
 th, td { text-align: right; padding: 7px 8px; border-bottom: 1px dotted var(--muted); white-space: nowrap; }
 th:first-child, td:first-child { text-align: left; white-space: normal; }
@@ -49,11 +59,28 @@ svg text { fill: var(--muted); font: 12px "IBM Plex Sans", sans-serif; }
 svg .lbl { fill: var(--ink2); font-weight: 500; }
 ul.list { padding-left: 20px; color: var(--ink2); } ul.list li { margin: 4px 0; }
 a { color: var(--accent); }
-.btn { display: inline-block; font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 0; border: 1px solid var(--border); background: var(--card); color: var(--ink); cursor: pointer; text-decoration: none; font-family: var(--type); }
-.examples { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 10px; font-size: 13px; color: var(--muted); }
-.examples .btn { font-size: 13px; padding: 4px 10px; }
+.btn { display: inline-block; font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 0; border: 1px solid var(--border); background: var(--card); color: var(--ink); cursor: pointer; text-decoration: none; font-family: var(--type); transition: background-color .15s, border-color .15s; }
+.btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+.examples { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.examples .btn { font-size: 13px; padding: 6px 10px; }
+#near { margin-top: 10px; }
+#near:has(#near-msg:empty):has(#near-chips:empty) { display: none; }
+.fair-note { margin: 14px 0 0; padding-top: 12px; border-top: 1px dotted var(--muted); font-size: 14px; line-height: 1.5; color: var(--ink2); }
 .note { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; color: var(--ink2); }
-footer { margin-top: 64px; border-top: 2px solid var(--border); padding-top: 16px; color: var(--muted); font-size: 13px; }
+footer { margin-top: 56px; border-top: 2px solid var(--border); padding-top: 16px; color: var(--muted); font-size: 13px; }
+footer p { margin: 10px 0; }
+@media (max-width: 600px) {
+  main { padding: 28px 16px 56px; }
+  h1 { font-size: 30px; margin-top: 2px; }
+  h2 { margin-top: 36px; }
+  .lede { font-size: 16px; }
+  .card { padding: 16px; box-shadow: 3px 3px 0 var(--grid); }
+  #result h2 { font-size: 22px; }
+  .big { font-size: 17px; }
+  table { font-size: 13px; }
+  th, td { padding: 6px 8px; }
+  footer { margin-top: 44px; }
+}
 footer .byline { font-family: var(--type); font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: .08em; }
 @media print { .search, #about, #fairness, #privacy, .noprint { display: none !important; } body { background: #fff; } .card { border: 0; } }
 
@@ -72,7 +99,7 @@ footer .byline { font-family: var(--type); font-weight: 700; color: var(--ink); 
   <p class="lede">The city sets a value for your home each year, and your property tax is based on it. Type your address to see how that value compares with what similar homes near you actually sold for.</p>
 
   <div class="search">
-    <input id="q" type="search" autocomplete="off" placeholder="Type your address, e.g. 2959 Lincoln St" aria-label="Address">
+    <input id="q" type="search" autocomplete="off" placeholder="e.g. 2959 Lincoln St" aria-label="Address">
     <div class="suggest" id="suggest" hidden></div>
   </div>
   <p class="hint">Houses in Minneapolis only (not condos or duplexes yet). What you type stays in your browser. If you use your location, your browser asks first, and the coordinates go to OpenStreetMap only to find your street.</p>

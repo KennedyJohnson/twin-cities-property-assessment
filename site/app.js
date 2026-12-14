@@ -125,7 +125,7 @@
       h.yb && `built ${h.yb}`].filter(Boolean).join(" · ");
     const head = `<div class="eyebrow">${esc(h.nb ? title(h.nb) : "")}</div><h2 style="margin:4px 0">${esc(title(h.a))}</h2>
       <p class="muted small">${facts}</p>
-      <p class="small noprint"><a href="${MAP_URL}?q=${encodeURIComponent(title(h.a) + ", Minneapolis, MN")}" target="_blank" rel="noopener">How does this neighborhood score for safety, amenities and transit? See it on the Living Quality Map ↗</a></p>`;
+      <p class="small noprint"><a href="${MAP_URL}?q=${encodeURIComponent(title(h.a) + ", Minneapolis, MN")}" target="_blank" rel="noopener" title="Safety, amenities and transit scores for this neighborhood">Neighborhood scores on the Living Quality Map ↗</a></p>`;
     if (!h.ok) {
       box.innerHTML = `<div class="card">${head}
         <p class="big">The city values this home at <b>${money(h.v)}</b>.</p>
@@ -197,15 +197,16 @@
 
   // Simple number line: each similar home is a dot, the city's value is a labelled marker.
   function strip(h, prices) {
-    const W = 800, H = 96, L = 20, R = 20;
+    const W = Math.max(280, Math.min(800, Math.round($("strip").clientWidth || 800)));
+    const H = 96, L = 20, R = 20;
     const lo = Math.min(...prices, h.v) * 0.93, hi = Math.max(...prices, h.v) * 1.07;
     const x = (v) => L + ((v - lo) / (hi - lo)) * (W - L - R);
     const s = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "The city's value compared with what similar homes sold for" });
     el("line", { x1: L, x2: W - R, y1: 40, y2: 40, stroke: "var(--grid)", "stroke-width": 2 }, s);
     prices.forEach((v) => el("circle", { cx: x(v), cy: 40, r: 7, fill: "var(--accent)", stroke: "var(--card)", "stroke-width": 2 }, s));
-    el("text", { x: L, y: 16 }, s, "Blue dots: what similar homes sold for");
+    el("text", { x: L, y: 16 }, s, "Green dots: what similar homes sold for");
     el("line", { x1: x(h.v), x2: x(h.v), y1: 26, y2: 56, stroke: "var(--warm)", "stroke-width": 4, "stroke-linecap": "round" }, s);
-    el("text", { x: Math.min(Math.max(x(h.v), 90), W - 90), y: 76, "text-anchor": "middle", class: "lbl" }, s, `city's value ${money(h.v)}`);
+    el("text", { x: Math.min(Math.max(x(h.v), 70), W - 70), y: 76, "text-anchor": "middle", class: "lbl" }, s, `city's value ${money(h.v)}`);
     el("text", { x: L, y: 94 }, s, "lower");
     el("text", { x: W - R, y: 94, "text-anchor": "end" }, s, "higher");
     $("strip").replaceChildren(s);
@@ -232,7 +233,9 @@
     $("fair-sub").innerHTML = `For a typical Minneapolis house, the city's value was about <b>${typical}% of what it sold for</b>, a bit below the sale price. But that isn't true for every home:`;
     $("fair-chart-sub").textContent = `Homes that sold in ${s.fairness_window.replace("sales ", "")}, grouped from cheapest to most expensive. Each dot shows the city's value as a share of the sale price. We left out ${f.trimmed} unusual sales (for example, homes sold as-is for far below their value).`;
     // Dot chart on a zoomed axis: dots (not bars) so the non-zero baseline doesn't exaggerate differences.
-    const W = 800, H = 260, L = 48, R = 12, T = 16, B = 48;
+    const W = Math.max(280, Math.min(800, Math.round($("decile").clientWidth || 800)));
+    const narrow = W < 520;
+    const H = narrow ? 236 : 260, L = narrow ? 34 : 48, R = narrow ? 8 : 12, T = 16, B = 48;
     const s2 = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "City value as a share of sale price, by price tier" });
     const lo = Math.min(0.8, Math.floor(Math.min(...d.map((g) => g.median_ratio)) * 20) / 20);
     const hi = Math.max(1.05, Math.ceil(Math.max(...d.map((g) => g.median_ratio)) * 20) / 20);
@@ -240,9 +243,9 @@
     for (let t = lo; t <= hi + 1e-9; t += 0.05) {
       const v = +t.toFixed(2);
       el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 1 ? "var(--muted)" : "var(--grid)", "stroke-dasharray": v === 1 ? "5 5" : "" }, s2);
-      el("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, s2, Math.round(v * 100) + "%");
+      el("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end" }, s2, Math.round(v * 100) + "%");
     }
-    el("text", { x: W - R, y: y(1) - 8, "text-anchor": "end" }, s2, "100% = valued at exactly the sale price");
+    el("text", { x: W - R, y: y(1) - 8, "text-anchor": "end" }, s2, narrow ? "100% = sale price" : "100% = valued at exactly the sale price");
     const bw = (W - L - R) / d.length;
     const cx = (i) => L + i * bw + bw / 2;
     el("path", { d: d.map((g, i) => `${i ? "L" : "M"}${cx(i)},${y(g.median_ratio)}`).join(""), fill: "none", stroke: "var(--accent)", "stroke-width": 2, opacity: 0.4 }, s2);
@@ -250,7 +253,7 @@
       const c = el("circle", { cx: cx(i), cy: y(g.median_ratio), r: 8, fill: "var(--accent)", stroke: "var(--card)", "stroke-width": 2 }, s2);
       el("title", {}, c, `Homes that sold for ${money(g.price_min)}–${money(g.price_max)}: valued at ${Math.round(g.median_ratio * 100)}% of sale price (${g.n} sales)`);
       el("text", { x: cx(i), y: y(g.median_ratio) + 24, "text-anchor": "middle", class: "lbl" }, s2, Math.round(g.median_ratio * 100) + "%");
-      el("text", { x: cx(i), y: H - 26, "text-anchor": "middle" }, s2, "$" + Math.round(g.price_min / 1000) + "k");
+      if (!narrow || i % 2 === 0) el("text", { x: cx(i), y: H - 26, "text-anchor": "middle" }, s2, "$" + Math.round(g.price_min / 1000) + "k");
     });
     el("text", { x: L, y: H - 6 }, s2, "← cheaper homes");
     el("text", { x: W - R, y: H - 6, "text-anchor": "end" }, s2, "more expensive homes →");
@@ -258,6 +261,7 @@
     const avg = (a) => a.reduce((t, g) => t + g.median_ratio, 0) / a.length;
     if (avg(d.slice(0, 3)) > avg(d.slice(-3)) + 0.03) {
       const note = document.createElement("p");
+      note.className = "fair-note";
       note.innerHTML = "<b>Cheaper homes tend to be valued closer to their sale price than expensive homes.</b> The gap is modest, but it means owners of cheaper homes can pay a bit more tax relative to what their home is worth. This pattern is common across the U.S.";
       $("decile").after(note);
     }
