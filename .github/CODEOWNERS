@@ -1,0 +1,10 @@
+# Files that decide whether a change passes, plus risky paths. Changes need Ken first.
+# GitHub only enforces this when a branch rule requires code owner review.
+/.github/ @KennedyJohnson
+/scripts/check.sh @KennedyJohnson
+/scripts/check_docs.py @KennedyJohnson
+/pipeline/test_validate.py @KennedyJohnson
+/pipeline/validate.py @KennedyJohnson
+/requirements.txt @KennedyJohnson
+/requirements.lock.txt @KennedyJohnson
+/site/data/ @KennedyJohnson

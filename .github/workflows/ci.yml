@@ -25,13 +25,4 @@ jobs:
         with:
           node-version: "22"
       - run: pip install -r requirements.lock.txt
-      - run: python -m py_compile pipeline/*.py scripts/*.py
-      - name: Schema checks (downloads, exported site data)
-        working-directory: pipeline
-        run: python -m unittest test_validate -v
-      - name: Check the committed site data
-        run: python pipeline/validate.py site/data
-      - name: Browser JS syntax
-        run: for f in site/*.js; do node --check "$f"; done
-      - name: README table matches summary.json
-        run: python scripts/check_docs.py
+      - run: bash scripts/check.sh

@@ -4,6 +4,7 @@ Static site comparing a Minneapolis home's assessed value with comparable sales 
 
 ## Commands
 - Setup: `cd ~/Documents/Github/twin-cities-property-assessment && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`
+- Checks (also CI): `cd ~/Documents/Github/twin-cities-property-assessment && bash scripts/check.sh` — py_compile, schema unittest, committed site validation, JS syntax and README table check.
 - Tests: `cd ~/Documents/Github/twin-cities-property-assessment/pipeline && ../.venv/bin/python -m unittest test_validate -v` (schema checks: downloads + exported site data, good + corrupt fixtures). Quick check: `.venv/bin/python -m py_compile pipeline/*.py`. Check a committed export without rebuilding: `.venv/bin/python pipeline/validate.py site/data` (CI runs it).
 - Full pipeline (run from `pipeline/`, order in README "Run it"): `fetch_*.py` download public ArcGIS data (several minutes, network, no keys) into gitignored repo-root `data/`, then `model.py`, `build_site.py` → `site/data/`. `data/` is usually absent locally; leave full runs to CI unless asked.
 - Preview: `cd ~/Documents/Github/twin-cities-property-assessment && python3 -m http.server 8000 -d site`
@@ -25,7 +26,7 @@ Static site comparing a Minneapolis home's assessed value with comparable sales 
 - `live_coverage.py` (called by `build_site.py`) snapshots published estimates to `tracking/` and scores old snapshots against later sales → `summary.live`.
 - Site shows a stale banner when `summary.built` is > 60 days old. `refresh.yml` fails (→ `stale-data` issue) if by June the current year's assessment layer isn't published.
 
-Done when: an address search shows a result with no console errors, `mobile-check` passes at 375px, and `site/data/summary.json` still has `assessment_year` and `built`.
+Done when: `bash scripts/check.sh` passes, an address search shows a result with no console errors, `mobile-check` passes at 375px, and `site/data/summary.json` still has `assessment_year` and `built`.
 
 ## When a check fails (ArcGIS field change, broken export)
 - **Nothing half-updated is live.** `build_site.py` writes `site/data.new/`, runs `validate.check_outputs()` and only then swaps entries into `site/data/` (`pipeline/atomic.py`), so a failed refresh leaves the last published site. `tracking/` snapshots are written after the swap, so they always describe numbers that went live.
