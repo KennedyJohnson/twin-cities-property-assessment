@@ -1,32 +1,32 @@
 # Twin Cities Property Assessment
 
-Static site comparing a Minneapolis home's assessed value with comparable sales + an independent sale-price estimate. Python 3.14 `.venv` (CI 3.15), pandas + scikit-learn pipeline in `pipeline/`; vanilla JS site in `site/`. No backend, no paid APIs.
+Static site comparing a Minneapolis or Saint Paul house, duplex or condo's assessed value with comparable sales + an independent sale-price estimate. Python 3.14 `.venv` (CI 3.15), pandas + scikit-learn pipeline in `pipeline/`; vanilla JS site in `site/`. No backend, no paid APIs.
 
 ## Commands
 - Setup: `cd ~/Documents/Github/twin-cities-property-assessment && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`
 - Checks (also CI): `cd ~/Documents/Github/twin-cities-property-assessment && bash scripts/check.sh` — py_compile, schema unittest, committed site validation, JS syntax and README table check.
 - Tests: `cd ~/Documents/Github/twin-cities-property-assessment/pipeline && ../.venv/bin/python -m unittest test_validate -v` (schema checks: downloads + exported site data, good + corrupt fixtures). Quick check: `.venv/bin/python -m py_compile pipeline/*.py`. Check a committed export without rebuilding: `.venv/bin/python pipeline/validate.py site/data` (CI runs it).
-- Full pipeline (run from `pipeline/`, order in README "Run it"): `fetch_*.py` download public ArcGIS data (several minutes, network, no keys) into gitignored repo-root `data/`, then `model.py`, `build_site.py` → `site/data/`. `data/` is usually absent locally; leave full runs to CI unless asked.
+- Full pipeline (run from `pipeline/`, order in README "Run it"): `fetch_*.py` download public ArcGIS/Socrata data (several minutes, network, no keys) into gitignored repo-root `data/`, then `model.py`, `build_site.py` → `site/data/`. `SEG_WORKERS` controls parallel segments (default 4). `data/` is usually absent locally; leave full runs to CI unless asked.
 - Preview: `cd ~/Documents/Github/twin-cities-property-assessment && python3 -m http.server 8000 -d site`
 - Visual check: `mobile-check ~/Documents/Github/twin-cities-property-assessment/site`
 - Deploy: `pages.yml` uploads `site/` on push to main (Actions artifact, not a branch folder).
 
 ## Rules
 - Privacy: never fetch, store or publish owner/taxpayer/applicant names. The `fetch_*.py` field lists don't request them; keep it that way.
-- Modeling: the model must never see assessor values; history features use only records dated before each sale; tune on the validation split inside each training window, never the backtest test sales.
+- Modeling: the model must never see assessor values; history features use only records dated before each sale; tune on the validation split inside each training window, never the backtest test sales. Each city + property type (`house`, `duplex`, `condo`) is a separate model/comps segment in `segments.py`; houses in Minneapolis include fee-simple townhomes, condos include co-ops. Saint Paul has no Minneapolis permit/inspection/rental features (filled as neutral defaults/UNKNOWN) and its sale records lack a deed-type code.
 - Years are discovered (`years.py`), never hardcoded.
-- Committed by bots: `site/data/**` and `tracking/**` (monthly `refresh.yml`, then it runs `pages.yml`). `git pull --rebase` first; regenerate, never hand-edit.
+- Committed by bots: `site/data/**` and `tracking/**` (monthly `refresh.yml`, then it runs `pages.yml`). `tracking/estimates_<seg>_YYYY-MM.csv.gz` for non-Minneapolis-house segments; `tracking/estimates_YYYY-MM.csv.gz` stays the Minneapolis house snapshot. `git pull --rebase` first; regenerate, never hand-edit.
 - Secrets: none.
 
 ## Edit together
-- `summary.json` keys used by `site/app.js` (`assessment_year`, `built`, `backtest`, `live`, `fairness`) ↔ `pipeline/build_site.py` / `model.py`.
+- `summary.json` keys used by `site/app.js` (`assessment_year`, `built`, `backtest`, `live`, `fairness` for the Minneapolis-house headline and `segments[*]` for all city/type groups) ↔ `pipeline/build_site.py` / `model.py`. Per-home entries carry `seg` (e.g. `saint_paul_condo`).
 - README backtest table ← `site/data/summary.json` `backtest` (the profile/portfolio quote the 2026 numbers). `python scripts/check_docs.py` fails on drift; CI runs it.
 
 ## Notes
 - `live_coverage.py` (called by `build_site.py`) snapshots published estimates to `tracking/` and scores old snapshots against later sales → `summary.live`.
 - Site shows a stale banner when `summary.built` is > 60 days old. `refresh.yml` fails (→ `stale-data` issue) if by June the current year's assessment layer isn't published.
 
-Done when: `bash scripts/check.sh` passes, an address search shows a result with no console errors, `mobile-check` passes at 375px, and `site/data/summary.json` still has `assessment_year` and `built`.
+Done when: `bash scripts/check.sh` passes, address searches in both cities and all three property types show a result with no console errors, `mobile-check` passes at 375px, and `site/data/summary.json` still has `assessment_year`, `built` and `segments`.
 
 ## When a check fails (ArcGIS field change, broken export)
 - **Nothing half-updated is live.** `build_site.py` writes `site/data.new/`, runs `validate.check_outputs()` and only then swaps entries into `site/data/` (`pipeline/atomic.py`), so a failed refresh leaves the last published site. `tracking/` snapshots are written after the swap, so they always describe numbers that went live.

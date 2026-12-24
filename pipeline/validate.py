@@ -20,28 +20,37 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 FIELDS = {
-    "sale_history": ["COUNTY_PIN", "SALE_DATE", "SALE_VALUE"],
-    "hennepin": ["PID", "HOUSE_NO", "FRAC_HOUSE_NO", "STREET_NM", "ZIP_CD", "MUNIC_NM", "SALE_DATE", "SALE_PRICE",
-                 "SALE_CODE_NAME", "PETITION_REVIEW_IND"],
+    "sale_history": ["COUNTY", "COUNTY_PIN", "SALE_DATE", "SALE_VALUE"],
+    "hennepin": ["PID", "HOUSE_NO", "FRAC_HOUSE_NO", "STREET_NM", "ZIP_CD", "MUNIC_NM", "CONDO_NO", "SALE_DATE",
+                 "SALE_PRICE", "SALE_CODE_NAME", "PETITION_REVIEW_IND"],
     "minneapolis": ["ASMTYEAR", "HOUSE_NO", "ADRSTR", "UNITNO", "ZIP1", "ADDRESSFORMATTED", "NEIGHBORHOOD",
                     "ZONING", "PARCELAREA", "X", "Y", "PROPERTYTYPE", "TOTALVALUE", "HOMESTEAD", "NUMBEROFBUILDINGS",
                     "BUILDINGUSE", "YEARBUILT", "BASEMENTAREA", "ABOVEGROUNDAREA", "STORIES", "PRIMARYHEATING",
                     "CONSTRUCTIONTYPE", "EXTERIORWALL", "ROOF", "GARAGESTALLS", "TOTALBEDROOMS", "FIREPLACES",
                     "TOTALBATHROOMS"],
+    "ramsey": ["pin", "assessment_year", "street_address_1", "street_address_2", "municipality", "land_use_code",
+               "primary_classification", "living_units", "total_market_value", "sumlandsqft", "dwelling_year_built",
+               "sumressqftlivingarea", "bedrooms", "full_baths", "half_baths", "latest_sale_date", "sale_price",
+               "x_coordinate", "y_coordinate", "ptype"],
+    "ramsey_sales": ["ParcelID", "SiteAddress", "UnitNumber", "SiteCityName", "SiteZIP5", "LandUseCode",
+                     "LastSaleDate", "SalePrice", "ptype"],
     "permits": ["APN", "workType", "status", "totalFees", "comments", "issueDate"],
     "inspections": ["APN", "Violation_Case_Number", "Case_Type", "Completed_Date"],
     "rental": ["apn", "tier", "issueDate"],
 }
-MIN_ROWS = {"sale_history": 1000, "hennepin": 1000, "minneapolis": 1000, "permits": 100, "inspections": 100,
-            "rental": 100}
-DATE_FIELD = {"sale_history": "SALE_DATE", "hennepin": "SALE_DATE", "permits": "issueDate",
-              "inspections": "Completed_Date", "rental": "issueDate"}
+MIN_ROWS = {"sale_history": 1000, "hennepin": 1000, "minneapolis": 1000, "ramsey": 1000, "ramsey_sales": 1000,
+            "permits": 100, "inspections": 100, "rental": 100}
+DATE_FIELD = {"sale_history": "SALE_DATE", "hennepin": "SALE_DATE", "ramsey": "latest_sale_date",
+              "ramsey_sales": "LastSaleDate", "permits": "issueDate", "inspections": "Completed_Date",
+              "rental": "issueDate"}
 SHARDS = 16  # build_site.SHARDS / site/app.js shardOf()
 SUMMARY_KEYS = {"assessment_year", "value_date", "built", "parcels", "with_context", "training_sales",
-                "estimate_month", "backtest", "flag_backtest", "fairness", "live", "fairness_window"}
+                "estimate_month", "backtest", "flag_backtest", "fairness", "live", "fairness_window", "segments"}
+SEGMENT_KEYS = {"label", "singular", "city", "type", "parcels", "with_context", "training_sales", "estimate_month",
+                "backtest", "flag_backtest", "fairness", "live", "fairness_window"}
 BACKTEST_FIELDS = ["test_sales", "model_median_abs_pct_error", "assessor_median_abs_pct_error",
                    "interval_coverage", "likely_range_coverage"]
-COMP_KEYS = {"a", "v", "nb", "ok", "nc", "tier"}
+COMP_KEYS = {"a", "nb", "seg", "v", "ok", "nc", "tier"}
 ESTIMATE_KEYS = {"e", "lo", "hi", "lo50", "hi50", "n", "nlo", "nhi", "nlo50", "nhi50", "pct", "cm", "c"}
 
 
@@ -55,12 +64,15 @@ def require(cond: bool, msg: str) -> None:
 
 
 def _files(data: Path, kind: str) -> list[Path]:
-    if kind in ("sale_history", "permits", "inspections", "rental"):
-        name = {"sale_history": "sale_history.csv.gz", "permits": "permits_sfd.csv.gz",
-                "inspections": "inspections.csv.gz", "rental": "rental_licenses.csv.gz"}[kind]
+    if kind in ("sale_history", "ramsey_sales", "permits", "inspections", "rental"):
+        name = {"sale_history": "sale_history.csv.gz", "ramsey_sales": "ramsey_sales.csv.gz",
+                "permits": "permits_sfd.csv.gz", "inspections": "inspections.csv.gz",
+                "rental": "rental_licenses.csv.gz"}[kind]
         return [data / name] if (data / name).exists() else []
     if kind == "hennepin":
         return sorted(data.glob("hennepin_*.csv.gz"))
+    if kind == "ramsey":
+        return sorted(data.glob("ramsey_[0-9][0-9][0-9][0-9].csv.gz"))
     return sorted(data.glob("minneapolis_*.csv.gz"))
 
 
@@ -102,14 +114,18 @@ def check_inputs(data: Path) -> str:
     data = Path(data)
     require(data.is_dir(), f"{data}: no downloaded data; run the fetch_*.py steps")
     counts = {}
-    for kind in ("sale_history", "hennepin", "minneapolis", "permits", "inspections", "rental"):
+    for kind in ("sale_history", "hennepin", "minneapolis", "ramsey", "ramsey_sales", "permits", "inspections", "rental"):
         files = _files(data, kind)
         require(files, f"{data}: no {kind} file ({', '.join(str(x) for x in [f'{kind}_*'])} missing)")
         counts[kind] = sum(check_csv(p, kind) for p in files)
-    years = [int(p.name.split("_")[1][:4]) for p in _files(data, "minneapolis")]
+    mpls_years = [int(p.name.split("_")[1][:4]) for p in _files(data, "minneapolis")]
+    ramsey_years = [int(p.name.split("_")[1][:4]) for p in _files(data, "ramsey")]
     this_year = date.today().year
-    require(max(years) <= this_year + 1, f"{data}: an assessment year file is in the future ({max(years)})")
-    require(min(years) >= 1990, f"{data}: implausible assessment year file ({min(years)})")
+    for label, years in (("minneapolis", mpls_years), ("ramsey", ramsey_years)):
+        require(max(years) <= this_year + 1, f"{data}: an assessment year file is in the future ({max(years)})")
+        require(min(years) >= 1990, f"{data}: implausible assessment year file ({min(years)})")
+    require(max(mpls_years) == max(ramsey_years),
+            f"{data}: Minneapolis and Ramsey assessment years differ ({sorted(set(mpls_years))} vs {sorted(set(ramsey_years))})")
     return "ok inputs: " + ", ".join(f"{k} {v:,}" for k, v in counts.items())
 
 
@@ -145,9 +161,10 @@ def shard_of(addr: str) -> int:
     return sum(map(ord, addr)) % SHARDS
 
 
-def check_entry(entry: dict, addr: str, where: str) -> None:
+def check_entry(entry: dict, addr: str, where: str, segs: set[str]) -> None:
     missing = sorted(COMP_KEYS - set(entry))
     require(not missing, f"{where}: {addr!r} is missing {missing}")
+    require(entry["seg"] in segs, f"{where}: {addr!r} has unknown segment {entry['seg']!r}")
     require(isinstance(entry["a"], str) and entry["a"], f"{where}: {addr!r} has no address")
     require(0 < _num(entry["v"], f"{where}: {addr!r} value") < 1e9, f"{where}: {addr!r} value is implausible")
     require(isinstance(entry["ok"], bool), f"{where}: {addr!r} 'ok' must be true/false")
@@ -173,6 +190,46 @@ def check_entry(entry: dict, addr: str, where: str) -> None:
         require(_num(c[3], f"{where}: {addr!r} comp adjusted price") > 0, f"{where}: {addr!r} comp adjusted price")
 
 
+def _check_stats(block: dict, where: str) -> None:
+    """Shared validation for a backtest/fairness/live stats block (top-level or per segment)."""
+    bt = block["backtest"]
+    require(isinstance(bt, dict) and bt, f"{where}: backtest is empty")
+    for y, b in bt.items():
+        require(re.fullmatch(r"\d{4}", str(y)), f"{where}: backtest year {y!r}")
+        miss = [k for k in BACKTEST_FIELDS if k not in b]
+        require(not miss, f"{where}: backtest {y} is missing {miss}")
+        require(_num(b["test_sales"], f"{where} backtest {y}: test_sales") > 0, f"{where} backtest {y}: no test sales")
+        for k in ("model_median_abs_pct_error", "assessor_median_abs_pct_error"):
+            require(0 <= _num(b[k], f"{where} backtest {y}: {k}") <= 1, f"{where} backtest {y}: {k} is not a share")
+        for k in ("interval_coverage", "likely_range_coverage"):
+            _rate(b[k], f"{where} backtest {y}: {k}")
+
+    flags = block["flag_backtest"]
+    require(isinstance(flags, dict) and flags, f"{where}: flag_backtest is empty")
+    for y, g in flags.items():
+        for k in ("flagged_share_all_parcels", "not_enough_data_share", "flagged_sold_at_or_above_assessed"):
+            if g.get(k) is not None:
+                _rate(g[k], f"{where} flag_backtest {y}: {k}")
+
+    fair = block["fairness"]
+    require(isinstance(fair, dict) and "overall" in fair and "by_price_decile" in fair,
+            f"{where}: fairness is missing overall/by_price_decile")
+    require(_num(fair["overall"].get("median_ratio"), f"{where}: fairness overall median_ratio") > 0,
+            f"{where}: fairness overall median_ratio must be positive")
+    require(isinstance(fair["by_price_decile"], list) and len(fair["by_price_decile"]) >= 2,
+            f"{where}: fairness by_price_decile is too short")
+    for i, g in enumerate(fair["by_price_decile"]):
+        require(_num(g.get("median_ratio"), f"{where}: fairness decile {i} median_ratio") > 0,
+                f"{where}: fairness decile {i} median_ratio must be positive")
+        require(0 < _num(g.get("n"), f"{where}: fairness decile {i} n"), f"{where}: fairness decile {i} has no sales")
+
+    require(isinstance(block["live"], list), f"{where}: live is not a list")
+    for m in block["live"]:
+        _iso(m.get("month"), f"{where}: live month", fmt="%Y-%m")
+        _rate(m.get("range90_coverage"), f"{where}: live {m.get('month')} range90_coverage")
+        _rate(m.get("range50_coverage"), f"{where}: live {m.get('month')} range50_coverage")
+
+
 def check_outputs(out: Path) -> str:
     """Everything site/app.js reads: summary, address index, ZIP shards, neighborhoods."""
     out = Path(out)
@@ -191,41 +248,18 @@ def check_outputs(out: Path) -> str:
     require(summary["training_sales"] > 0, f"{out / 'summary.json'}: no training sales")
     _iso(summary["estimate_month"], f"{out / 'summary.json'}: estimate_month", fmt="%Y-%m")
 
-    backtest = summary["backtest"]
-    require(isinstance(backtest, dict) and backtest, f"{out / 'summary.json'}: backtest is empty")
-    for y, b in backtest.items():
-        require(re.fullmatch(r"\d{4}", str(y)), f"{out / 'summary.json'}: backtest year {y!r}")
-        miss = [k for k in BACKTEST_FIELDS if k not in b]
-        require(not miss, f"{out / 'summary.json'}: backtest {y} is missing {miss}")
-        require(_num(b["test_sales"], f"backtest {y}: test_sales") > 0, f"backtest {y}: no test sales")
-        for k in ("model_median_abs_pct_error", "assessor_median_abs_pct_error"):
-            require(0 <= _num(b[k], f"backtest {y}: {k}") <= 1, f"backtest {y}: {k} is not a share")
-        for k in ("interval_coverage", "likely_range_coverage"):
-            _rate(b[k], f"backtest {y}: {k}")
-
-    flags = summary["flag_backtest"]
-    require(isinstance(flags, dict) and flags, f"{out / 'summary.json'}: flag_backtest is empty")
-    for y, g in flags.items():
-        for k in ("flagged_share_all_parcels", "not_enough_data_share", "flagged_sold_at_or_above_assessed"):
-            if g.get(k) is not None:
-                _rate(g[k], f"flag_backtest {y}: {k}")
-
-    fair = summary["fairness"]
-    require(isinstance(fair, dict) and "overall" in fair and "by_price_decile" in fair,
-            f"{out / 'summary.json'}: fairness is missing overall/by_price_decile")
-    require(_num(fair["overall"].get("median_ratio"), "fairness overall: median_ratio") > 0,
-            "fairness overall: median_ratio must be positive")
-    require(isinstance(fair["by_price_decile"], list) and len(fair["by_price_decile"]) >= 2,
-            f"{out / 'summary.json'}: fairness by_price_decile is too short")
-    for i, g in enumerate(fair["by_price_decile"]):
-        require(_num(g.get("median_ratio"), f"fairness decile {i}: median_ratio") > 0,
-                f"fairness decile {i}: median_ratio must be positive")
-        require(0 < _num(g.get("n"), f"fairness decile {i}: n"), f"fairness decile {i}: no sales")
-    require(isinstance(summary["live"], list), f"{out / 'summary.json'}: live is not a list")
-    for m in summary["live"]:
-        _iso(m.get("month"), "live: month", fmt="%Y-%m")
-        _rate(m.get("range90_coverage"), f"live {m.get('month')}: range90_coverage")
-        _rate(m.get("range50_coverage"), f"live {m.get('month')}: range50_coverage")
+    _check_stats(summary, f"{out / 'summary.json'}")
+    segs = summary["segments"]
+    require(isinstance(segs, dict) and segs, f"{out / 'summary.json'}: segments is empty")
+    for seg, sd in segs.items():
+        miss = sorted(SEGMENT_KEYS - set(sd))
+        require(not miss, f"{out / 'summary.json'}: segment {seg} is missing {miss}")
+        require(0 < _num(sd["parcels"], f"segment {seg}: parcels"), f"segment {seg}: parcels")
+        require(0 <= _num(sd["with_context"], f"segment {seg}: with_context") <= _num(sd["parcels"], f"segment {seg}: parcels"),
+                f"segment {seg}: parcels/with_context counts are inconsistent")
+        require(_num(sd["training_sales"], f"segment {seg}: training_sales") > 0, f"segment {seg}: no training sales")
+        _iso(sd["estimate_month"], f"segment {seg}: estimate_month", fmt="%Y-%m")
+        _check_stats(sd, f"segment {seg}")
 
     index = _json(out / "addresses.json")
     require(isinstance(index, dict) and index, f"{out / 'addresses.json'}: no addresses")
@@ -243,7 +277,7 @@ def check_outputs(out: Path) -> str:
     for zc, parts in by_zip.items():
         for shard, part in parts.items():
             for addr, entry in part.items():
-                check_entry(entry, addr, f"{out / 'zip' / zc / f'{shard}.json'}")
+                check_entry(entry, addr, f"{out / 'zip' / zc / f'{shard}.json'}", set(segs))
                 homes += 1
 
     hood = _json(out / "neighborhoods.json")

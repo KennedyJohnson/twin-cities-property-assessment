@@ -4,7 +4,7 @@
   const money = (v) => "$" + Math.round(v).toLocaleString("en-US");
   const pct = (v, d = 0) => (v * 100).toFixed(d) + "%";
   const NS = "http://www.w3.org/2000/svg";
-  let index = null, keys = [], summary = null;
+  let index = null, keys = [], summary = null, renderStats = null;
   // A whole ZIP is several megabytes of homes, and a lookup needs one of them: build_site.py splits
   // each ZIP into SHARDS files by an address checksum, and this is the same checksum.
   const SHARDS = 16;
@@ -51,7 +51,7 @@
     if (matches.length < 8) for (const k of keys) { if (!k.startsWith(q) && k.includes(q)) { matches.push(k); if (matches.length >= 8) break; } }
     active = -1;
     box.innerHTML = matches.map((m, i) => `<button type="button" data-i="${i}">${esc(title(m))} <span class="muted small">${index[m]}</span></button>`).join("")
-      || `<div class="muted small" style="padding:10px 16px">No matching single-family home in Minneapolis.</div>`;
+      || `<div class="muted small" style="padding:10px 16px">No matching house, duplex or condo in Minneapolis or Saint Paul.</div>`;
     box.hidden = false;
   });
   // Typed before the index arrived: show real suggestions now (or hide "Loading addresses…" if it failed).
@@ -102,12 +102,25 @@
       return;
     }
     render(h, zc);
+    const seg = h.seg || "minneapolis_house";
+    if (summary?.segments?.[seg]) {
+      if ($("seg-select").value !== seg) $("seg-select").value = seg;
+      renderStats(seg);
+    }
     history.replaceState(null, "", "#" + encodeURIComponent(addr));
   }
 
   // ---- per-home result ----
   const round = (v) => money(Math.round(v / 5000) * 5000);
-  const help = `
+  const SEG_FALLBACK = { minneapolis_house: "Minneapolis house", minneapolis_duplex: "Minneapolis duplex",
+    minneapolis_condo: "Minneapolis condo", saint_paul_house: "Saint Paul house", saint_paul_duplex: "Saint Paul duplex",
+    saint_paul_condo: "Saint Paul condo" };
+  const segMeta = (key) => (summary?.segments?.[key]) || {
+    label: (SEG_FALLBACK[key] || "Minneapolis house") + "s",
+    singular: SEG_FALLBACK[key] || "Minneapolis house", city: key?.startsWith("saint_paul") ? "Saint Paul" : "Minneapolis",
+  };
+
+  const MINNEAPOLIS_HELP = `
     <h3 style="margin-top:24px">Think your value is too high?</h3>
     <ul class="list">
       <li><b>Call the City Assessor's office first.</b> Your notice lists your appraiser. Many questions get settled with a phone call.
@@ -116,6 +129,26 @@
       <li>If that doesn't resolve it, there's a formal appeal each spring:
         <a href="https://www.minneapolismn.gov/resident-services/property-housing/property-values-taxes/market-value/appeal/process/" target="_blank" rel="noopener">how to appeal</a>.</li>
     </ul>`;
+  const SAINT_PAUL_HELP = `
+    <h3 style="margin-top:24px">Think your value is too high?</h3>
+    <ul class="list">
+      <li><b>Call the Ramsey County Assessor's office first.</b> Your notice lists your appraiser. Many questions get settled with a phone call.
+        <a href="https://www.ramseycountymn.gov/residents/property-home/taxes-values/property-value" target="_blank" rel="noopener">Ramsey County: property assessment</a></li>
+      <li>Bring what matters most: recent sales of truly similar homes, and anything about your home's condition (repairs it needs, photos).</li>
+      <li>If that doesn't resolve it, there's a formal appeal each spring:
+        <a href="https://www.ramseycountymn.gov/residents/property-home/taxes-values/property-value/appealing-your-value" target="_blank" rel="noopener">Ramsey County: appeals</a>.</li>
+    </ul>`;
+  const helpFor = (key) => (key || "").startsWith("saint_paul") ? SAINT_PAUL_HELP : MINNEAPOLIS_HELP;
+
+  function accNote(segKey) {
+    const bt = summary?.segments?.[segKey]?.backtest || summary?.backtest;
+    const years = bt ? Object.keys(bt) : [];
+    const latest = years.length ? bt[years[years.length - 1]] : null;
+    const p = latest?.model_median_abs_pct_error;
+    return p != null
+      ? `The model is typically within about ${Math.round(p * 100)}% of the actual sale price, but it can't see inside the home, so condition and updates can move the price well outside that range.`
+      : "The model can't see inside the home, so condition and updates can move the price well outside that range.";
+  }
 
   function render(h, zc) {
     const box = $("result");
@@ -123,13 +156,17 @@
     const nowMonth = summary ? new Date(summary.estimate_month + "-15").toLocaleString("en-US", { month: "long", year: "numeric" }) : "";
     const facts = [h.sqft && `${h.sqft.toLocaleString()} sq ft`, h.bd != null && `${h.bd} bed`, h.ba != null && `${h.ba} bath`,
       h.yb && `built ${h.yb}`].filter(Boolean).join(" · ");
-    const head = `<div class="eyebrow">${esc(h.nb ? title(h.nb) : "")}</div><h2 style="margin:4px 0">${esc(title(h.a))}</h2>
+    const segKey = h.seg || "minneapolis_house";
+    const meta = segMeta(segKey);
+    const cityName = meta.city || (segKey.startsWith("saint_paul") ? "Saint Paul" : "Minneapolis");
+    const eyebrow = [h.nb ? title(h.nb) : "", meta.singular || ""].filter(Boolean).join(" · ");
+    const head = `<div class="eyebrow">${esc(eyebrow)}</div><h2 style="margin:4px 0">${esc(title(h.a))}</h2>
       <p class="muted small">${facts}</p>
-      <p class="small noprint"><a href="${MAP_URL}?q=${encodeURIComponent(title(h.a) + ", Minneapolis, MN")}" target="_blank" rel="noopener" title="Safety, amenities and transit scores for this neighborhood">Neighborhood scores on the Living Quality Map ↗</a></p>`;
+      <p class="small noprint"><a href="${MAP_URL}?q=${encodeURIComponent(title(h.a) + ", " + cityName + ", MN")}" target="_blank" rel="noopener" title="Safety, amenities and transit scores for this neighborhood">Neighborhood scores on the Living Quality Map ↗</a></p>`;
     if (!h.ok) {
       box.innerHTML = `<div class="card">${head}
         <p class="big">The city values this home at <b>${money(h.v)}</b>.</p>
-        <p>We couldn't find enough similar homes that sold nearby to compare it with, so we'd rather not guess.</p>${help}</div>`;
+        <p>We couldn't find enough similar homes that sold nearby to compare it with, so we'd rather not guess.</p>${helpFor(segKey)}</div>`;
       return;
     }
     const prices = h.c.map((c) => c[3]).sort((a, b) => a - b);
@@ -158,13 +195,13 @@
       <p class="big">The city values this home at <b>${money(h.v)}</b> for ${year}.</p>
       <p class="big">Similar homes nearby sold for about <b>${round(h.cm)}</b>, usually between ${round(low)} and ${round(high)}.</p>
       <p class="big">Our computer model estimates it would sell for about <b>${round(h.n)}</b> in ${nowMonth}, most likely between ${round(h.nlo50)} and ${round(h.nhi50)}. <span class="small muted">Statistical estimate, not an appraisal.</span></p>
-      <p class="small muted">The model is typically within about 9% of the actual sale price, but it can't see inside the home, so condition and updates can move the price well outside that range.</p>
+      <p class="small muted">${accNote(segKey)}</p>
       ${h.tier > 0 ? `<p class="small muted">There weren't many sales of very similar homes right around this one, so we looked up to a mile away${h.tier > 1 ? " and back three years" : ""}. Treat this comparison as rougher than usual.</p>` : ""}
       <p class="verdict" style="border-color:${tone}">${lead}</p>
       ${extra}
       <div id="strip" style="margin-top:12px"></div>
       <details style="margin-top:16px"><summary><b>See the similar homes</b></summary>
-        <p class="small muted">Prices are updated to January ${year} using how much Minneapolis home prices changed since each sale.</p>
+        <p class="small muted">Prices are updated to January ${year} using how much ${esc(cityName)} prices for this property type changed since each sale.</p>
         <div class="tablewrap"><table><tr><th>Address</th><th>Sold</th><th>Price then</th><th>Price today*</th><th>Sq ft</th><th>Built</th><th>Beds / baths</th></tr>
           ${h.c.map((c) => `<tr><td>${esc(title(c[0]))}</td><td>${new Date(c[1] + "-15").toLocaleString("en-US", { month: "short", year: "numeric" })}</td><td>${money(c[2])}</td><td>${money(c[3])}</td><td>${c[4].toLocaleString()}</td><td>${c[5]}</td><td>${c[6] ?? "–"} / ${c[7] ?? "–"}</td></tr>`).join("")}
         </table></div>
@@ -174,7 +211,7 @@
           Condition can move it much further: 9 in 10 homes like this sell between ${round(h.nlo)} and ${round(h.nhi)}.
           As of January ${year}, the date the city values homes, its estimate is about ${round(h.e)}.</p>
       </details>
-      ${help}
+      ${helpFor(segKey)}
       <p class="noprint" style="margin-top:16px"><button class="btn" type="button" id="download">Download as PDF</button></p>
     </div>`;
     strip(h, prices);
@@ -228,68 +265,80 @@
       b.textContent = `Heads up: sales data was last updated ${s.built} and may be out of date.`;
       document.body.prepend(b);
     }
-    const f = s.fairness, d = f.by_price_decile;
-    const typical = Math.round(f.overall.median_ratio * 100);
-    $("fair-sub").innerHTML = `For a typical Minneapolis house, the city's value was about <b>${typical}% of what it sold for</b>, a bit below the sale price. But that isn't true for every home:`;
-    $("fair-chart-sub").textContent = `Homes that sold in ${s.fairness_window.replace("sales ", "")}, grouped from cheapest to most expensive. Each dot shows the city's value as a share of the sale price. We left out ${f.trimmed} unusual sales (for example, homes sold as-is for far below their value).`;
-    // Dot chart on a zoomed axis: dots (not bars) so the non-zero baseline doesn't exaggerate differences.
-    const W = Math.max(280, Math.min(800, Math.round($("decile").clientWidth || 800)));
-    const narrow = W < 520;
-    const H = narrow ? 236 : 260, L = narrow ? 34 : 48, R = narrow ? 8 : 12, T = 16, B = 48;
-    const s2 = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "City value as a share of sale price, by price tier" });
-    const lo = Math.min(0.8, Math.floor(Math.min(...d.map((g) => g.median_ratio)) * 20) / 20);
-    const hi = Math.max(1.05, Math.ceil(Math.max(...d.map((g) => g.median_ratio)) * 20) / 20);
-    const y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
-    for (let t = lo; t <= hi + 1e-9; t += 0.05) {
-      const v = +t.toFixed(2);
-      el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 1 ? "var(--muted)" : "var(--grid)", "stroke-dasharray": v === 1 ? "5 5" : "" }, s2);
-      el("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end" }, s2, Math.round(v * 100) + "%");
-    }
-    el("text", { x: W - R, y: y(1) - 8, "text-anchor": "end" }, s2, narrow ? "100% = sale price" : "100% = valued at exactly the sale price");
-    const bw = (W - L - R) / d.length;
-    const cx = (i) => L + i * bw + bw / 2;
-    el("path", { d: d.map((g, i) => `${i ? "L" : "M"}${cx(i)},${y(g.median_ratio)}`).join(""), fill: "none", stroke: "var(--accent)", "stroke-width": 2, opacity: 0.4 }, s2);
-    d.forEach((g, i) => {
-      const c = el("circle", { cx: cx(i), cy: y(g.median_ratio), r: 8, fill: "var(--accent)", stroke: "var(--card)", "stroke-width": 2 }, s2);
-      el("title", {}, c, `Homes that sold for ${money(g.price_min)}–${money(g.price_max)}: valued at ${Math.round(g.median_ratio * 100)}% of sale price (${g.n} sales)`);
-      el("text", { x: cx(i), y: y(g.median_ratio) + 24, "text-anchor": "middle", class: "lbl" }, s2, Math.round(g.median_ratio * 100) + "%");
-      if (!narrow || i % 2 === 0) el("text", { x: cx(i), y: H - 26, "text-anchor": "middle" }, s2, "$" + Math.round(g.price_min / 1000) + "k");
-    });
-    el("text", { x: L, y: H - 6 }, s2, "← cheaper homes");
-    el("text", { x: W - R, y: H - 6, "text-anchor": "end" }, s2, "more expensive homes →");
-    $("decile").replaceChildren(s2);
-    const avg = (a) => a.reduce((t, g) => t + g.median_ratio, 0) / a.length;
-    if (avg(d.slice(0, 3)) > avg(d.slice(-3)) + 0.03) {
-      const note = document.createElement("p");
-      note.className = "fair-note";
-      note.innerHTML = "<b>Cheaper homes tend to be valued closer to their sale price than expensive homes.</b> The gap is modest, but it means owners of cheaper homes can pay a bit more tax relative to what their home is worth. This pattern is common across the U.S.";
-      $("decile").after(note);
-    }
+    // Populate the group selector once summary.json is loaded.
+    const segs = s.segments || {};
+    const segKeys = Object.keys(segs);
+    renderStats = function (key) {
+      const seg = segs[key] || s;
+      const meta = segMeta(key);
+      const f = seg.fairness, d = f?.by_price_decile || [];
+      if (!f || !d.length) return;
+      const typical = Math.round(f.overall.median_ratio * 100);
+      $("fair-sub").innerHTML = `For a typical ${esc(meta.singular)}, the city's value was about <b>${typical}% of what it sold for</b>. But that isn't true for every home:`;
+      $("fair-chart-sub").textContent = `Homes that sold in ${(seg.fairness_window || s.fairness_window || "").replace("sales ", "")}, grouped from cheapest to most expensive. Each dot shows the city's value as a share of the sale price. We left out ${f.trimmed} unusual sales (for example, homes sold as-is for far below their value).`;
+      const W = Math.max(280, Math.min(800, Math.round($("decile").clientWidth || 800)));
+      const narrow = W < 520;
+      const H = narrow ? 236 : 260, L = narrow ? 34 : 48, R = narrow ? 8 : 12, T = 16, B = 48;
+      const s2 = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "City value as a share of sale price, by price tier" });
+      const lo = Math.min(0.8, Math.floor(Math.min(...d.map((g) => g.median_ratio)) * 20) / 20);
+      const hi = Math.max(1.05, Math.ceil(Math.max(...d.map((g) => g.median_ratio)) * 20) / 20);
+      const y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+      for (let t = lo; t <= hi + 1e-9; t += 0.05) {
+        const v = +t.toFixed(2);
+        el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 1 ? "var(--muted)" : "var(--grid)", "stroke-dasharray": v === 1 ? "5 5" : "" }, s2);
+        el("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end" }, s2, Math.round(v * 100) + "%");
+      }
+      el("text", { x: W - R, y: y(1) - 8, "text-anchor": "end" }, s2, narrow ? "100% = sale price" : "100% = valued at exactly the sale price");
+      const bw = (W - L - R) / d.length;
+      const cx = (i) => L + i * bw + bw / 2;
+      el("path", { d: d.map((g, i) => `${i ? "L" : "M"}${cx(i)},${y(g.median_ratio)}`).join(""), fill: "none", stroke: "var(--accent)", "stroke-width": 2, opacity: 0.4 }, s2);
+      d.forEach((g, i) => {
+        const c = el("circle", { cx: cx(i), cy: y(g.median_ratio), r: 8, fill: "var(--accent)", stroke: "var(--card)", "stroke-width": 2 }, s2);
+        el("title", {}, c, `Homes that sold for ${money(g.price_min)}–${money(g.price_max)}: valued at ${Math.round(g.median_ratio * 100)}% of sale price (${g.n} sales)`);
+        el("text", { x: cx(i), y: y(g.median_ratio) + 24, "text-anchor": "middle", class: "lbl" }, s2, Math.round(g.median_ratio * 100) + "%");
+        if (!narrow || i % 2 === 0) el("text", { x: cx(i), y: H - 26, "text-anchor": "middle" }, s2, "$" + Math.round(g.price_min / 1000) + "k");
+      });
+      el("text", { x: L, y: H - 6 }, s2, "← cheaper homes");
+      el("text", { x: W - R, y: H - 6, "text-anchor": "end" }, s2, "more expensive homes →");
+      $("decile").replaceChildren(s2);
+      const avg = (a) => a.reduce((t, g) => t + g.median_ratio, 0) / a.length;
+      $("fair-note").innerHTML = d.length >= 6 && avg(d.slice(0, 3)) > avg(d.slice(-3)) + 0.03
+        ? `<p class="fair-note"><b>Cheaper homes tend to be valued closer to their sale price than expensive homes.</b> The gap is modest, but it means owners of cheaper homes can pay a bit more tax relative to what their home is worth. This pattern is common across the U.S.</p>`
+        : "";
 
-    const years = Object.keys(s.backtest);
-    const row = (label, fn) => `<tr><td>${label}</td>${years.map((yv) => `<td>${fn(s.backtest[yv])}</td>`).join("")}</tr>`;
-    $("bt").innerHTML = `<tr><th></th>${years.map((yv) => `<th>${yv}</th>`).join("")}</tr>` +
-      row("Homes tested", (a) => a.test_sales.toLocaleString()) +
-      row("Our model was typically off by*", (a) => pct(a.model_median_abs_pct_error)) +
-      row("The city's value was typically off by", (a) => pct(a.assessor_median_abs_pct_error));
-    $("bt").insertAdjacentHTML("afterend", `<p class="small muted">*Our model estimates the price for the month each home sold, using only data from before January. The city's value is set for January 2 and isn't adjusted for later price changes, so part of its gap is timing.</p>`);
-    const latest = s.backtest[years[years.length - 1]];
-    if (latest?.by_price_quintile) {
-      // Citywide coverage hides tiers where the ranges are off, so show the same check tier by tier.
-      const names = ["cheapest fifth", "second fifth", "middle fifth", "fourth fifth", "most expensive fifth"];
-      $("bt").closest(".tablewrap").insertAdjacentHTML("afterend",
-        `<p class="small muted" style="margin-top:16px">The same check split by sale price (${years[years.length - 1]}). A 90% range should hold about 9 in 10 prices in every tier, not only overall:</p>` +
-        `<div class="tablewrap"><table><tr><th>Sale price</th><th>Off by</th><th>In 90%</th><th>In 50%</th></tr>` +
-        latest.by_price_quintile.map((t, i) => `<tr title="${t.sales} sales"><td>${names[i] ?? ""}</td><td>${pct(t.model_median_abs_pct_error)}</td><td>${pct(t.interval_coverage)}</td><td>${pct(t.likely_range_coverage)}</td></tr>`).join("") +
-        `</table></div>`);
-    }
-    if (s.live?.length) {
-      const live = s.live.slice(-12).reverse();
-      $("bt").closest(".tablewrap").insertAdjacentHTML("afterend", `<h4>Checking our published estimates as homes sell</h4>` +
+      const bt = seg.backtest || {};
+      const years = Object.keys(bt);
+      const row = (label, fn) => `<tr><td>${label}</td>${years.map((yv) => `<td>${fn(bt[yv])}</td>`).join("")}</tr>`;
+      $("bt").innerHTML = years.length ? `<tr><th></th>${years.map((yv) => `<th>${yv}</th>`).join("")}</tr>` +
+        row("Homes tested", (a) => a.test_sales.toLocaleString()) +
+        row("Our model was typically off by*", (a) => pct(a.model_median_abs_pct_error)) +
+        row("The city's value was typically off by", (a) => pct(a.assessor_median_abs_pct_error)) : "";
+      $("bt-note").textContent = years.length
+        ? "*Our model estimates the price for the month each home sold, using only data from before January. The city's value is set for January 2 and isn't adjusted for later price changes, so part of its gap is timing."
+        : "Not enough recent sales in this group to run the backtest.";
+      const latest = years.length ? bt[years[years.length - 1]] : null;
+      const quint = latest?.by_price_quintile;
+      $("bt-quint").innerHTML = quint ? (() => {
+        const names = ["cheapest fifth", "second fifth", "middle fifth", "fourth fifth", "most expensive fifth"];
+        return `<p class="small muted" style="margin-top:16px">The same check split by sale price (${years[years.length - 1]}). A 90% range should hold about 9 in 10 prices in every tier, not only overall:</p>` +
+          `<div class="tablewrap"><table><tr><th>Sale price</th><th>Off by</th><th>In 90%</th><th>In 50%</th></tr>` +
+          quint.map((t, i) => `<tr title="${t.sales} sales"><td>${names[i] ?? ""}</td><td>${pct(t.model_median_abs_pct_error)}</td><td>${pct(t.interval_coverage)}</td><td>${pct(t.likely_range_coverage)}</td></tr>`).join("") +
+          `</table></div>`;
+      })() : "";
+      const liveAll = seg.live || [];
+      const live = liveAll.slice(-12).reverse();
+      $("live-wrap").innerHTML = live.length ? `<h4>Checking our published estimates as homes sell</h4>` +
         `<p class="small muted">Each month we save the estimates and ranges shown on this page, then check them against homes that sold later that month. The model never saw those sales. A well-calibrated 90% range should contain about 90% of prices, and the 50% range about half.</p>` +
         `<div class="tablewrap"><table><tr><th>Month</th><th>Homes sold</th><th>Typically off by</th><th>In 90% range</th><th>In 50% range</th></tr>` +
         live.map((m) => `<tr><td>${m.month}</td><td>${m.sales}</td><td>${pct(m.median_abs_pct_error)}</td><td>${pct(m.range90_coverage)}</td><td>${pct(m.range50_coverage)}</td></tr>`).join("") +
-        `</table></div>`);
+        `</table></div>` : "";
+    };
+    if (segKeys.length) {
+      $("seg-select").innerHTML = segKeys.map((k) => `<option value="${k}">${esc(segs[k].label || k)}</option>`).join("");
+      $("seg-select").onchange = () => renderStats($("seg-select").value);
+      renderStats(segKeys.includes("minneapolis_house") ? "minneapolis_house" : segKeys[0]);
+    } else {
+      renderStats("minneapolis_house");
     }
     $("why-no-verdict").textContent = "Why don't we just tell you \"your value is too high\"? We tried. About 1 in 5 homes we would have flagged still sold for more than the city's value, which is too often to be sure. So we show you the comparison and let you decide.";
 

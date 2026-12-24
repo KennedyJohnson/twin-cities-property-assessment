@@ -12,6 +12,7 @@ range, and nearby comparable sales (public sale records). No owner names.
 Usage: python pipeline/build_site.py
 """
 import json
+import os
 import shutil
 from pathlib import Path
 
@@ -22,6 +23,7 @@ from sklearn.neighbors import BallTree
 import build_neighborhoods
 import live_coverage
 import model as M
+import segments
 import validate
 from atomic import publish
 from years import local_assessment_year
@@ -73,16 +75,17 @@ def comp_lists(parcels, sales, value_date):
     tree = BallTree(w[["X", "Y"]].to_numpy())
     max_r = max(t[0] for t in COMP_TIERS)
     near, dist = tree.query_radius(parcels[["X", "Y"]].to_numpy(), r=max_r, return_distance=True)
-    area, yb, pid, lot = (w[c].to_numpy() for c in ["ABOVEGROUNDAREA", "YEARBUILT", "PID", "PARCELAREA"])
+    area, yb, pid, lot = (w[c].to_numpy() for c in ["ABOVEGROUNDAREA", "YEARBUILT", "PID_KEY", "PARCELAREA"])
     out, tiers = [], []
-    for (a, y, p, lt), cand, d in zip(parcels[["ABOVEGROUNDAREA", "YEARBUILT", "PID", "PARCELAREA"]].to_numpy(), near, dist):
+    for (a, y, p, lt), cand, d in zip(parcels[["ABOVEGROUNDAREA", "YEARBUILT", "PID_KEY", "PARCELAREA"]].to_numpy(), near, dist):
         if not (a > 0 and y > 1800):
             out.append(np.array([], dtype=int))
             tiers.append(-1)
             continue
         size_gap = np.abs(area[cand] / a - 1)
         age_gap = np.abs(yb[cand] - y)
-        lot_gap = np.abs(lot[cand] / lt - 1) if lt > 0 else np.zeros(len(cand))
+        lot_gap = np.abs(lot[cand] / lt - 1) if (pd.notna(lt) and lt > 0) else np.zeros(len(cand))
+        lot_gap = np.where(np.isfinite(lot_gap), lot_gap, 0.0)
         not_self = pid[cand] != p if pd.notna(p) else np.ones(len(cand), bool)
         chosen, tier = np.array([], dtype=int), -1
         for t, (radius, size_tol, age_tol, months, lot_tol) in enumerate(COMP_TIERS):
@@ -116,42 +119,38 @@ def fairness(res, sales_after):
                 "prd": round(float(r.mean() / (g.TOTALVALUE.sum() / g.price.sum())), 3),
                 "share_over_110": round(float((r > 1.10).mean()), 3)}
 
-    t["decile"] = pd.qcut(t.price, 10, labels=False)
+    t["decile"] = pd.qcut(t.price, 10, labels=False, duplicates="drop")
     by_comm = {c: stats(g) for c, g in t.groupby("COMMUNITY") if len(g) >= MIN_GROUP}
     return {"overall": stats(t), "trimmed": int(n_all - len(t)), "by_price_decile": [stats(g) | {"price_min": int(g.price.min()), "price_max": int(g.price.max())}
                                                      for _, g in t.groupby("decile")],
             "by_community": by_comm}
 
 
-def main():
-    validate.check_inputs(M.DATA)
-    df = M.load(ASMT_YEAR, sorted(M.DATA.glob("hennepin_*.csv.gz"))[-1].name)
+def build_one(job):
+    """Assess one (city, property type) segment; runs in a worker process when available."""
+    seg, asmt_year, value_date, now, built, bt = job
+    meta = segments.SEGMENTS[seg]
+    df = segments.load(seg, asmt_year)
     sales = M.qualified_sales(df)
-    before = sales[sales.SALE_DATE < VALUE_DATE]
-    after = sales[sales.SALE_DATE >= VALUE_DATE]
-
-    # The model learns from every sale to date; comparisons with the city's value use its estimate at the
-    # valuation date, and the page also shows its expected sale price for the current month.
-    res = M.assess(df, before, VALUE_DATE, model_sales=sales)
-    now = pd.Timestamp.today().normalize().replace(day=1)
+    before = sales[sales.SALE_DATE < value_date]
+    after = sales[sales.SALE_DATE >= value_date]
+    res = M.assess(df, before, value_date, model_sales=sales)
     est_now, ranges_now = M.predict(res.attrs["models"], res, now)
     res = res.assign(est_now=est_now, low_now=ranges_now[0.10][0], high_now=ranges_now[0.10][1],
                      low50_now=ranges_now[0.50][0], high50_now=ranges_now[0.50][1])
-    # Homes without a county match still have the city's building data, so they get context too.
     complete = res.ABOVEGROUNDAREA.gt(300) & res.YEARBUILT.gt(1800) & (res.PETITION_REVIEW_IND != "T")
-    w, comps, tiers = comp_lists(res, before, VALUE_DATE)
+    w, comps, tiers = comp_lists(res, before, value_date)
 
-    shutil.rmtree(STAGE, ignore_errors=True)
-    (STAGE / "zip").mkdir(parents=True)
-    by_zip, index, oks = {}, {}, []
+    oks, entries = [], []
     for i, r in enumerate(res.itertuples()):
-        addr = r.county_addr if isinstance(r.county_addr, str) else " ".join(str(r.ADDRESSFORMATTED).split())
-        zc = str(int(r.ZIP1)) if pd.notna(r.ZIP1) else "unknown"
+        addr = r.addr if isinstance(r.addr, str) and r.addr else (
+            r.county_addr if isinstance(r.county_addr, str) else " ".join(str(r.ADDRESSFORMATTED).split()))
+        zc = str(r.ZIP1) if pd.notna(r.ZIP1) and str(r.ZIP1) not in ("<NA>", "nan") else "unknown"
         c = w.iloc[comps[i]] if len(comps[i]) else w.iloc[[]]
         enough = bool(complete.iloc[i] and tiers[i] >= 0)
         oks.append(enough)
         entry = {
-            "a": addr, "nb": r.NEIGHBORHOOD, "v": int(r.TOTALVALUE),
+            "a": addr, "nb": r.NB, "seg": seg, "v": int(r.TOTALVALUE),
             "sqft": int(r.ABOVEGROUNDAREA) if pd.notna(r.ABOVEGROUNDAREA) else None,
             "yb": int(r.YEARBUILT) if pd.notna(r.YEARBUILT) else None,
             "bd": int(r.TOTALBEDROOMS) if pd.notna(r.TOTALBEDROOMS) else None,
@@ -171,38 +170,89 @@ def main():
                              None if pd.isna(x.TOTALBEDROOMS) else int(x.TOTALBEDROOMS),
                              None if pd.isna(x.TOTALBATHROOMS) else float(x.TOTALBATHROOMS)]
                             for x in c.head(MAX_COMPS).itertuples()]}
-        by_zip.setdefault(zc, {})[addr] = entry
-        index[addr] = zc
+        entries.append((seg, addr, zc, entry))
+
+    fair = fairness(res, after) if len(after) >= 20 else None
+    live = live_coverage.report(sales, seg)
+    summary = {
+        "label": meta["label"], "singular": meta["singular"], "city": meta["city"], "type": meta["type"],
+        "parcels": int(len(res)), "with_context": int(sum(oks)),
+        "training_sales": int(res.attrs["train_sales"]), "estimate_month": now.strftime("%Y-%m"),
+        "backtest": {y: v["accuracy"] for y, v in bt.items()},
+        "flag_backtest": {y: next(g for g in v["grid"] if g["model_margin"] == 0 and g["comp_margin"] == 0.1 and g["min_comps"] == 5)
+                          for y, v in bt.items()},
+        "fairness": fair,
+        "live": live,
+        "fairness_window": f"sales {after.SALE_DATE.min():%b %Y}–{after.SALE_DATE.max():%b %Y}" if len(after) else "",
+    }
+    snap = res[["PID", "est_now", "low_now", "high_now", "low50_now", "high50_now"]].copy()
+    print(f"{seg}: {len(res):,} parcels, {sum(oks):,} compared, {len(after):,} post-valuation sales", flush=True)
+    return {"seg": seg, "entries": entries, "summary": summary, "snap": snap, "oks": oks}
+
+
+def main():
+    validate.check_inputs(M.DATA)
+    asmt_year = ASMT_YEAR
+    value_date = VALUE_DATE
+    backtest = json.loads((M.DATA / "backtest.json").read_text())
+    now = pd.Timestamp.today().normalize().replace(day=1)
+    built = pd.Timestamp.today().strftime("%Y-%m-%d")
+    jobs = [(seg, asmt_year, value_date, now, built, backtest[seg]) for seg in segments.SEGMENTS]
+    workers = int(os.environ.get("SEG_WORKERS", min(4, os.cpu_count() or 1)))
+    if workers > 1:
+        from concurrent.futures import ProcessPoolExecutor
+        with ProcessPoolExecutor(max_workers=workers) as ex:
+            results = list(ex.map(build_one, jobs))
+    else:
+        results = [build_one(j) for j in jobs]
+
+    all_entries, seg_summary, trackers = [], {}, []
+    for r in results:
+        all_entries.extend(r["entries"])
+        seg_summary[r["seg"]] = r["summary"]
+        trackers.append((r["seg"], r["snap"], r["oks"]))
+
+    # A handful of addresses exist in both cities (border streets) or in two segments. Disambiguate
+    # those search keys with the city and property type so every home stays reachable.
+    counts = {}
+    for _, addr, _, _ in all_entries:
+        counts[addr] = counts.get(addr, 0) + 1
+    by_zip, index = {}, {}
+    for seg, addr, zc, entry in all_entries:
+        key = addr if counts[addr] == 1 else f"{addr} ({segments.SEGMENTS[seg]['city']} {segments.SEGMENTS[seg]['type']})"
+        by_zip.setdefault(zc, {})[key] = entry
+        index[key] = zc
+
+    shutil.rmtree(STAGE, ignore_errors=True)
+    (STAGE / "zip").mkdir(parents=True)
     for zc, entries in by_zip.items():
         # One file per ZIP would be several megabytes to show a single home, so each ZIP is split
         # 16 ways by an address checksum. site/app.js computes the same slice (shardOf) and fetches
         # only that one; the empty slices are still written so the set of URLs is fixed.
         (STAGE / "zip" / zc).mkdir(parents=True, exist_ok=True)
-        for s in range(SHARDS):
-            part = {a: e for a, e in entries.items() if shard_of(a) == s}
-            (STAGE / "zip" / zc / f"{s}.json").write_text(json.dumps(part, separators=(",", ":")), encoding="utf-8")
+        for shard in range(SHARDS):
+            part = {a: e for a, e in entries.items() if shard_of(a) == shard}
+            (STAGE / "zip" / zc / f"{shard}.json").write_text(json.dumps(part, separators=(",", ":")), encoding="utf-8")
     (STAGE / "addresses.json").write_text(json.dumps(index, separators=(",", ":")), encoding="utf-8")
 
-    # Save what was published this month so later builds can check it against sales that close afterwards.
-    # Done after publish: tracking must describe numbers that actually went live.
-
-    backtest = json.loads((M.DATA / "backtest.json").read_text())
+    # The top-level stats stay the Minneapolis single-family headline (README backtest table and
+    # backwards compatibility); the site reads per-group stats from `segments`.
+    top = seg_summary["minneapolis_house"]
     summary = {
-        "assessment_year": ASMT_YEAR, "value_date": VALUE_DATE, "built": pd.Timestamp.today().strftime("%Y-%m-%d"),
-        "parcels": int(len(res)), "with_context": int(sum(e["ok"] for z in by_zip.values() for e in z.values())),
-        "training_sales": int(res.attrs["train_sales"]), "estimate_month": now.strftime("%Y-%m"),
-        "backtest": {y: v["accuracy"] for y, v in backtest.items()},
-        "flag_backtest": {y: next(g for g in v["grid"] if g["model_margin"] == 0 and g["comp_margin"] == 0.1 and g["min_comps"] == 5)
-                          for y, v in backtest.items()},
-        "fairness": fairness(res, after),
-        "live": live_coverage.report(sales),
-        "fairness_window": f"sales {after.SALE_DATE.min():%b %Y}–{after.SALE_DATE.max():%b %Y}",
+        "assessment_year": asmt_year, "value_date": value_date, "built": built,
+        "parcels": top["parcels"], "with_context": top["with_context"],
+        "training_sales": top["training_sales"], "estimate_month": top["estimate_month"],
+        "backtest": top["backtest"], "flag_backtest": top["flag_backtest"],
+        "fairness": top["fairness"], "live": top["live"], "fairness_window": top["fairness_window"],
+        "segments": seg_summary,
     }
     (STAGE / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
     build_neighborhoods.main(STAGE)
     print(validate.check_outputs(STAGE))
     publish(STAGE, OUT)
-    live_coverage.snapshot(res, oks, now, pd.Timestamp.today().normalize())
+    built_ts = pd.Timestamp.today().normalize()
+    for seg, snap_res, oks in trackers:
+        live_coverage.snapshot(snap_res, oks, now, built_ts, seg)
     print(json.dumps({k: summary[k] for k in ["parcels", "with_context", "training_sales", "fairness_window"]}))
     print(json.dumps(summary["fairness"]["overall"]), [d["median_ratio"] for d in summary["fairness"]["by_price_decile"]])
 
