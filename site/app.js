@@ -4,7 +4,7 @@
   const money = (v) => "$" + Math.round(v).toLocaleString("en-US");
   const pct = (v, d = 0) => (v * 100).toFixed(d) + "%";
   const NS = "http://www.w3.org/2000/svg";
-  let index = null, keys = [], summary = null, renderStats = null;
+  let index = null, keys = [], keyNorms = [], byNorm = new Map(), summary = null, renderStats = null;
   // A whole ZIP is several megabytes of homes, and a lookup needs one of them: build_site.py splits
   // each ZIP into SHARDS files by an address checksum, and this is the same checksum.
   const SHARDS = 16;
@@ -31,7 +31,12 @@
   // ---- search ----
   const getJSON = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`); return r.json(); });
   // Address index: loading -> ready | failed. indexReady resolves true once `index` is set, false if it failed.
-  const indexReady = getJSON("data/addresses.json").then((d) => { index = d; keys = Object.keys(d); return true; }).catch((err) => {
+  const indexReady = getJSON("data/addresses.json").then((d) => {
+    index = d; keys = Object.keys(d);
+    keyNorms = keys.map((k) => [k, norm(k)]);
+    byNorm = new Map(keyNorms.map(([k, nk]) => [nk, k]));
+    return true;
+  }).catch((err) => {
     console.error(err);
     $("q").placeholder = "Address search couldn't load. Try refreshing the page.";
     return false;
@@ -47,8 +52,8 @@
       return;
     }
     matches = [];
-    for (const k of keys) { if (k.startsWith(q)) { matches.push(k); if (matches.length >= 8) break; } }
-    if (matches.length < 8) for (const k of keys) { if (!k.startsWith(q) && k.includes(q)) { matches.push(k); if (matches.length >= 8) break; } }
+    for (const [k, nk] of keyNorms) { if (nk.startsWith(q)) { matches.push(k); if (matches.length >= 8) break; } }
+    if (matches.length < 8) for (const [k, nk] of keyNorms) { if (!nk.startsWith(q) && nk.includes(q)) { matches.push(k); if (matches.length >= 8) break; } }
     active = -1;
     box.innerHTML = matches.map((m, i) => `<button type="button" data-i="${i}">${esc(title(m))} <span class="muted small">${index[m]}</span></button>`).join("")
       || `<div class="muted small" style="padding:10px 16px">No matching house, duplex or condo in Minneapolis or Saint Paul.</div>`;
@@ -164,9 +169,12 @@
       <p class="muted small">${facts}</p>
       <p class="small noprint"><a href="${MAP_URL}?q=${encodeURIComponent(title(h.a) + ", " + cityName + ", MN")}" target="_blank" rel="noopener" title="Safety, amenities and transit scores for this neighborhood">Neighborhood scores on the Living Quality Map ↗</a></p>`;
     if (!h.ok) {
+      const why = h.nc > 0
+        ? `We found ${h.nc} similar nearby sale${h.nc === 1 ? "" : "s"}, but this home has a flag in the assessing data or is missing details (like living area or year built), so we'd rather not call the value high or low.`
+        : `We couldn't find enough similar homes that sold nearby to compare it with, so we'd rather not guess.`;
       box.innerHTML = `<div class="card">${head}
         <p class="big">The city values this home at <b>${money(h.v)}</b>.</p>
-        <p>We couldn't find enough similar homes that sold nearby to compare it with, so we'd rather not guess.</p>${helpFor(segKey)}</div>`;
+        <p>${why}</p>${helpFor(segKey)}</div>`;
       return;
     }
     const prices = h.c.map((c) => c[3]).sort((a, b) => a - b);
@@ -183,9 +191,9 @@
       extra = `<p>This doesn't mean the value is wrong. The city may know things we can't, like updates or the condition inside. But if your home isn't in better shape than these, it may be worth a call to the assessor.</p>`;
     } else if (compsLow && modelLow) {
       lead = `That's <b>on the low side</b>: lower than ${share(1 - h.pct)} of similar homes nearby sold for, and below our own estimate.`;
-      extra = `<p>A lower value usually means a lower tax bill, so there's nothing to do here.</p>`;
+      extra = `<p>A lower value may mean a lower tax bill, but levies and rates can still change, and you can ask the assessor to review the value.</p>`;
     } else if (compsHigh || compsLow) {
-      lead = `The picture is <b>mixed</b>. Similar homes nearby sold for ${compsHigh ? "less" : "more"}, but our estimate, which also accounts for lot size and exact location, puts this home at about ${round(h.e)} as of January.`;
+      lead = `The picture is <b>mixed</b>. Similar homes nearby sold for ${compsHigh ? "less" : "more"}, but our estimate, which also accounts for lot size and exact location, puts this home at about ${round(h.e)} as of January ${year}.`;
       extra = `<p>When the two checks disagree, something about this home (a bigger lot, a standout location, its condition) probably sets it apart from the nearby sales. The city's value looks reasonable given that.</p>`;
     } else {
       lead = `That's <b>about the same</b> as what similar homes nearby sold for.`;
@@ -202,7 +210,7 @@
       <div id="strip" style="margin-top:12px"></div>
       <details style="margin-top:16px"><summary><b>See the similar homes</b></summary>
         <p class="small muted">Prices are updated to January ${year} using how much ${esc(cityName)} prices for this property type changed since each sale.</p>
-        <div class="tablewrap"><table><tr><th>Address</th><th>Sold</th><th>Price then</th><th>Price today*</th><th>Sq ft</th><th>Built</th><th>Beds / baths</th></tr>
+        <div class="tablewrap"><table><tr><th>Address</th><th>Sold</th><th>Price then</th><th>Price in Jan ${year}*</th><th>Sq ft</th><th>Built</th><th>Beds / baths</th></tr>
           ${h.c.map((c) => `<tr><td>${esc(title(c[0]))}</td><td>${new Date(c[1] + "-15").toLocaleString("en-US", { month: "short", year: "numeric" })}</td><td>${money(c[2])}</td><td>${money(c[3])}</td><td>${c[4].toLocaleString()}</td><td>${c[5]}</td><td>${c[6] ?? "–"} / ${c[7] ?? "–"}</td></tr>`).join("")}
         </table></div>
         <p class="small muted">*Estimated price as of January ${year}.</p>
@@ -272,7 +280,13 @@
       const seg = segs[key] || s;
       const meta = segMeta(key);
       const f = seg.fairness, d = f?.by_price_decile || [];
-      if (!f || !d.length) return;
+      if (!f || !d.length) {
+        $("fair-sub").textContent = "Not enough recent sales in this group yet.";
+        $("fair-chart-sub").textContent = ""; $("fair-note").innerHTML = "";
+        $("decile").replaceChildren(); $("bt").innerHTML = ""; $("bt-note").textContent = "";
+        $("bt-quint").innerHTML = ""; $("live-wrap").innerHTML = "";
+        return;
+      }
       const typical = Math.round(f.overall.median_ratio * 100);
       $("fair-sub").innerHTML = `For a typical ${esc(meta.singular)}, the city's value was about <b>${typical}% of what it sold for</b>. But that isn't true for every home:`;
       $("fair-chart-sub").textContent = `Homes that sold in ${(seg.fairness_window || s.fairness_window || "").replace("sales ", "")}, grouped from cheapest to most expensive. Each dot shows the city's value as a share of the sale price. We left out ${f.trimmed} unusual sales (for example, homes sold as-is for far below their value).`;
@@ -301,9 +315,12 @@
       el("text", { x: L, y: H - 6 }, s2, "← cheaper homes");
       el("text", { x: W - R, y: H - 6, "text-anchor": "end" }, s2, "more expensive homes →");
       $("decile").replaceChildren(s2);
-      const avg = (a) => a.reduce((t, g) => t + g.median_ratio, 0) / a.length;
-      $("fair-note").innerHTML = d.length >= 6 && avg(d.slice(0, 3)) > avg(d.slice(-3)) + 0.03
-        ? `<p class="fair-note"><b>Cheaper homes tend to be valued closer to their sale price than expensive homes.</b> The gap is modest, but it means owners of cheaper homes can pay a bit more tax relative to what their home is worth. This pattern is common across the U.S.</p>`
+      const mae = (a) => a.reduce((t, g) => t + Math.abs(g.median_ratio - 1), 0) / a.length;
+      const gap = d.length >= 6 ? mae(d.slice(-3)) - mae(d.slice(0, 3)) : 0;
+      $("fair-note").innerHTML = Math.abs(gap) > 0.03
+        ? (gap > 0
+          ? `<p class="fair-note"><b>Cheaper homes tend to be valued closer to their sale price than expensive homes.</b> In this group, the cheapest three tiers are off by about ${Math.round(mae(d.slice(0, 3)) * 100)}% versus ${Math.round(mae(d.slice(-3)) * 100)}% for the most expensive three. That means owners of cheaper homes can pay a bit more tax relative to what their home is worth. This pattern is common across the U.S.</p>`
+          : `<p class="fair-note"><b>Cheaper homes tend to be valued further from their sale price than expensive homes.</b> In this group, the cheapest three tiers are off by about ${Math.round(mae(d.slice(0, 3)) * 100)}% versus ${Math.round(mae(d.slice(-3)) * 100)}% for the most expensive three. That can mean owners of cheaper homes pay more tax relative to what their home is worth.</p>`)
         : "";
 
       const bt = seg.backtest || {};
@@ -328,7 +345,7 @@
       const liveAll = seg.live || [];
       const live = liveAll.slice(-12).reverse();
       $("live-wrap").innerHTML = live.length ? `<h4>Checking our published estimates as homes sell</h4>` +
-        `<p class="small muted">Each month we save the estimates and ranges shown on this page, then check them against homes that sold later that month. The model never saw those sales. A well-calibrated 90% range should contain about 90% of prices, and the 50% range about half.</p>` +
+        `<p class="small muted">Each month we save the estimates and ranges shown on this page, then check them against homes that sold the following month. The model never saw those sales. A well-calibrated 90% range should contain about 90% of prices, and the 50% range about half.</p>` +
         `<div class="tablewrap"><table><tr><th>Month</th><th>Homes sold</th><th>Typically off by</th><th>In 90% range</th><th>In 50% range</th></tr>` +
         live.map((m) => `<tr><td>${m.month}</td><td>${m.sales}</td><td>${pct(m.median_abs_pct_error)}</td><td>${pct(m.range90_coverage)}</td><td>${pct(m.range50_coverage)}</td></tr>`).join("") +
         `</table></div>` : "";
@@ -342,13 +359,14 @@
     }
     $("why-no-verdict").textContent = "Why don't we just tell you \"your value is too high\"? We tried. About 1 in 5 homes we would have flagged still sold for more than the city's value, which is too often to be sure. So we show you the comparison and let you decide.";
 
-    const hash = decodeURIComponent(location.hash.slice(1));
+    let hash = "";
+    try { hash = decodeURIComponent(location.hash.slice(1)); } catch (err) { console.error(err); }
     // A hash that isn't an exact key (e.g. "3217 48th Avenue South" from the map) is normalized; failing that it
     // pre-fills the search box so the suggestions show.
     if (hash) {
       indexReady.then((ok) => {
         if (!ok) return;
-        const key = index[hash] ? hash : norm(hash);
+        const key = index[hash] ? hash : (byNorm.get(norm(hash)) || norm(hash));
         if (index[key]) choose(key);
         else { $("q").value = hash; $("q").dispatchEvent(new Event("input")); $("q").focus(); }
       });

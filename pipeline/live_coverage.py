@@ -1,10 +1,11 @@
 """Live check of the published estimates against sales that closed after they were published.
 
 Each monthly build saves the estimate and ranges it published for that month (`tracking/estimates_YYYY-MM.csv.gz`,
-parcel ID + numbers only). Later builds join those snapshots to qualified sales that closed in the estimate month
-after the snapshot was built, which the model could not have seen, and report how often the 90% and 50% ranges
-actually contained the sale price. The backtest answers the same question for past years; this one keeps
-answering it for the estimates people actually saw.
+parcel ID + numbers only). Later builds join those snapshots to qualified sales that closed in the following
+month, which the model could not have seen, and report how often the 90% and 50% ranges actually contained the
+sale price. The backtest answers the same question for past years; this one keeps answering it for the estimates
+people actually saw. Following-month sales are used because county sale dates are often month-precision (on the
+1st), so same-month sales cannot be proven to have closed after the snapshot was built.
 """
 from pathlib import Path
 
@@ -41,8 +42,7 @@ def report(sales: pd.DataFrame, seg: str = "minneapolis_house") -> list[dict]:
     for path in paths:
         month = pd.Period(path.name.removeprefix(prefix).removesuffix(".csv.gz"), "M")
         snap = pd.read_csv(path, dtype={"PID": "Int64"})
-        built = pd.Timestamp(snap.built.iloc[0])
-        later = sales[(sales.SALE_DATE.dt.to_period("M") == month) & (sales.SALE_DATE > built)]
+        later = sales[sales.SALE_DATE.dt.to_period("M") == month + 1]
         j = later.assign(PID=_pid(later.PID).astype("Int64"))[["PID", "SALE_PRICE"]].merge(snap, on="PID")
         if len(j) < MIN_SALES:
             continue
