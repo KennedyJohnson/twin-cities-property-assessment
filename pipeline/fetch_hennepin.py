@@ -21,10 +21,11 @@ from arcgis import fetch_layer
 LAYER = "https://gis.hennepin.us/arcgis/rest/services/HennepinData/LAND_PROPERTY/MapServer/1"
 OUT = Path(__file__).resolve().parent.parent / "data"
 
-PROPERTY_TYPES = ["RESIDENTIAL"]  # single-family homes for v1
+# Single-family homes, condos/co-ops, townhouses and duplexes.
+PROPERTY_TYPES = ["RESIDENTIAL", "CONDOMINIUM", "RESIDENTIAL-TWO UNIT", "TOWNHOUSE", "COOPERATIVE HOUSING"]
 FIELDS = [
     "OBJECTID", "PID", "HOUSE_NO", "FRAC_HOUSE_NO", "STREET_NM", "ZIP_CD", "MUNIC_NM", "SCHOOL_DIST_NO",
-    "PR_TYP_NM1", "HMSTD_CD1", "BUILD_YR", "PARCEL_AREA",
+    "CONDO_NO", "PR_TYP_NM1", "HMSTD_CD1", "BUILD_YR", "PARCEL_AREA",
     "SALE_DATE", "SALE_PRICE", "SALE_CODE_NAME",
     "MKT_VAL_TOT", "LAND_MV1", "BLDG_MV1", "TAX_TOT", "PETITION_REVIEW_IND",
     "LAT", "LON",

@@ -53,20 +53,21 @@
     var a = j.address || {};
     var city = a.city || a.town || a.village || "";
     if (!a.road) return say("We couldn't tell which street you're on. You can still type an address.");
-    if (city && city !== "Minneapolis") return say("You don't seem to be in Minneapolis (" + city + "), so there are no homes to suggest. You can still type a Minneapolis address.");
+    var okCities = ["Minneapolis", "Saint Paul", "St. Paul", "St Paul"];
+    if (city && okCities.indexOf(city) === -1) return say("You don't seem to be in Minneapolis or Saint Paul (" + city + "), so there are no homes to suggest. You can still type an address.");
     var street = normStreet(a.road), num = parseInt(a.house_number, 10);
     var keys = await loadKeys();
     var hits = [];
     function collect(match) {
       keys.forEach(function (k) {
         var m = /^(\d+)\s+(.*)$/.exec(k);
-        if (m && match(m[2])) hits.push({ k: k, n: parseInt(m[1], 10) });
+        if (m && match(m[2].replace(/ #.*$/, ""))) hits.push({ k: k, n: parseInt(m[1], 10) });
       });
     }
     var cands = variants(street);
     collect(function (s) { return cands.indexOf(s) !== -1; });
     if (!hits.length) collect(function (s) { return stripDir(s) === stripDir(street); });
-    if (!hits.length) return say("No single-family homes on " + a.road + " in our data. Try typing an address.");
+    if (!hits.length) return say("No homes on " + a.road + " in our data. Try typing an address.");
     var mid = isNaN(num) ? hits.map(function (h) { return h.n; }).sort(function (x, y) { return x - y; })[Math.floor(hits.length / 2)] : num;
     hits.sort(function (x, y) { return Math.abs(x.n - mid) - Math.abs(y.n - mid); });
     showChips(hits.slice(0, 4).map(function (h) { return h.k; }));

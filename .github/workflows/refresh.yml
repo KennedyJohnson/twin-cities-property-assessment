@@ -1,6 +1,6 @@
 name: Monthly data refresh
 
-# Re-pulls sales, permits, inspections and the newest published assessment year, rebuilds
+# Re-pulls sales, permits, inspections and the newest published assessment years (Minneapolis and Saint Paul), rebuilds
 # site/data, commits, and redeploys Pages. The assessment year is discovered, not hardcoded.
 on:
   schedule:
@@ -30,6 +30,8 @@ jobs:
       - run: pip install -r ../requirements.lock.txt
       - run: python fetch_hennepin.py
       - run: python fetch_minneapolis.py
+      - run: python fetch_ramsey.py
+      - run: python fetch_ramsey_sales.py
       - run: python fetch_sale_history.py
       - run: python fetch_permits.py
       - run: python fetch_condition.py
@@ -49,11 +51,16 @@ jobs:
           # Pushes made with GITHUB_TOKEN don't trigger other workflows, so start the deploy explicitly.
           gh workflow run pages.yml
       - name: Check a new assessment year has been published
-        # Minneapolis normally posts the new year's layer by spring.
+        # Minneapolis normally posts the new year's layer by spring; Ramsey via Socrata.
         run: |
           year=$(python years.py)
+          ramsey=$(python -c "from years import published_ramsey_years; print(published_ramsey_years()[-1])")
           if [ "$(date +%-m)" -ge 6 ] && [ "$year" -lt "$(date +%Y)" ]; then
-            echo "::error::Assessment data for $(date +%Y) not found (latest $year). Check opendata.minneapolismn.gov."
+            echo "::error::Minneapolis assessment data for $(date +%Y) not found (latest $year). Check opendata.minneapolismn.gov."
+            exit 1
+          fi
+          if [ "$(date +%-m)" -ge 6 ] && [ "$ramsey" -lt "$(date +%Y)" ]; then
+            echo "::error::Ramsey assessment data for $(date +%Y) not found (latest $ramsey). Check opendata.ramseycountymn.gov."
             exit 1
           fi
 

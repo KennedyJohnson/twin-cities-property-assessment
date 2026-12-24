@@ -15,8 +15,8 @@ ADDR = "100 TEST ST"
 
 
 def entry(**over):
-    e = {"a": ADDR, "nb": "DOWNTOWN WEST", "v": 400_000, "sqft": 1600, "yb": 1920, "bd": 3, "ba": 1.5,
-         "ok": True, "nc": 6, "tier": 0, "e": 390_000, "lo": 350_000, "hi": 430_000, "lo50": 370_000,
+    e = {"a": ADDR, "nb": "DOWNTOWN WEST", "seg": "minneapolis_house", "v": 400_000, "sqft": 1600, "yb": 1920,
+         "bd": 3, "ba": 1.5, "ok": True, "nc": 6, "tier": 0, "e": 390_000, "lo": 350_000, "hi": 430_000, "lo50": 370_000,
          "hi50": 410_000, "n": 400_000, "nlo": 360_000, "nhi": 440_000, "nlo50": 380_000, "nhi50": 420_000,
          "pct": 0.5, "cm": 395_000,
          "c": [[ADDR + " A", "2025-06", 380_000, 390_000, 1500, 1925, 3, 1.5]]}
@@ -24,20 +24,33 @@ def entry(**over):
     return e
 
 
-def summary(**over):
-    s = {"assessment_year": 2026, "value_date": "2026-01-01", "built": "2026-12-04", "parcels": 1,
-         "with_context": 1, "training_sales": 10_000, "estimate_month": "2026-12",
-         "backtest": {"2026": {"train_sales": 9000, "test_sales": 1000, "model_median_abs_pct_error": 0.09,
-                               "model_median_ratio": 1.0, "assessor_median_ratio": 0.89,
-                               "assessor_median_abs_pct_error": 0.14, "interval_coverage": 0.89,
-                               "likely_range_coverage": 0.5}},
+def segment(**over):
+    b = {"2026": {"train_sales": 9000, "test_sales": 1000, "model_median_abs_pct_error": 0.09,
+                  "model_median_ratio": 1.0, "assessor_median_ratio": 0.89,
+                  "assessor_median_abs_pct_error": 0.14, "interval_coverage": 0.89,
+                  "likely_range_coverage": 0.5}}
+    f = {"overall": {"median_ratio": 0.92}, "trimmed": 10,
+         "by_price_decile": [{"median_ratio": 0.9, "n": 100}, {"median_ratio": 0.95, "n": 100}]}
+    s = {"label": "Minneapolis houses", "singular": "Minneapolis house", "city": "Minneapolis", "type": "house",
+         "parcels": 1, "with_context": 1, "training_sales": 10_000, "estimate_month": "2026-12",
+         "backtest": b,
          "flag_backtest": {"2026": {"flagged_share_all_parcels": 0.1, "not_enough_data_share": 0.2,
                                     "flagged_sold_at_or_above_assessed": 0.4}},
-         "fairness": {"overall": {"median_ratio": 0.92}, "trimmed": 10,
-                      "by_price_decile": [{"median_ratio": 0.9, "n": 100}, {"median_ratio": 0.95, "n": 100}]},
+         "fairness": f,
          "live": [{"month": "2026-10", "sales": 50, "range90_coverage": 0.9, "range50_coverage": 0.5,
                    "median_abs_pct_error": 0.08, "median_ratio": 0.99}],
          "fairness_window": "sales Jan 2026–Oct 2026"}
+    s.update(over)
+    return s
+
+
+def summary(**over):
+    seg = segment()
+    s = {"assessment_year": 2026, "value_date": "2026-01-01", "built": "2026-12-04", "parcels": 1,
+         "with_context": 1, "training_sales": 10_000, "estimate_month": "2026-12",
+         "backtest": seg["backtest"], "flag_backtest": seg["flag_backtest"], "fairness": seg["fairness"],
+         "live": seg["live"], "fairness_window": seg["fairness_window"],
+         "segments": {"minneapolis_house": seg}}
     s.update(over)
     return s
 
@@ -72,9 +85,12 @@ def write_inputs(root: Path) -> Path:
             path = root / "hennepin_202612.csv.gz"
         elif kind == "minneapolis":
             path = root / "minneapolis_2026.csv.gz"
+        elif kind == "ramsey":
+            path = root / "ramsey_2026.csv.gz"
         else:
-            path = root / {"sale_history": "sale_history.csv.gz", "permits": "permits_sfd.csv.gz",
-                           "inspections": "inspections.csv.gz", "rental": "rental_licenses.csv.gz"}[kind]
+            path = root / {"sale_history": "sale_history.csv.gz", "ramsey_sales": "ramsey_sales.csv.gz",
+                           "permits": "permits_sfd.csv.gz", "inspections": "inspections.csv.gz",
+                           "rental": "rental_licenses.csv.gz"}[kind]
         date_field = validate.DATE_FIELD.get(kind)
         n = validate.MIN_ROWS[kind]
         rows = []
@@ -150,6 +166,13 @@ class OutputChecks(unittest.TestCase):
         self.assertIn("inconsistent", str(ctx.exception))
 
 
+    def test_unknown_entry_segment_fails(self):
+        self.assertFails("unknown segment", entry=entry(seg="minneapolis_boat"))
+
+    def test_empty_segments_fails(self):
+        self.assertFails("segments is empty", summary_doc=summary(segments={}))
+
+
 class InputChecks(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp()) / "data"
@@ -182,6 +205,25 @@ class InputChecks(unittest.TestCase):
         with self.assertRaises(validate.SchemaError) as ctx:
             validate.check_inputs(self.tmp)
         self.assertIn("truncated", str(ctx.exception))
+
+
+class SegmentHelpers(unittest.TestCase):
+    def test_six_city_type_segments(self):
+        import segments
+        self.assertEqual(set(segments.SEGMENTS), {
+            "minneapolis_house", "minneapolis_duplex", "minneapolis_condo",
+            "saint_paul_house", "saint_paul_duplex", "saint_paul_condo"})
+
+    def test_unit_canonicalization_matches_condo_labels(self):
+        import segments
+        self.assertEqual(segments.canon_unit(["#202", "1-A", "001", "R-201"]).tolist(), ["202", "1A", "1", "R201"])
+        self.assertEqual(segments.loose_unit(["R-201", "E101", "1A"]).tolist(), ["201", "101", "1"])
+
+    def test_street_core_drops_suffixes_and_directions(self):
+        import segments
+        self.assertEqual(segments.street_core("W BDE MAKA SKA PKWY"), "BDE MAKA SKA")
+        self.assertEqual(segments.street_core("3RD AVE S"), "3RD")
+        self.assertEqual(segments.street_core("LINCOLN ST NE"), "LINCOLN")
 
 
 class AtomicPublish(unittest.TestCase):

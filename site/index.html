@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Minneapolis Assessment Check</title>
-<meta name="description" content="Free context on a Minneapolis home's assessed value: how it compares with similar nearby sales, built on public data.">
+<title>Twin Cities Assessment Check</title>
+<meta name="description" content="Free context on a Twin Cities home's assessed value: how it compares with similar nearby sales, built on public data.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -99,10 +99,10 @@ footer .byline { font-family: var(--type); font-weight: 700; color: var(--ink); 
   <p class="lede">The city sets a value for your home each year, and your property tax is based on it. Type your address to see how that value compares with what similar homes near you actually sold for.</p>
 
   <div class="search">
-    <input id="q" type="search" autocomplete="off" placeholder="e.g. 2959 Lincoln St" aria-label="Address">
+    <input id="q" type="search" autocomplete="off" placeholder="e.g. 2959 Lincoln St or 353 Kellogg Blvd E" aria-label="Address">
     <div class="suggest" id="suggest" hidden></div>
   </div>
-  <p class="hint">Houses in Minneapolis only (not condos or duplexes yet). What you type stays in your browser. If you use your location, your browser asks first, and the coordinates go to OpenStreetMap only to find your street.</p>
+  <p class="hint">Minneapolis and Saint Paul houses, duplexes and condos. What you type stays in your browser. If you use your location, your browser asks first, and the coordinates go to OpenStreetMap only to find your street.</p>
   <div class="examples">Try <button type="button" class="btn" id="try-example" data-q="2959 Lincoln St">2959 Lincoln St</button> <button type="button" class="btn" id="use-location">📍 Use my location</button></div>
   <div class="examples" id="near"><span id="near-msg"></span><span id="near-chips" style="display:contents"></span></div>
 
@@ -110,11 +110,14 @@ footer .byline { font-family: var(--type); font-weight: 700; color: var(--ink); 
 
   <section id="fairness">
     <h2>Across the city</h2>
+    <p class="small muted">Showing citywide statistics for <label for="seg-select">group</label>:
+      <select id="seg-select" aria-label="Home group"></select></p>
     <p id="fair-sub"></p>
     <div class="card">
       <h3>How the city's values compare with sale prices</h3>
       <p class="small muted" id="fair-chart-sub"></p>
       <div id="decile"></div>
+      <div id="fair-note"></div>
     </div>
   </section>
 
@@ -122,12 +125,15 @@ footer .byline { font-family: var(--type); font-weight: 700; color: var(--ink); 
     <details class="card">
       <summary><b>How we did this, and how accurate it is</b></summary>
       <ul class="list">
-        <li>We looked at every regular home sale in Minneapolis over the past five years, using public records from the city and Hennepin County.</li>
-        <li><b>Similar homes</b> are houses within about half a mile that are close in size and age, sold in the two years before January. Their prices are updated to January using how much Minneapolis prices changed in that time.</li>
-        <li>We also built a computer model that estimates what a home would sell for in a given month, from its size, age, rooms, location, recent nearby sales, past sale and building permits, plus how Minneapolis prices move through the year. It never sees the city's values.</li>
+        <li>We looked at every regular sale over the past five years for Minneapolis (public records from the city and Hennepin County) and Saint Paul (Ramsey County and MetroGIS), covering houses, duplexes and condos separately.</li>
+        <li><b>Similar homes</b> are properties of the same type within about half a mile that are close in size and age, sold in the two years before January. Their prices are updated to January using how much prices changed in that city and property type in that time.</li>
+        <li>We also built a computer model that estimates what a home would sell for in a given month, from its size, age, rooms, location, recent nearby sales, past sale and (in Minneapolis) building permits, plus how prices move through the year. It never sees the city's values.</li>
       </ul>
       <p class="small muted">Tested on homes that sold <i>after</i> the city set its values:</p>
       <div class="tablewrap"><table id="bt"></table></div>
+      <p class="small muted" id="bt-note"></p>
+      <div id="bt-quint"></div>
+      <div id="live-wrap"></div>
       <p class="note small" id="why-no-verdict" style="margin-top:16px"></p>
     </details>
   </section>
@@ -138,18 +144,19 @@ footer .byline { font-family: var(--type); font-weight: 700; color: var(--ink); 
       <p>This is general information, not legal or tax advice, and we don't prepare, file or submit anything for you. These are the official starting points, in the order most appeals follow:</p>
       <ul class="list">
         <li><a href="https://www.minneapolismn.gov/resident-services/property-housing/property-values-taxes/market-value/appeal/process/" target="_blank" rel="noopener">City of Minneapolis: how to appeal your value</a> — the informal review with the assessor, then the Local Board of Appeal and Equalization.</li>
+        <li><a href="https://www.ramseycountymn.gov/residents/property-home/taxes-values/property-value/appealing-your-value" target="_blank" rel="noopener">Ramsey County: appealing your property value</a> — the Assessor's informal review and the local board of appeal process.</li>
         <li><a href="https://www.hennepincounty.gov/services/property/assessment" target="_blank" rel="noopener">Hennepin County: assessment and appeals</a> — the County Board of Appeal and Equalization, and the Tax Court option.</li>
         <li><a href="https://www.revenue.state.mn.us/appealing-property-value-and-classification" target="_blank" rel="noopener">Minnesota Department of Revenue: appealing property value and classification</a> — the statewide rules and the order of the boards.</li>
         <li><a href="https://mn.gov/tax-court/" target="_blank" rel="noopener">Minnesota Tax Court</a> — property tax petitions, forms, fees and the small-claims division.</li>
       </ul>
-      <p class="small muted">Deadlines and requirements are set by the city, county and court, and are printed on your valuation notice. Dates change every year, so check the official pages and your notice. We're not affiliated with the City of Minneapolis, Hennepin County or the Minnesota Tax Court.</p>
+      <p class="small muted">Deadlines and requirements are set by the city, county and court, and are printed on your valuation notice. Dates change every year, so check the official pages and your notice. We're not affiliated with the Cities of Minneapolis or Saint Paul, Hennepin or Ramsey County, or the Minnesota Tax Court.</p>
     </details>
   </section>
 
   <section id="privacy">
     <details class="card">
       <summary><b>Did you know your name is probably public?</b></summary>
-      <p>If you own a home in Hennepin County, your name, sale price, sale date, value and tax history are likely visible to anyone on the <a href="https://www.hennepin.us/en/residents/property/property-information-search" target="_blank" rel="noopener">county's property search</a>. Property ownership is public record in Minnesota, as it is almost everywhere in the U.S. It keeps things accountable: anyone can check whether taxes are fair, buyers and lenders can confirm who owns a property, and cities know who's responsible for a problem property.</p>
+      <p>If you own a home in Hennepin or Ramsey County, your name, sale price, sale date, value and tax history are likely visible to anyone on the <a href="https://www.hennepin.us/en/residents/property/property-information-search" target="_blank" rel="noopener">Hennepin County</a> or <a href="https://beacon.schneidercorp.com/Application.aspx?AppID=1083&LayerID=21978&PageTypeID=2&PageID=9134" target="_blank" rel="noopener">Ramsey County</a> property search. Property ownership is public record in Minnesota, as it is almost everywhere in the U.S. It keeps things accountable: anyone can check whether taxes are fair, buyers and lenders can confirm who owns a property, and cities know who's responsible for a problem property.</p>
       <p><b>This site never shows owner names.</b> It only uses property details and sale prices.</p>
       <p><b>What about "Use my location"?</b> Your device's location is used in the browser only and isn't sent to or stored by this site. The coordinates go to OpenStreetMap to turn them into a street name, as the note under the search box says. What you type in the search box stays in your browser.</p>
       <p><b>If you want more privacy:</b></p>
@@ -158,14 +165,14 @@ footer .byline { font-family: var(--type); font-weight: 700; color: var(--ink); 
         <li><b>Safe at Home.</b> If you're a survivor of domestic violence, sexual assault or stalking, or otherwise fear for your safety, Minnesota's address confidentiality program can keep your name and address out of property records. <a href="https://www.sos.state.mn.us/safe-at-home/" target="_blank" rel="noopener">Minnesota Secretary of State: Safe at Home</a> (<a href="https://www.revisor.mn.gov/statutes/cite/13.045" target="_blank" rel="noopener">Minn. Stat. § 13.045</a>).</li>
         <li><b>Judges and some other officials</b> can ask to have their personal information withheld under state law (<a href="https://www.revisor.mn.gov/statutes/cite/13.991" target="_blank" rel="noopener">Minn. Stat. § 13.991</a>, <a href="https://www.revisor.mn.gov/statutes/cite/480.50" target="_blank" rel="noopener">§ 480.50</a>).</li>
       </ul>
-      <p class="small muted">Questions about your records: Hennepin County property records, 612-348-3011.</p>
+      <p class="small muted">Questions about your records: Hennepin County property records, 612-348-3011; Ramsey County property records, 651-266-2000.</p>
     </details>
   </section>
 
   <footer>
     <p class="byline">A project by <a href="https://kennedyjohnson.github.io/">Ken Johnson</a></p>
-    <p><b>This is not an appraisal, and not legal or tax advice.</b> It can be wrong, and it can't see a home's condition or updates. Not affiliated with the City of Minneapolis, Hennepin County or the State of Minnesota.</p>
-    <p><b>Data.</b> City of Minneapolis open data: <a href="https://opendata.minneapolismn.gov/datasets/assessing-department-parcel-data-2026">Assessing Department Parcel Data</a>, <a href="https://opendata.minneapolismn.gov/">CCS Permits, CaseInspections and Active Rental Licenses</a>. <a href="https://gis-hennepin.opendata.arcgis.com/datasets/7975aabf6e1e42998a40a4b085ffefdf_1">Hennepin County GIS: County Parcels</a> (furnished "as is", without warranty). <a href="https://metrogis.org/how-do-i-get/parcel-data/">MetroGIS Regional Parcel Dataset</a> (Metropolitan Council and the seven metro counties), 2021–2025 snapshots. Property records are public under the <a href="https://mn.gov/admin/data-practices/data/rules/laws/">Minnesota Government Data Practices Act</a>.</p>
+    <p><b>This is not an appraisal, and not legal or tax advice.</b> It can be wrong, and it can't see a home's condition or updates. Not affiliated with the Cities of Minneapolis or Saint Paul, Hennepin or Ramsey County, or the State of Minnesota.</p>
+    <p><b>Data.</b> City of Minneapolis open data: <a href="https://opendata.minneapolismn.gov/datasets/assessing-department-parcel-data-2026">Assessing Department Parcel Data</a>, <a href="https://opendata.minneapolismn.gov/">CCS Permits, CaseInspections and Active Rental Licenses</a>. <a href="https://opendata.ramseycountymn.gov/Housing-Property-and-Development/Assessor-Parcel-Data/4fwy-py9e">Ramsey County Assessor Parcel Data</a>. <a href="https://gis-hennepin.opendata.arcgis.com/datasets/7975aabf6e1e42998a40a4b085ffefdf_1">Hennepin County GIS: County Parcels</a> (furnished "as is", without warranty). <a href="https://metrogis.org/how-do-i-get/parcel-data/">MetroGIS Regional Parcel Dataset</a> (Metropolitan Council and the seven metro counties), 2021–2025 snapshots. Property records are public under the <a href="https://mn.gov/admin/data-practices/data/rules/laws/">Minnesota Government Data Practices Act</a>.</p>
     <p><b>Methods.</b> Ratio statistics follow the <a href="https://www.revenue.state.mn.us/sales-ratio-studies">MN Dept. of Revenue sales ratio studies</a> and the <a href="https://www.iaao.org/wp-content/uploads/Standard_on_Ratio_Studies.pdf">IAAO Standard on Ratio Studies</a>. The regressivity check was compared with the <a href="https://s3.us-east-2.amazonaws.com/propertytaxdata.uchicago.edu/nationwide_reports/web/Hennepin%20County_Minnesota.html">UChicago Property Tax Project</a> (Berry). The model's price index, nearby-sales features and use of gradient-boosted trees draw on the <a href="https://github.com/ccao-data/model-res-avm">Cook County Assessor's Office open-source valuation model</a>. Ranges use conformalized quantile regression (<a href="https://arxiv.org/abs/1905.03222">Romano, Patterson &amp; Candès, 2019</a>); the estimate itself is a bag of five models trained with absolute-error (median) loss. Built with <a href="https://scikit-learn.org/">scikit-learn</a> (Pedregosa et al., 2011) and <a href="https://pandas.pydata.org/">pandas</a>. PDF download uses <a href="https://github.com/eKoopmans/html2pdf.js">html2pdf.js</a> (MIT license). Code: <a href="https://github.com/KennedyJohnson/twin-cities-property-assessment">GitHub</a> · <a href="https://kennedyjohnson.github.io/">Back to portfolio</a>.</p>
   </footer>
 </main>

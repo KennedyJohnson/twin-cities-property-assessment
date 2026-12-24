@@ -16,6 +16,12 @@ from arcgis import fetch_layer
 from years import ASMT_URL, published_assessment_year
 
 OUT = Path(__file__).resolve().parent.parent / "data"
+# Single-family houses, condos/co-ops, fee-simple townhouses (rowhomes) and duplexes.
+# Lakeshore and zero-lot-line single-family types are left out to keep the house filter unchanged.
+PROPERTY_TYPES = [
+    "RESIDENTIAL 1 UNIT", "RESIDENTIAL 1 UNIT - CONDOMINIUM", "RESIDENTIAL 1 UNIT - CO-OP",
+    "RESIDENTIAL 1 UNIT - TOWNHOUSE", "RESIDENTIAL 2 UNITS",
+]
 FIELDS = [
     "ObjectId", "ASMTYEAR", "HOUSE_NO", "ADRSTR", "UNITNO", "ZIP1", "ADDRESSFORMATTED", "NEIGHBORHOOD", "COMMUNITY",
     "ZONING", "PARCELAREA", "X", "Y", "PROPERTYTYPE", "LANDVALUE", "BUILDINGVALUE", "TOTALVALUE", "HOMESTEAD",
@@ -27,8 +33,9 @@ FIELDS = [
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     latest = published_assessment_year()
+    types = ",".join(f"'{t}'" for t in PROPERTY_TYPES)
     for year in sys.argv[1:] or [latest - 1, latest]:
-        df = fetch_layer(ASMT_URL.format(year=year), "PROPERTYTYPE = 'RESIDENTIAL 1 UNIT'", FIELDS)
+        df = fetch_layer(ASMT_URL.format(year=year), f"PROPERTYTYPE IN ({types})", FIELDS)
         path = OUT / f"minneapolis_{year}.csv.gz"
         df.to_csv(path, index=False)
         validate.check_csv(path, "minneapolis")

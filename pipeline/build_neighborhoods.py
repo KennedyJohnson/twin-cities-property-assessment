@@ -26,8 +26,15 @@ def main(site: Path = OUT) -> None:
     groups = defaultdict(list)
     for f in sorted((site / "zip").glob("*/*.json")):
         for h in json.loads(f.read_text(encoding="utf-8")).values():
-            if h.get("nb"):
-                groups[ALIASES.get(h["nb"], h["nb"])].append(h)
+            seg = h.get("seg", "minneapolis_house")
+            # Keep neighborhood ratios single-family only (same meaning as before); Saint Paul
+            # districts are prefixed because some names (e.g. Como) exist in both cities.
+            if not seg.endswith("_house") or not h.get("nb"):
+                continue
+            name = ALIASES.get(h["nb"], h["nb"])
+            if seg.startswith("saint_paul"):
+                name = "SAINT PAUL: " + name
+            groups[name].append(h)
     out = {}
     for nb, homes in sorted(groups.items()):
         ok = [h for h in homes if h.get("ok")]
