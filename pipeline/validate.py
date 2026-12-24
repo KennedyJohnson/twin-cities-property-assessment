@@ -34,15 +34,19 @@ FIELDS = {
                "x_coordinate", "y_coordinate", "ptype"],
     "ramsey_sales": ["ParcelID", "SiteAddress", "UnitNumber", "SiteCityName", "SiteZIP5", "LandUseCode",
                      "LastSaleDate", "SalePrice", "ptype"],
+    "ramsey_attrib": ["ParcelID", "SiteAddress", "SiteZIP5", "HomeStyleDescription", "ExteriorWallDescription",
+                      "HeatType", "Stories", "LivingAreaSquareFeet", "YearBuilt", "EffectiveYearBuilt",
+                      "BasementYN", "GarageYN"],
+    "stpaul_permits": ["PIN", "ISSUEDATE", "STATUS", "WORK_TYPE", "EST_VALUE_OF_WORK"],
     "permits": ["APN", "workType", "status", "totalFees", "comments", "issueDate"],
     "inspections": ["APN", "Violation_Case_Number", "Case_Type", "Completed_Date"],
     "rental": ["apn", "tier", "issueDate"],
 }
 MIN_ROWS = {"sale_history": 1000, "hennepin": 1000, "minneapolis": 1000, "ramsey": 1000, "ramsey_sales": 1000,
-            "permits": 100, "inspections": 100, "rental": 100}
+            "ramsey_attrib": 1000, "stpaul_permits": 1000, "permits": 100, "inspections": 100, "rental": 100}
 DATE_FIELD = {"sale_history": "SALE_DATE", "hennepin": "SALE_DATE", "ramsey": "latest_sale_date",
-              "ramsey_sales": "LastSaleDate", "permits": "issueDate", "inspections": "Completed_Date",
-              "rental": "issueDate"}
+              "ramsey_sales": "LastSaleDate", "stpaul_permits": "ISSUEDATE", "permits": "issueDate",
+              "inspections": "Completed_Date", "rental": "issueDate"}
 SHARDS = 16  # build_site.SHARDS / site/app.js shardOf()
 SUMMARY_KEYS = {"assessment_year", "value_date", "built", "parcels", "with_context", "training_sales",
                 "estimate_month", "backtest", "flag_backtest", "fairness", "live", "fairness_window", "segments"}
@@ -64,8 +68,9 @@ def require(cond: bool, msg: str) -> None:
 
 
 def _files(data: Path, kind: str) -> list[Path]:
-    if kind in ("sale_history", "ramsey_sales", "permits", "inspections", "rental"):
+    if kind in ("sale_history", "ramsey_sales", "ramsey_attrib", "stpaul_permits", "permits", "inspections", "rental"):
         name = {"sale_history": "sale_history.csv.gz", "ramsey_sales": "ramsey_sales.csv.gz",
+                "ramsey_attrib": "ramsey_attrib.csv.gz", "stpaul_permits": "stpaul_permits.csv.gz",
                 "permits": "permits_sfd.csv.gz", "inspections": "inspections.csv.gz",
                 "rental": "rental_licenses.csv.gz"}[kind]
         return [data / name] if (data / name).exists() else []
@@ -114,7 +119,8 @@ def check_inputs(data: Path) -> str:
     data = Path(data)
     require(data.is_dir(), f"{data}: no downloaded data; run the fetch_*.py steps")
     counts = {}
-    for kind in ("sale_history", "hennepin", "minneapolis", "ramsey", "ramsey_sales", "permits", "inspections", "rental"):
+    for kind in ("sale_history", "hennepin", "minneapolis", "ramsey", "ramsey_sales", "ramsey_attrib",
+                 "stpaul_permits", "permits", "inspections", "rental"):
         files = _files(data, kind)
         require(files, f"{data}: no {kind} file ({', '.join(str(x) for x in [f'{kind}_*'])} missing)")
         counts[kind] = sum(check_csv(p, kind) for p in files)

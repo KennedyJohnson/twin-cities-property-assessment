@@ -61,6 +61,19 @@ NUMERIC = ["ABOVEGROUNDAREA", "BASEMENTAREA", "PARCELAREA", "YEARBUILT", "STORIE
            "housing_cases", "nuisance_cases", "vacant_building", "rental", "rental_tier",
            *[f"lag_{s}{k}" for k in LAG_K for s in ("med", "sd")], "lag_dist"]
 CATEGORICAL = ["NEIGHBORHOOD", "CONSTRUCTIONTYPE", "EXTERIORWALL", "PRIMARYHEATING", "ROOF", "ZONING"]
+# Ramsey County building attributes (Saint Paul only; Minneapolis lacks these).
+STP_NUMERIC = ["HAS_BASEMENT", "HAS_GARAGE", "GARAGE_SQFT", "ROOMS", "FAMILY_ROOM", "EFFECTIVE_YEAR",
+               "PARCEL_FRONTAGE"]
+STP_CATEGORICAL = ["HOME_STYLE", "EXT_WALL_SP", "HEAT_TYPE", "TOPOLOGY", "UTILITY"]
+# Point-model column subsampling per segment (validated on pre-valuation holdout splits).
+SEGMENT_PARAMS = {
+    "minneapolis_house": {"max_features": 0.5},
+    "minneapolis_duplex": {"max_features": 0.5},
+    "minneapolis_condo": {"max_features": 0.7},
+    "saint_paul_house": {"max_features": 0.3, "min_samples_leaf": 60},
+    "saint_paul_duplex": {"max_features": 0.3, "min_samples_leaf": 60},
+    "saint_paul_condo": {"max_features": 1.0},
+}
 def qualified_sales(df):
     """Regular market sales: recorded deeds, sensible price/square footage, no extreme $/sqft."""
     deed = df.SALE_CODE_NAME.eq("WARRANTY DEED") | df.CITY.eq("Saint Paul")
@@ -76,35 +89,51 @@ def _digits(s):
     return s.astype(str).str.replace(r"\.0$", "", regex=True).str.replace(r"\D", "", regex=True)
 
 
-_PERMITS = None
+_PERMITS = {}
+
+
+def _permit_feats(rows, table, n):
+    j = rows.merge(table, on="pid")
+    j = j[(j.issueDate < j.ref) & (j.issueDate >= j.ref - pd.DateOffset(years=PERMIT_YEARS))]
+    g = j.groupby("row")
+    lm = j[j.major].groupby("row").agg(ref=("ref", "first"), last=("issueDate", "max"))
+    last_major = (lm.ref - lm.last).dt.days / 365.25
+    out = pd.DataFrame(index=range(n))
+    out["permits_n"] = g.size().reindex(range(n), fill_value=0)
+    out["permits_major"] = j[j.major].groupby("row").size().reindex(range(n), fill_value=0)
+    out["permit_fees_log"] = np.log1p(g.totalFees.sum()).reindex(range(n), fill_value=0)
+    out["years_since_major"] = last_major.reindex(range(n)).fillna(PERMIT_YEARS + 1)
+    return out
 
 
 def permit_features(df, ref_dates):
     """Permit history in the PERMIT_YEARS before each row's reference date (no look-ahead).
 
-    Minneapolis permits use building APNs, so Saint Paul rows simply get the neutral defaults.
+    Minneapolis and Saint Paul each use their own city permit feed; unmatched rows get neutral defaults.
     """
-    global _PERMITS
-    if _PERMITS is None:
+    if "minneapolis" not in _PERMITS:
         p = pd.read_csv(DATA / "permits_sfd.csv.gz", parse_dates=["issueDate"], low_memory=False)
-        p = p[p.status.ne("Cancelled") & p.issueDate.notna()].assign(pid=lambda d: _digits(d.APN))
+        p = p[p.status.ne("Cancelled") & p.issueDate.notna()].assign(pid=lambda d: _pid(d.APN))
         p["major"] = p.workType.isin(["Remodel", "Addition", "NewRes", "New"]) | p.comments.str.contains(
             r"remodel|addition|kitchen|renovat|finish(?:ed|ing)? basement", case=False, na=False)
-        _PERMITS = p[["pid", "issueDate", "major", "totalFees"]]
-    p = _PERMITS
-    mpls = df.CITY.eq("Minneapolis").to_numpy()
-    rows = pd.DataFrame({"row": np.where(mpls)[0], "pid": _digits(df.PID)[mpls].to_numpy(),
-                         "ref": ref_dates[mpls].to_numpy()})
-    j = rows.merge(p[["pid", "issueDate", "major", "totalFees"]], on="pid")
-    j = j[(j.issueDate < j.ref) & (j.issueDate >= j.ref - pd.DateOffset(years=PERMIT_YEARS))]
-    g = j.groupby("row")
-    lm = j[j.major].groupby("row").agg(ref=("ref", "first"), last=("issueDate", "max"))
-    last_major = (lm.ref - lm.last).dt.days / 365.25
-    out = pd.DataFrame(index=range(len(df)))
-    out["permits_n"] = g.size().reindex(range(len(df)), fill_value=0)
-    out["permits_major"] = j[j.major].groupby("row").size().reindex(range(len(df)), fill_value=0)
-    out["permit_fees_log"] = np.log1p(g.totalFees.sum()).reindex(range(len(df)), fill_value=0)
-    out["years_since_major"] = last_major.reindex(range(len(df))).fillna(PERMIT_YEARS + 1)
+        _PERMITS["minneapolis"] = p[["pid", "issueDate", "major", "totalFees"]]
+    if "saint_paul" not in _PERMITS:
+        sp = pd.read_csv(DATA / "stpaul_permits.csv.gz", parse_dates=["ISSUEDATE"], low_memory=False)
+        sp = sp[sp.ISSUEDATE.notna()].assign(pid=lambda d: _pid(d.PIN), issueDate=lambda d: d.ISSUEDATE)
+        sp["major"] = sp.WORK_TYPE.isin(["Remodel", "Addition", "New"])
+        sp["totalFees"] = pd.to_numeric(sp.EST_VALUE_OF_WORK, errors="coerce").fillna(0)
+        _PERMITS["saint_paul"] = sp[["pid", "issueDate", "major", "totalFees"]]
+    cols = ["permits_n", "permits_major", "permit_fees_log", "years_since_major"]
+    out = pd.DataFrame(np.nan, index=range(len(df)), columns=cols)
+    for city, key in [("Minneapolis", "minneapolis"), ("Saint Paul", "saint_paul")]:
+        mask = df.CITY.eq(city).to_numpy()
+        if not mask.any():
+            continue
+        rows = pd.DataFrame({"row": np.where(mask)[0], "pid": _pid(df.PID)[mask].to_numpy(),
+                             "ref": ref_dates[mask].to_numpy()})
+        part = _permit_feats(rows, _PERMITS[key], len(df))
+        pos = np.where(mask)[0]
+        out.iloc[pos, :] = part.iloc[pos, :].to_numpy()
     return out.set_index(df.index)
 
 
@@ -228,16 +257,19 @@ def features(df, value_date, pool):
     ref = X.SALE_DATE.fillna(pd.Timestamp(value_date))
     X = (X.join(permit_features(X, ref)).join(prior_sale_features(X, ref)).join(condition_features(X, ref))
          .join(spatial_lag(pool, X, ref)))
-    # Saint Paul lacks some Minneapolis-only fields (zoning, construction type, permits, inspections).
-    # Trees handle missing numerics; missing categoricals become their own "UNKNOWN" level.
-    for c in NUMERIC:
+    # Saint Paul lacks some Minneapolis-only fields (zoning, construction type, permits, inspections)
+    # and Minneapolis lacks Ramsey's building attributes; only ask each city for columns it has.
+    stp = X.CITY.iloc[0] == "Saint Paul" if len(X) else False
+    num_cols = NUMERIC + (STP_NUMERIC if stp else [])
+    cat_cols = CATEGORICAL + (STP_CATEGORICAL if stp else [])
+    for c in num_cols:
         if c not in X or X[c].isna().all():
             # sklearn's HistGradientBoosting can't fit an all-NaN column; a constant carries no signal.
             X[c] = 0.0
-    for c in CATEGORICAL:
+    for c in cat_cols:
         X[c] = X[c].fillna("UNKNOWN").astype(str).replace({"": "UNKNOWN", "nan": "UNKNOWN"}).astype("category") \
             if c in X else pd.Series("UNKNOWN", index=X.index, dtype="category")
-    return X[NUMERIC + CATEGORICAL]
+    return X[num_cols + cat_cols]
 
 
 def _hgb(seed=0, **kw):
@@ -278,7 +310,7 @@ def index_at(idx, months):
     return np.where((ahead <= 0) & ~np.isnan(known), known, fc)
 
 
-def fit_interval_model(train, value_date):
+def fit_interval_model(train, value_date, params=None):
     """Bagged median model + quantile models on index-adjusted log price, with split-conformal calibration (CQR).
 
     Two ranges are calibrated: a likely range (50%) and a wide range (90%). The calibration set is
@@ -387,7 +419,8 @@ def assess(parcels, sales_before, value_date, model_sales=None):
     else:
         info_date = model_sales.SALE_DATE.max() + pd.Timedelta(days=1)
         model_sales = model_sales[model_sales.SALE_DATE >= info_date - pd.DateOffset(years=TRAIN_YEARS)]
-    models = fit_interval_model(model_sales, info_date)
+    params = SEGMENT_PARAMS.get(parcels.SEG.iloc[0], {}) if "SEG" in parcels and len(parcels) else {}
+    models = fit_interval_model(model_sales, info_date, params=params)
     est, ranges = predict(models, parcels, pd.Timestamp(value_date))
     (low, high), (low50, high50) = ranges[0.10], ranges[0.50]
     comp_med, comp_n = comps(parcels, sales_before, value_date)
