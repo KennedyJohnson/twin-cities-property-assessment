@@ -11,63 +11,63 @@
    "train_sales": 15304,
    "test_sales": 2013,
    "sales": 2013,
-   "model_median_abs_pct_error": 0.0864269359527653,
-   "model_median_ratio": 0.9741646063452946,
+   "model_median_abs_pct_error": 0.08577936733139357,
+   "model_median_ratio": 0.9647801460778199,
    "assessor_median_ratio": 0.8952380952380953,
    "assessor_median_abs_pct_error": 0.13566433566433567,
-   "interval_coverage": 0.9026328862394436,
-   "likely_range_coverage": 0.496274217585693,
-   "median_range_pct": 0.7264231941547552,
+   "interval_coverage": 0.8976651763537009,
+   "likely_range_coverage": 0.4898161947342275,
+   "median_range_pct": 0.7302135050683618,
    "by_price_quintile": [
     {
      "sales": 404,
-     "model_median_abs_pct_error": 0.1179968928974584,
-     "model_median_ratio": 1.0759431954106589,
+     "model_median_abs_pct_error": 0.11349734867034772,
+     "model_median_ratio": 1.066582736583934,
      "assessor_median_ratio": 0.944733245743751,
      "assessor_median_abs_pct_error": 0.17140056022408967,
-     "interval_coverage": 0.7970297029702971,
-     "likely_range_coverage": 0.44801980198019803,
-     "median_range_pct": 0.9180669597840649
+     "interval_coverage": 0.801980198019802,
+     "likely_range_coverage": 0.4628712871287129,
+     "median_range_pct": 0.900806091961464
     },
     {
      "sales": 401,
-     "model_median_abs_pct_error": 0.07464408264515765,
-     "model_median_ratio": 0.9972611162501841,
+     "model_median_abs_pct_error": 0.07462782420342018,
+     "model_median_ratio": 0.9904566669091746,
      "assessor_median_ratio": 0.9216363707746064,
      "assessor_median_abs_pct_error": 0.11592592592592588,
-     "interval_coverage": 0.9625935162094763,
-     "likely_range_coverage": 0.5635910224438903,
-     "median_range_pct": 0.7132227024649236
+     "interval_coverage": 0.9600997506234414,
+     "likely_range_coverage": 0.57356608478803,
+     "median_range_pct": 0.7036999401600925
     },
     {
      "sales": 403,
-     "model_median_abs_pct_error": 0.06919064783655327,
-     "model_median_ratio": 0.9678856759709823,
+     "model_median_abs_pct_error": 0.07607734777229203,
+     "model_median_ratio": 0.9602426303840726,
      "assessor_median_ratio": 0.8975,
      "assessor_median_abs_pct_error": 0.11349693251533743,
-     "interval_coverage": 0.9503722084367245,
-     "likely_range_coverage": 0.5260545905707196,
-     "median_range_pct": 0.6776690715375531
+     "interval_coverage": 0.9429280397022333,
+     "likely_range_coverage": 0.5359801488833746,
+     "median_range_pct": 0.6521138609734727
     },
     {
      "sales": 410,
-     "model_median_abs_pct_error": 0.08409827804948611,
-     "model_median_ratio": 0.9351173319054524,
+     "model_median_abs_pct_error": 0.0855258390946737,
+     "model_median_ratio": 0.9275461905219302,
      "assessor_median_ratio": 0.8670215605749487,
      "assessor_median_abs_pct_error": 0.1438776556359287,
-     "interval_coverage": 0.9146341463414634,
-     "likely_range_coverage": 0.4951219512195122,
-     "median_range_pct": 0.6264648683954301
+     "interval_coverage": 0.9,
+     "likely_range_coverage": 0.4317073170731707,
+     "median_range_pct": 0.6183328720764282
     },
     {
      "sales": 395,
-     "model_median_abs_pct_error": 0.09777389179003704,
-     "model_median_ratio": 0.9325600693940778,
+     "model_median_abs_pct_error": 0.09734084950277866,
+     "model_median_ratio": 0.9248845882383782,
      "assessor_median_ratio": 0.863921568627451,
      "assessor_median_abs_pct_error": 0.14316666666666666,
-     "interval_coverage": 0.8886075949367088,
-     "likely_range_coverage": 0.4481012658227848,
-     "median_range_pct": 0.77774141331202
+     "interval_coverage": 0.8835443037974684,
+     "likely_range_coverage": 0.44556962025316454,
+     "median_range_pct": 0.7968602500824107
     }
    ]
   },
@@ -75,63 +75,63 @@
    "train_sales": 14706,
    "test_sales": 2085,
    "sales": 2085,
-   "model_median_abs_pct_error": 0.08382281431926186,
-   "model_median_ratio": 1.0253700529109517,
+   "model_median_abs_pct_error": 0.08444091826411415,
+   "model_median_ratio": 1.0270850866474561,
    "assessor_median_ratio": 0.9262734584450402,
    "assessor_median_abs_pct_error": 0.11818181818181817,
-   "interval_coverage": 0.9103117505995204,
-   "likely_range_coverage": 0.5045563549160671,
-   "median_range_pct": 0.7603717051057564,
+   "interval_coverage": 0.9040767386091128,
+   "likely_range_coverage": 0.5213429256594724,
+   "median_range_pct": 0.7487927279979936,
    "by_price_quintile": [
     {
      "sales": 427,
-     "model_median_abs_pct_error": 0.21293182928321497,
-     "model_median_ratio": 1.212931829283215,
+     "model_median_abs_pct_error": 0.20167813674198798,
+     "model_median_ratio": 1.201678136741988,
      "assessor_median_ratio": 1.0024,
      "assessor_median_abs_pct_error": 0.19440000000000002,
-     "interval_coverage": 0.747072599531616,
-     "likely_range_coverage": 0.3700234192037471,
-     "median_range_pct": 1.0498787907468947
+     "interval_coverage": 0.7306791569086651,
+     "likely_range_coverage": 0.36533957845433257,
+     "median_range_pct": 1.0068421450740592
     },
     {
      "sales": 413,
-     "model_median_abs_pct_error": 0.08184494689848232,
-     "model_median_ratio": 1.0550044419098394,
+     "model_median_abs_pct_error": 0.083670151140121,
+     "model_median_ratio": 1.0548175534490551,
      "assessor_median_ratio": 0.9535804246131702,
      "assessor_median_abs_pct_error": 0.10540540540540544,
-     "interval_coverage": 0.9467312348668281,
-     "likely_range_coverage": 0.5230024213075061,
-     "median_range_pct": 0.7712172397942167
+     "interval_coverage": 0.9418886198547215,
+     "likely_range_coverage": 0.5326876513317191,
+     "median_range_pct": 0.7689700960043149
     },
     {
      "sales": 424,
-     "model_median_abs_pct_error": 0.06833564383476831,
-     "model_median_ratio": 1.0282594463147685,
+     "model_median_abs_pct_error": 0.06784768964277921,
+     "model_median_ratio": 1.0359753151535327,
      "assessor_median_ratio": 0.9304867256637168,
      "assessor_median_abs_pct_error": 0.09469742408061232,
-     "interval_coverage": 0.9599056603773585,
-     "likely_range_coverage": 0.535377358490566,
-     "median_range_pct": 0.637537141923027
+     "interval_coverage": 0.9551886792452831,
+     "likely_range_coverage": 0.5566037735849056,
+     "median_range_pct": 0.6032712354278085
     },
     {
      "sales": 404,
-     "model_median_abs_pct_error": 0.06354880994250967,
-     "model_median_ratio": 0.9756013004818216,
+     "model_median_abs_pct_error": 0.06416152258417618,
+     "model_median_ratio": 0.9744494932448748,
      "assessor_median_ratio": 0.8964423076923077,
      "assessor_median_abs_pct_error": 0.11363157894736842,
-     "interval_coverage": 0.9529702970297029,
-     "likely_range_coverage": 0.599009900990099,
-     "median_range_pct": 0.6586303377103548
+     "interval_coverage": 0.9455445544554455,
+     "likely_range_coverage": 0.6138613861386139,
+     "median_range_pct": 0.6416816096692217
     },
     {
      "sales": 417,
-     "model_median_abs_pct_error": 0.07910285515498772,
-     "model_median_ratio": 0.974093881405949,
+     "model_median_abs_pct_error": 0.08119301536756884,
+     "model_median_ratio": 0.9757266155008222,
      "assessor_median_ratio": 0.8950064020486556,
      "assessor_median_abs_pct_error": 0.11291291291291294,
-     "interval_coverage": 0.9496402877697842,
-     "likely_range_coverage": 0.5011990407673861,
-     "median_range_pct": 0.7767922981445088
+     "interval_coverage": 0.9520383693045563,
+     "likely_range_coverage": 0.5443645083932853,
+     "median_range_pct": 0.7831175150394256
     }
    ]
   }
@@ -141,23 +141,23 @@
    "model_margin": 0.0,
    "comp_margin": 0.1,
    "min_comps": 5,
-   "flagged_share_all_parcels": 0.007998728678885476,
+   "flagged_share_all_parcels": 0.009733552283080834,
    "not_enough_data_share": 0.20012713211145247,
    "flagged_test_sales": 11,
-   "flagged_sold_at_or_above_assessed": 0.18181818181818182,
-   "flagged_median_sale_to_assessed": 0.8770718232044199,
-   "in_line_sold_below_90pct_of_assessed": 0.09619815668202765
+   "flagged_sold_at_or_above_assessed": 0.2727272727272727,
+   "flagged_median_sale_to_assessed": 0.8924731182795699,
+   "in_line_sold_below_90pct_of_assessed": 0.0967741935483871
   },
   "2026": {
    "model_margin": 0.0,
    "comp_margin": 0.1,
    "min_comps": 5,
-   "flagged_share_all_parcels": 0.004703855836756327,
+   "flagged_share_all_parcels": 0.005247118060156353,
    "not_enough_data_share": 0.19740294156618524,
-   "flagged_test_sales": 3,
-   "flagged_sold_at_or_above_assessed": 0.3333333333333333,
-   "flagged_median_sale_to_assessed": 0.7326007326007326,
-   "in_line_sold_below_90pct_of_assessed": 0.13445835601524225
+   "flagged_test_sales": 5,
+   "flagged_sold_at_or_above_assessed": 0.6,
+   "flagged_median_sale_to_assessed": 1.025,
+   "in_line_sold_below_90pct_of_assessed": 0.13460490463215258
   }
  },
  "fairness": {
@@ -344,63 +344,63 @@
      "train_sales": 15304,
      "test_sales": 2013,
      "sales": 2013,
-     "model_median_abs_pct_error": 0.0864269359527653,
-     "model_median_ratio": 0.9741646063452946,
+     "model_median_abs_pct_error": 0.08577936733139357,
+     "model_median_ratio": 0.9647801460778199,
      "assessor_median_ratio": 0.8952380952380953,
      "assessor_median_abs_pct_error": 0.13566433566433567,
-     "interval_coverage": 0.9026328862394436,
-     "likely_range_coverage": 0.496274217585693,
-     "median_range_pct": 0.7264231941547552,
+     "interval_coverage": 0.8976651763537009,
+     "likely_range_coverage": 0.4898161947342275,
+     "median_range_pct": 0.7302135050683618,
      "by_price_quintile": [
       {
        "sales": 404,
-       "model_median_abs_pct_error": 0.1179968928974584,
-       "model_median_ratio": 1.0759431954106589,
+       "model_median_abs_pct_error": 0.11349734867034772,
+       "model_median_ratio": 1.066582736583934,
        "assessor_median_ratio": 0.944733245743751,
        "assessor_median_abs_pct_error": 0.17140056022408967,
-       "interval_coverage": 0.7970297029702971,
-       "likely_range_coverage": 0.44801980198019803,
-       "median_range_pct": 0.9180669597840649
+       "interval_coverage": 0.801980198019802,
+       "likely_range_coverage": 0.4628712871287129,
+       "median_range_pct": 0.900806091961464
       },
       {
        "sales": 401,
-       "model_median_abs_pct_error": 0.07464408264515765,
-       "model_median_ratio": 0.9972611162501841,
+       "model_median_abs_pct_error": 0.07462782420342018,
+       "model_median_ratio": 0.9904566669091746,
        "assessor_median_ratio": 0.9216363707746064,
        "assessor_median_abs_pct_error": 0.11592592592592588,
-       "interval_coverage": 0.9625935162094763,
-       "likely_range_coverage": 0.5635910224438903,
-       "median_range_pct": 0.7132227024649236
+       "interval_coverage": 0.9600997506234414,
+       "likely_range_coverage": 0.57356608478803,
+       "median_range_pct": 0.7036999401600925
       },
       {
        "sales": 403,
-       "model_median_abs_pct_error": 0.06919064783655327,
-       "model_median_ratio": 0.9678856759709823,
+       "model_median_abs_pct_error": 0.07607734777229203,
+       "model_median_ratio": 0.9602426303840726,
        "assessor_median_ratio": 0.8975,
        "assessor_median_abs_pct_error": 0.11349693251533743,
-       "interval_coverage": 0.9503722084367245,
-       "likely_range_coverage": 0.5260545905707196,
-       "median_range_pct": 0.6776690715375531
+       "interval_coverage": 0.9429280397022333,
+       "likely_range_coverage": 0.5359801488833746,
+       "median_range_pct": 0.6521138609734727
       },
       {
        "sales": 410,
-       "model_median_abs_pct_error": 0.08409827804948611,
-       "model_median_ratio": 0.9351173319054524,
+       "model_median_abs_pct_error": 0.0855258390946737,
+       "model_median_ratio": 0.9275461905219302,
        "assessor_median_ratio": 0.8670215605749487,
        "assessor_median_abs_pct_error": 0.1438776556359287,
-       "interval_coverage": 0.9146341463414634,
-       "likely_range_coverage": 0.4951219512195122,
-       "median_range_pct": 0.6264648683954301
+       "interval_coverage": 0.9,
+       "likely_range_coverage": 0.4317073170731707,
+       "median_range_pct": 0.6183328720764282
       },
       {
        "sales": 395,
-       "model_median_abs_pct_error": 0.09777389179003704,
-       "model_median_ratio": 0.9325600693940778,
+       "model_median_abs_pct_error": 0.09734084950277866,
+       "model_median_ratio": 0.9248845882383782,
        "assessor_median_ratio": 0.863921568627451,
        "assessor_median_abs_pct_error": 0.14316666666666666,
-       "interval_coverage": 0.8886075949367088,
-       "likely_range_coverage": 0.4481012658227848,
-       "median_range_pct": 0.77774141331202
+       "interval_coverage": 0.8835443037974684,
+       "likely_range_coverage": 0.44556962025316454,
+       "median_range_pct": 0.7968602500824107
       }
      ]
     },
@@ -408,63 +408,63 @@
      "train_sales": 14706,
      "test_sales": 2085,
      "sales": 2085,
-     "model_median_abs_pct_error": 0.08382281431926186,
-     "model_median_ratio": 1.0253700529109517,
+     "model_median_abs_pct_error": 0.08444091826411415,
+     "model_median_ratio": 1.0270850866474561,
      "assessor_median_ratio": 0.9262734584450402,
      "assessor_median_abs_pct_error": 0.11818181818181817,
-     "interval_coverage": 0.9103117505995204,
-     "likely_range_coverage": 0.5045563549160671,
-     "median_range_pct": 0.7603717051057564,
+     "interval_coverage": 0.9040767386091128,
+     "likely_range_coverage": 0.5213429256594724,
+     "median_range_pct": 0.7487927279979936,
      "by_price_quintile": [
       {
        "sales": 427,
-       "model_median_abs_pct_error": 0.21293182928321497,
-       "model_median_ratio": 1.212931829283215,
+       "model_median_abs_pct_error": 0.20167813674198798,
+       "model_median_ratio": 1.201678136741988,
        "assessor_median_ratio": 1.0024,
        "assessor_median_abs_pct_error": 0.19440000000000002,
-       "interval_coverage": 0.747072599531616,
-       "likely_range_coverage": 0.3700234192037471,
-       "median_range_pct": 1.0498787907468947
+       "interval_coverage": 0.7306791569086651,
+       "likely_range_coverage": 0.36533957845433257,
+       "median_range_pct": 1.0068421450740592
       },
       {
        "sales": 413,
-       "model_median_abs_pct_error": 0.08184494689848232,
-       "model_median_ratio": 1.0550044419098394,
+       "model_median_abs_pct_error": 0.083670151140121,
+       "model_median_ratio": 1.0548175534490551,
        "assessor_median_ratio": 0.9535804246131702,
        "assessor_median_abs_pct_error": 0.10540540540540544,
-       "interval_coverage": 0.9467312348668281,
-       "likely_range_coverage": 0.5230024213075061,
-       "median_range_pct": 0.7712172397942167
+       "interval_coverage": 0.9418886198547215,
+       "likely_range_coverage": 0.5326876513317191,
+       "median_range_pct": 0.7689700960043149
       },
       {
        "sales": 424,
-       "model_median_abs_pct_error": 0.06833564383476831,
-       "model_median_ratio": 1.0282594463147685,
+       "model_median_abs_pct_error": 0.06784768964277921,
+       "model_median_ratio": 1.0359753151535327,
        "assessor_median_ratio": 0.9304867256637168,
        "assessor_median_abs_pct_error": 0.09469742408061232,
-       "interval_coverage": 0.9599056603773585,
-       "likely_range_coverage": 0.535377358490566,
-       "median_range_pct": 0.637537141923027
+       "interval_coverage": 0.9551886792452831,
+       "likely_range_coverage": 0.5566037735849056,
+       "median_range_pct": 0.6032712354278085
       },
       {
        "sales": 404,
-       "model_median_abs_pct_error": 0.06354880994250967,
-       "model_median_ratio": 0.9756013004818216,
+       "model_median_abs_pct_error": 0.06416152258417618,
+       "model_median_ratio": 0.9744494932448748,
        "assessor_median_ratio": 0.8964423076923077,
        "assessor_median_abs_pct_error": 0.11363157894736842,
-       "interval_coverage": 0.9529702970297029,
-       "likely_range_coverage": 0.599009900990099,
-       "median_range_pct": 0.6586303377103548
+       "interval_coverage": 0.9455445544554455,
+       "likely_range_coverage": 0.6138613861386139,
+       "median_range_pct": 0.6416816096692217
       },
       {
        "sales": 417,
-       "model_median_abs_pct_error": 0.07910285515498772,
-       "model_median_ratio": 0.974093881405949,
+       "model_median_abs_pct_error": 0.08119301536756884,
+       "model_median_ratio": 0.9757266155008222,
        "assessor_median_ratio": 0.8950064020486556,
        "assessor_median_abs_pct_error": 0.11291291291291294,
-       "interval_coverage": 0.9496402877697842,
-       "likely_range_coverage": 0.5011990407673861,
-       "median_range_pct": 0.7767922981445088
+       "interval_coverage": 0.9520383693045563,
+       "likely_range_coverage": 0.5443645083932853,
+       "median_range_pct": 0.7831175150394256
       }
      ]
     }
@@ -474,23 +474,23 @@
      "model_margin": 0.0,
      "comp_margin": 0.1,
      "min_comps": 5,
-     "flagged_share_all_parcels": 0.007998728678885476,
+     "flagged_share_all_parcels": 0.009733552283080834,
      "not_enough_data_share": 0.20012713211145247,
      "flagged_test_sales": 11,
-     "flagged_sold_at_or_above_assessed": 0.18181818181818182,
-     "flagged_median_sale_to_assessed": 0.8770718232044199,
-     "in_line_sold_below_90pct_of_assessed": 0.09619815668202765
+     "flagged_sold_at_or_above_assessed": 0.2727272727272727,
+     "flagged_median_sale_to_assessed": 0.8924731182795699,
+     "in_line_sold_below_90pct_of_assessed": 0.0967741935483871
     },
     "2026": {
      "model_margin": 0.0,
      "comp_margin": 0.1,
      "min_comps": 5,
-     "flagged_share_all_parcels": 0.004703855836756327,
+     "flagged_share_all_parcels": 0.005247118060156353,
      "not_enough_data_share": 0.19740294156618524,
-     "flagged_test_sales": 3,
-     "flagged_sold_at_or_above_assessed": 0.3333333333333333,
-     "flagged_median_sale_to_assessed": 0.7326007326007326,
-     "in_line_sold_below_90pct_of_assessed": 0.13445835601524225
+     "flagged_test_sales": 5,
+     "flagged_sold_at_or_above_assessed": 0.6,
+     "flagged_median_sale_to_assessed": 1.025,
+     "in_line_sold_below_90pct_of_assessed": 0.13460490463215258
     }
    },
    "fairness": {
@@ -677,63 +677,63 @@
      "train_sales": 2083,
      "test_sales": 270,
      "sales": 270,
-     "model_median_abs_pct_error": 0.0965725727467569,
-     "model_median_ratio": 0.9736736800133177,
+     "model_median_abs_pct_error": 0.09477226339624373,
+     "model_median_ratio": 0.9745945514257897,
      "assessor_median_ratio": 0.9254451402658082,
      "assessor_median_abs_pct_error": 0.11718109715796426,
-     "interval_coverage": 0.9444444444444444,
-     "likely_range_coverage": 0.5296296296296297,
-     "median_range_pct": 1.136085382122818,
+     "interval_coverage": 0.937037037037037,
+     "likely_range_coverage": 0.5,
+     "median_range_pct": 1.1335129907260968,
      "by_price_quintile": [
       {
        "sales": 59,
-       "model_median_abs_pct_error": 0.1688074959463306,
-       "model_median_ratio": 1.1345783139132133,
+       "model_median_abs_pct_error": 0.17413754634132028,
+       "model_median_ratio": 1.1543566643511551,
        "assessor_median_ratio": 1.0704,
        "assessor_median_abs_pct_error": 0.16763636363636358,
        "interval_coverage": 0.8135593220338984,
-       "likely_range_coverage": 0.4067796610169492,
-       "median_range_pct": 1.326148936051736
+       "likely_range_coverage": 0.3898305084745763,
+       "median_range_pct": 1.3874647261345165
       },
       {
        "sales": 49,
-       "model_median_abs_pct_error": 0.08117983345046653,
-       "model_median_ratio": 1.0230184070597792,
+       "model_median_abs_pct_error": 0.07589322025290413,
+       "model_median_ratio": 1.0315679249390088,
        "assessor_median_ratio": 0.9244444444444444,
        "assessor_median_abs_pct_error": 0.13011049723756907,
        "interval_coverage": 1.0,
-       "likely_range_coverage": 0.6122448979591837,
-       "median_range_pct": 1.1659130106754656
+       "likely_range_coverage": 0.6530612244897959,
+       "median_range_pct": 1.022198265858056
       },
       {
        "sales": 54,
-       "model_median_abs_pct_error": 0.06525078478555846,
-       "model_median_ratio": 0.9727211703636378,
+       "model_median_abs_pct_error": 0.060582587242456354,
+       "model_median_ratio": 0.9747127552256669,
        "assessor_median_ratio": 0.9276625615763547,
        "assessor_median_abs_pct_error": 0.0875949367088607,
        "interval_coverage": 1.0,
-       "likely_range_coverage": 0.6296296296296297,
-       "median_range_pct": 0.9362953848928366
+       "likely_range_coverage": 0.5555555555555556,
+       "median_range_pct": 0.9442464252060384
       },
       {
        "sales": 54,
-       "model_median_abs_pct_error": 0.09850278728423734,
-       "model_median_ratio": 0.9295010601549164,
+       "model_median_abs_pct_error": 0.10355709225149118,
+       "model_median_ratio": 0.9311844099787664,
        "assessor_median_ratio": 0.8842173913043478,
        "assessor_median_abs_pct_error": 0.1204565217391304,
        "interval_coverage": 1.0,
-       "likely_range_coverage": 0.5555555555555556,
-       "median_range_pct": 1.1286917454943748
+       "likely_range_coverage": 0.5,
+       "median_range_pct": 1.109119613904787
       },
       {
        "sales": 54,
-       "model_median_abs_pct_error": 0.11935734476951082,
-       "model_median_ratio": 0.893578499175111,
+       "model_median_abs_pct_error": 0.11154045887310604,
+       "model_median_ratio": 0.888459541126894,
        "assessor_median_ratio": 0.8564327422423541,
        "assessor_median_abs_pct_error": 0.1435672577576459,
-       "interval_coverage": 0.9259259259259259,
-       "likely_range_coverage": 0.46296296296296297,
-       "median_range_pct": 1.2000936044154582
+       "interval_coverage": 0.8888888888888888,
+       "likely_range_coverage": 0.42592592592592593,
+       "median_range_pct": 1.2095745956948898
       }
      ]
     },
@@ -741,63 +741,63 @@
      "train_sales": 2044,
      "test_sales": 267,
      "sales": 267,
-     "model_median_abs_pct_error": 0.11956658280593646,
-     "model_median_ratio": 0.9697300342969583,
+     "model_median_abs_pct_error": 0.11554165276946515,
+     "model_median_ratio": 0.9637217008341112,
      "assessor_median_ratio": 0.9450746268656717,
      "assessor_median_abs_pct_error": 0.12250000000000005,
-     "interval_coverage": 0.8726591760299626,
-     "likely_range_coverage": 0.4681647940074906,
-     "median_range_pct": 1.0907497108578554,
+     "interval_coverage": 0.8838951310861424,
+     "likely_range_coverage": 0.44569288389513106,
+     "median_range_pct": 1.0737964079108187,
      "by_price_quintile": [
       {
        "sales": 55,
-       "model_median_abs_pct_error": 0.347492068614367,
-       "model_median_ratio": 1.347492068614367,
+       "model_median_abs_pct_error": 0.35024402199105187,
+       "model_median_ratio": 1.3502440219910519,
        "assessor_median_ratio": 1.2631756756756756,
        "assessor_median_abs_pct_error": 0.2671698113207548,
-       "interval_coverage": 0.5272727272727272,
-       "likely_range_coverage": 0.32727272727272727,
-       "median_range_pct": 1.2218276258711
+       "interval_coverage": 0.5454545454545454,
+       "likely_range_coverage": 0.3090909090909091,
+       "median_range_pct": 1.2251974382225619
       },
       {
        "sales": 52,
-       "model_median_abs_pct_error": 0.11264423062690426,
-       "model_median_ratio": 1.0162403202327122,
+       "model_median_abs_pct_error": 0.11393378371675528,
+       "model_median_ratio": 1.0047720690505357,
        "assessor_median_ratio": 0.9904479185769302,
        "assessor_median_abs_pct_error": 0.09477375029613833,
-       "interval_coverage": 0.9807692307692307,
+       "interval_coverage": 1.0,
        "likely_range_coverage": 0.46153846153846156,
-       "median_range_pct": 1.0417881439333447
+       "median_range_pct": 0.9782939610290992
       },
       {
        "sales": 53,
-       "model_median_abs_pct_error": 0.053780260348912035,
-       "model_median_ratio": 0.9931808628788164,
+       "model_median_abs_pct_error": 0.052639972248860856,
+       "model_median_ratio": 0.9883093899549529,
        "assessor_median_ratio": 0.9621621621621622,
        "assessor_median_abs_pct_error": 0.08918918918918917,
        "interval_coverage": 1.0,
-       "likely_range_coverage": 0.7924528301886793,
-       "median_range_pct": 0.9894960957068835
+       "likely_range_coverage": 0.8113207547169812,
+       "median_range_pct": 0.9997722671812697
       },
       {
        "sales": 53,
-       "model_median_abs_pct_error": 0.08587622314093968,
-       "model_median_ratio": 0.9336997500795137,
+       "model_median_abs_pct_error": 0.0875249478131439,
+       "model_median_ratio": 0.9237454723252547,
        "assessor_median_ratio": 0.890625,
        "assessor_median_abs_pct_error": 0.11755555555555552,
        "interval_coverage": 0.9811320754716981,
-       "likely_range_coverage": 0.5471698113207547,
-       "median_range_pct": 0.9887215533152549
+       "likely_range_coverage": 0.4716981132075472,
+       "median_range_pct": 0.9556809158023869
       },
       {
        "sales": 54,
-       "model_median_abs_pct_error": 0.15875972795702953,
-       "model_median_ratio": 0.8429951454619562,
+       "model_median_abs_pct_error": 0.16029204892453813,
+       "model_median_ratio": 0.8397079510754619,
        "assessor_median_ratio": 0.8697099608195636,
        "assessor_median_abs_pct_error": 0.13029003918043636,
-       "interval_coverage": 0.8888888888888888,
-       "likely_range_coverage": 0.2222222222222222,
-       "median_range_pct": 1.2042074783111487
+       "interval_coverage": 0.9074074074074074,
+       "likely_range_coverage": 0.18518518518518517,
+       "median_range_pct": 1.2355644451534027
       }
      ]
     }
@@ -807,7 +807,7 @@
      "model_margin": 0.0,
      "comp_margin": 0.1,
      "min_comps": 5,
-     "flagged_share_all_parcels": 0.0011826155513945007,
+     "flagged_share_all_parcels": 0.0008869616635458756,
      "not_enough_data_share": 0.5351335370060116,
      "flagged_test_sales": 0,
      "flagged_sold_at_or_above_assessed": null,
@@ -818,7 +818,7 @@
      "model_margin": 0.0,
      "comp_margin": 0.1,
      "min_comps": 5,
-     "flagged_share_all_parcels": 0.0007888768366038852,
+     "flagged_share_all_parcels": 0.0008874864411793709,
      "not_enough_data_share": 0.5320974262893206,
      "flagged_test_sales": 0,
      "flagged_sold_at_or_above_assessed": null,
@@ -968,134 +968,134 @@
    "type": "condo",
    "parcels": 18060,
    "with_context": 15986,
-   "training_sales": 3129,
+   "training_sales": 3119,
    "estimate_month": "2026-12",
    "backtest": {
     "2025": {
-     "train_sales": 3206,
-     "test_sales": 588,
-     "sales": 588,
-     "model_median_abs_pct_error": 0.0950821417544157,
-     "model_median_ratio": 0.9936525537730998,
+     "train_sales": 3196,
+     "test_sales": 584,
+     "sales": 584,
+     "model_median_abs_pct_error": 0.08914610805929779,
+     "model_median_ratio": 0.9990509023575749,
      "assessor_median_ratio": 0.9447774986283173,
-     "assessor_median_abs_pct_error": 0.10490430622009567,
-     "interval_coverage": 0.8894557823129252,
-     "likely_range_coverage": 0.4931972789115646,
-     "median_range_pct": 0.7224317776307759,
+     "assessor_median_abs_pct_error": 0.10423880597014934,
+     "interval_coverage": 0.9075342465753424,
+     "likely_range_coverage": 0.4811643835616438,
+     "median_range_pct": 0.7534230588789289,
      "by_price_quintile": [
       {
-       "sales": 118,
-       "model_median_abs_pct_error": 0.12945249577782036,
-       "model_median_ratio": 1.1076486230643263,
-       "assessor_median_ratio": 1.0199659596753077,
-       "assessor_median_abs_pct_error": 0.11946392438395659,
-       "interval_coverage": 0.8135593220338984,
-       "likely_range_coverage": 0.3983050847457627,
-       "median_range_pct": 0.9082320999565292
+       "sales": 117,
+       "model_median_abs_pct_error": 0.13121028382185884,
+       "model_median_ratio": 1.115915503907084,
+       "assessor_median_ratio": 1.0175438596491229,
+       "assessor_median_abs_pct_error": 0.12093023255813962,
+       "interval_coverage": 0.8376068376068376,
+       "likely_range_coverage": 0.3504273504273504,
+       "median_range_pct": 0.9183331677280233
       },
       {
-       "sales": 122,
-       "model_median_abs_pct_error": 0.07732607049012591,
-       "model_median_ratio": 0.9888200394036166,
-       "assessor_median_ratio": 0.9423444976076556,
-       "assessor_median_abs_pct_error": 0.08964285714285714,
-       "interval_coverage": 0.9344262295081968,
-       "likely_range_coverage": 0.5573770491803278,
-       "median_range_pct": 0.6768106742869991
-      },
-      {
-       "sales": 114,
-       "model_median_abs_pct_error": 0.07529766655274006,
-       "model_median_ratio": 0.9882235405632003,
-       "assessor_median_ratio": 0.9594915254237288,
-       "assessor_median_abs_pct_error": 0.10543029533185144,
-       "interval_coverage": 0.868421052631579,
-       "likely_range_coverage": 0.4473684210526316,
-       "median_range_pct": 0.5730558849652048
-      },
-      {
-       "sales": 118,
-       "model_median_abs_pct_error": 0.08486812795104548,
-       "model_median_ratio": 0.964238056031274,
-       "assessor_median_ratio": 0.9198461538461539,
-       "assessor_median_abs_pct_error": 0.09740382028517619,
-       "interval_coverage": 0.940677966101695,
-       "likely_range_coverage": 0.5423728813559322,
-       "median_range_pct": 0.6487688688468105
+       "sales": 117,
+       "model_median_abs_pct_error": 0.08309102534897517,
+       "model_median_ratio": 1.0065119094421664,
+       "assessor_median_ratio": 0.9428403064230996,
+       "assessor_median_abs_pct_error": 0.0892857142857143,
+       "interval_coverage": 0.9401709401709402,
+       "likely_range_coverage": 0.5384615384615384,
+       "median_range_pct": 0.7227306783721259
       },
       {
        "sales": 116,
-       "model_median_abs_pct_error": 0.10767795445504602,
-       "model_median_ratio": 0.9474877892554019,
-       "assessor_median_ratio": 0.8865765765765766,
-       "assessor_median_abs_pct_error": 0.11596143044373708,
+       "model_median_abs_pct_error": 0.07510677310438574,
+       "model_median_ratio": 0.9860747442812273,
+       "assessor_median_ratio": 0.9582541191381495,
+       "assessor_median_abs_pct_error": 0.10200000000000009,
        "interval_coverage": 0.8879310344827587,
-       "likely_range_coverage": 0.5172413793103449,
-       "median_range_pct": 0.8810143710795179
+       "likely_range_coverage": 0.4827586206896552,
+       "median_range_pct": 0.6086228845717646
+      },
+      {
+       "sales": 117,
+       "model_median_abs_pct_error": 0.07927599052729306,
+       "model_median_ratio": 0.9699486278732369,
+       "assessor_median_ratio": 0.9196923076923077,
+       "assessor_median_abs_pct_error": 0.10158730158730156,
+       "interval_coverage": 0.9572649572649573,
+       "likely_range_coverage": 0.5726495726495726,
+       "median_range_pct": 0.6713817933733446
+      },
+      {
+       "sales": 117,
+       "model_median_abs_pct_error": 0.10884387477701285,
+       "model_median_ratio": 0.9561872311399806,
+       "assessor_median_ratio": 0.8891089108910891,
+       "assessor_median_abs_pct_error": 0.11428571428571432,
+       "interval_coverage": 0.9145299145299145,
+       "likely_range_coverage": 0.46153846153846156,
+       "median_range_pct": 0.9136205832174973
       }
      ]
     },
     "2026": {
-     "train_sales": 3375,
+     "train_sales": 3363,
      "test_sales": 396,
      "sales": 396,
-     "model_median_abs_pct_error": 0.08747068323515139,
-     "model_median_ratio": 0.9862412184252989,
+     "model_median_abs_pct_error": 0.08746532371639043,
+     "model_median_ratio": 1.0023517164022917,
      "assessor_median_ratio": 0.9787430502347694,
      "assessor_median_abs_pct_error": 0.08353276353276357,
-     "interval_coverage": 0.9595959595959596,
+     "interval_coverage": 0.9545454545454546,
      "likely_range_coverage": 0.5378787878787878,
-     "median_range_pct": 0.9205685328197779,
+     "median_range_pct": 0.8989102975569885,
      "by_price_quintile": [
       {
        "sales": 81,
-       "model_median_abs_pct_error": 0.1735746933850566,
-       "model_median_ratio": 1.1641526935970232,
+       "model_median_abs_pct_error": 0.17244414809676512,
+       "model_median_ratio": 1.159679930054359,
        "assessor_median_ratio": 1.0595399188092016,
        "assessor_median_abs_pct_error": 0.10135135135135132,
-       "interval_coverage": 0.8888888888888888,
+       "interval_coverage": 0.9012345679012346,
        "likely_range_coverage": 0.345679012345679,
-       "median_range_pct": 1.2629590424054675
+       "median_range_pct": 1.2971168405630125
       },
       {
        "sales": 78,
-       "model_median_abs_pct_error": 0.09262881838036374,
-       "model_median_ratio": 0.9900095982420225,
+       "model_median_abs_pct_error": 0.09686412672886796,
+       "model_median_ratio": 1.0131393110212548,
        "assessor_median_ratio": 0.9859605911330049,
        "assessor_median_abs_pct_error": 0.09100662375221569,
-       "interval_coverage": 0.9871794871794872,
-       "likely_range_coverage": 0.47435897435897434,
-       "median_range_pct": 0.8928736353375346
+       "interval_coverage": 0.9743589743589743,
+       "likely_range_coverage": 0.5769230769230769,
+       "median_range_pct": 0.884423087122931
       },
       {
        "sales": 79,
-       "model_median_abs_pct_error": 0.06546140604260198,
-       "model_median_ratio": 0.9860735242938301,
+       "model_median_abs_pct_error": 0.07272049155298743,
+       "model_median_ratio": 1.0013749126648268,
        "assessor_median_ratio": 0.975,
        "assessor_median_abs_pct_error": 0.0755555555555556,
-       "interval_coverage": 0.9746835443037974,
-       "likely_range_coverage": 0.5822784810126582,
-       "median_range_pct": 0.835795514575443
+       "interval_coverage": 0.9620253164556962,
+       "likely_range_coverage": 0.5189873417721519,
+       "median_range_pct": 0.8118165725379853
       },
       {
        "sales": 81,
-       "model_median_abs_pct_error": 0.06511003824931194,
-       "model_median_ratio": 0.9723548454853156,
+       "model_median_abs_pct_error": 0.06582674521336696,
+       "model_median_ratio": 0.9934442688678911,
        "assessor_median_ratio": 0.9636363636363636,
        "assessor_median_abs_pct_error": 0.06468822940980323,
-       "interval_coverage": 0.9753086419753086,
-       "likely_range_coverage": 0.6666666666666666,
-       "median_range_pct": 0.7489086841134858
+       "interval_coverage": 0.9629629629629629,
+       "likely_range_coverage": 0.5925925925925926,
+       "median_range_pct": 0.7165263703207339
       },
       {
        "sales": 77,
-       "model_median_abs_pct_error": 0.07060861624803416,
-       "model_median_ratio": 0.9454623996872763,
+       "model_median_abs_pct_error": 0.06580455158825804,
+       "model_median_ratio": 0.9606920954487805,
        "assessor_median_ratio": 0.9138461538461539,
        "assessor_median_abs_pct_error": 0.0945462202568963,
        "interval_coverage": 0.974025974025974,
-       "likely_range_coverage": 0.6233766233766234,
-       "median_range_pct": 0.9260747795139126
+       "likely_range_coverage": 0.6623376623376623,
+       "median_range_pct": 0.8972445013935062
       }
      ]
     }
@@ -1105,19 +1105,19 @@
      "model_margin": 0.0,
      "comp_margin": 0.1,
      "min_comps": 5,
-     "flagged_share_all_parcels": 0.0039339539007092195,
-     "not_enough_data_share": 0.36696586879432624,
-     "flagged_test_sales": 4,
-     "flagged_sold_at_or_above_assessed": 0.25,
-     "flagged_median_sale_to_assessed": 0.92194482971182,
+     "flagged_share_all_parcels": 0.0026041666666666665,
+     "not_enough_data_share": 0.36851728723404253,
+     "flagged_test_sales": 2,
+     "flagged_sold_at_or_above_assessed": 0.5,
+     "flagged_median_sale_to_assessed": 1.022509136549891,
      "in_line_sold_below_90pct_of_assessed": 0.13392857142857142
     },
     "2026": {
      "model_margin": 0.0,
      "comp_margin": 0.1,
      "min_comps": 5,
-     "flagged_share_all_parcels": 0.0028792912513842745,
-     "not_enough_data_share": 0.3568106312292359,
+     "flagged_share_all_parcels": 0.001937984496124031,
+     "not_enough_data_share": 0.3583610188261351,
      "flagged_test_sales": 0,
      "flagged_sold_at_or_above_assessed": null,
      "flagged_median_sale_to_assessed": null,
@@ -1126,13 +1126,13 @@
    },
    "fairness": {
     "overall": {
-     "n": 434,
+     "n": 433,
      "median_ratio": 0.975,
      "cod": 9.4,
      "prd": 1.025,
      "share_over_110": 0.129
     },
-    "trimmed": 19,
+    "trimmed": 18,
     "by_price_decile": [
      {
       "n": 44,
@@ -1198,11 +1198,11 @@
       "price_max": 319000
      },
      {
-      "n": 44,
-      "median_ratio": 0.943,
-      "cod": 7.9,
+      "n": 43,
+      "median_ratio": 0.944,
+      "cod": 8.1,
       "prd": 0.999,
-      "share_over_110": 0.068,
+      "share_over_110": 0.07,
       "price_min": 319900,
       "price_max": 385000
      },
@@ -1227,11 +1227,11 @@
     ],
     "by_community": {
      "DOWNTOWN": {
-      "n": 178,
-      "median_ratio": 0.982,
+      "n": 177,
+      "median_ratio": 0.984,
       "cod": 8.6,
-      "prd": 1.022,
-      "share_over_110": 0.112
+      "prd": 1.023,
+      "share_over_110": 0.113
      },
      "POWDERHORN": {
       "n": 60,
@@ -1272,135 +1272,135 @@
    "city": "Saint Paul",
    "type": "house",
    "parcels": 59187,
-   "with_context": 58379,
-   "training_sales": 14580,
+   "with_context": 58381,
+   "training_sales": 14581,
    "estimate_month": "2026-12",
    "backtest": {
     "2025": {
-     "train_sales": 14495,
+     "train_sales": 14496,
      "test_sales": 2238,
      "sales": 2238,
-     "model_median_abs_pct_error": 0.1363276603231905,
-     "model_median_ratio": 0.970938126458148,
+     "model_median_abs_pct_error": 0.13068362068342743,
+     "model_median_ratio": 0.9765625014425401,
      "assessor_median_ratio": 0.9876376811594203,
      "assessor_median_abs_pct_error": 0.1243213219270029,
-     "interval_coverage": 0.9258266309204647,
-     "likely_range_coverage": 0.48078641644325293,
-     "median_range_pct": 1.2633263351991124,
+     "interval_coverage": 0.9253798033958892,
+     "likely_range_coverage": 0.5049151027703307,
+     "median_range_pct": 1.2583137595746137,
      "by_price_quintile": [
       {
        "sales": 448,
-       "model_median_abs_pct_error": 0.6161937523099839,
-       "model_median_ratio": 1.6161937523099839,
+       "model_median_abs_pct_error": 0.62856936011159,
+       "model_median_ratio": 1.62856936011159,
        "assessor_median_ratio": 1.6051460221550857,
        "assessor_median_abs_pct_error": 0.6051460221550856,
-       "interval_coverage": 0.828125,
-       "likely_range_coverage": 0.27232142857142855,
-       "median_range_pct": 1.71241226502463
+       "interval_coverage": 0.8102678571428571,
+       "likely_range_coverage": 0.2767857142857143,
+       "median_range_pct": 1.761950240116169
       },
       {
        "sales": 450,
-       "model_median_abs_pct_error": 0.10313150244092328,
-       "model_median_ratio": 1.016935563143632,
+       "model_median_abs_pct_error": 0.09547627468573966,
+       "model_median_ratio": 1.0109529383696716,
        "assessor_median_ratio": 1.000936473165389,
        "assessor_median_abs_pct_error": 0.10258333333333336,
-       "interval_coverage": 0.9955555555555555,
-       "likely_range_coverage": 0.6422222222222222,
-       "median_range_pct": 1.1943470544742563
+       "interval_coverage": 0.9866666666666667,
+       "likely_range_coverage": 0.6555555555555556,
+       "median_range_pct": 1.1992668574789853
       },
       {
        "sales": 445,
-       "model_median_abs_pct_error": 0.10074336575252174,
-       "model_median_ratio": 0.9331164853667752,
+       "model_median_abs_pct_error": 0.09624726151425733,
+       "model_median_ratio": 0.9363938117715992,
        "assessor_median_ratio": 0.9388888888888889,
        "assessor_median_abs_pct_error": 0.1040740740740741,
-       "interval_coverage": 0.9752808988764045,
-       "likely_range_coverage": 0.5370786516853933,
-       "median_range_pct": 1.084842907750998
+       "interval_coverage": 0.9820224719101124,
+       "likely_range_coverage": 0.5707865168539326,
+       "median_range_pct": 1.0363736799734093
       },
       {
        "sales": 453,
-       "model_median_abs_pct_error": 0.11182742901052978,
-       "model_median_ratio": 0.9076832811166048,
+       "model_median_abs_pct_error": 0.10925664689176551,
+       "model_median_ratio": 0.9140759197693226,
        "assessor_median_ratio": 0.9395121951219512,
        "assessor_median_abs_pct_error": 0.10745341614906834,
-       "interval_coverage": 0.9492273730684326,
-       "likely_range_coverage": 0.5121412803532008,
-       "median_range_pct": 1.1151470360414635
+       "interval_coverage": 0.9426048565121413,
+       "likely_range_coverage": 0.5320088300220751,
+       "median_range_pct": 1.1006473421522207
       },
       {
        "sales": 442,
-       "model_median_abs_pct_error": 0.14500493116118574,
-       "model_median_ratio": 0.8816495676660225,
+       "model_median_abs_pct_error": 0.13569062998749598,
+       "model_median_ratio": 0.8947678443500069,
        "assessor_median_ratio": 0.9578620689655173,
        "assessor_median_abs_pct_error": 0.09535323097527149,
-       "interval_coverage": 0.8800904977375565,
-       "likely_range_coverage": 0.43891402714932126,
-       "median_range_pct": 1.3394469172318701
+       "interval_coverage": 0.9049773755656109,
+       "likely_range_coverage": 0.48868778280542985,
+       "median_range_pct": 1.406233501883883
       }
      ]
     },
     "2026": {
-     "train_sales": 14721,
+     "train_sales": 14722,
      "test_sales": 2488,
      "sales": 2488,
-     "model_median_abs_pct_error": 0.13827500764117223,
-     "model_median_ratio": 1.0165864740514163,
+     "model_median_abs_pct_error": 0.13632384674007364,
+     "model_median_ratio": 1.0173001205437675,
      "assessor_median_ratio": 1.00601486575666,
      "assessor_median_abs_pct_error": 0.13317627494456763,
-     "interval_coverage": 0.9055466237942122,
-     "likely_range_coverage": 0.4979903536977492,
-     "median_range_pct": 1.1724765393595722,
+     "interval_coverage": 0.9019292604501608,
+     "likely_range_coverage": 0.5120578778135049,
+     "median_range_pct": 1.148303294825701,
      "by_price_quintile": [
       {
        "sales": 508,
-       "model_median_abs_pct_error": 0.7268544150966146,
-       "model_median_ratio": 1.7268544150966147,
+       "model_median_abs_pct_error": 0.703693858723807,
+       "model_median_ratio": 1.703693858723807,
        "assessor_median_ratio": 1.6934101558243435,
        "assessor_median_abs_pct_error": 0.6934101558243435,
-       "interval_coverage": 0.75,
-       "likely_range_coverage": 0.23818897637795275,
-       "median_range_pct": 1.760770040133895
+       "interval_coverage": 0.7460629921259843,
+       "likely_range_coverage": 0.25393700787401574,
+       "median_range_pct": 1.7517801615506654
       },
       {
        "sales": 524,
-       "model_median_abs_pct_error": 0.12653609124022347,
-       "model_median_ratio": 1.0887333154433283,
+       "model_median_abs_pct_error": 0.12043963366386334,
+       "model_median_ratio": 1.085801922641135,
        "assessor_median_ratio": 1.048818379281537,
        "assessor_median_abs_pct_error": 0.11986035535271977,
        "interval_coverage": 0.9713740458015268,
-       "likely_range_coverage": 0.6202290076335878,
-       "median_range_pct": 1.1494278701247134
+       "likely_range_coverage": 0.6450381679389313,
+       "median_range_pct": 1.1371462936347299
       },
       {
        "sales": 475,
-       "model_median_abs_pct_error": 0.07350317497113901,
-       "model_median_ratio": 0.9867383662363337,
+       "model_median_abs_pct_error": 0.07347158134448095,
+       "model_median_ratio": 0.9914874240784348,
        "assessor_median_ratio": 0.9505415162454873,
        "assessor_median_abs_pct_error": 0.0980392156862746,
-       "interval_coverage": 0.9978947368421053,
-       "likely_range_coverage": 0.6547368421052632,
-       "median_range_pct": 1.04650209246459
+       "interval_coverage": 0.9873684210526316,
+       "likely_range_coverage": 0.6568421052631579,
+       "median_range_pct": 0.9867778646187766
       },
       {
        "sales": 483,
-       "model_median_abs_pct_error": 0.09825796766083117,
-       "model_median_ratio": 0.941044602690122,
+       "model_median_abs_pct_error": 0.09822037681840001,
+       "model_median_ratio": 0.9431358180377621,
        "assessor_median_ratio": 0.9415584415584416,
        "assessor_median_abs_pct_error": 0.10840579710144926,
        "interval_coverage": 0.9316770186335404,
-       "likely_range_coverage": 0.5217391304347826,
-       "median_range_pct": 1.009272348113615
+       "likely_range_coverage": 0.5403726708074534,
+       "median_range_pct": 0.9645098256158886
       },
       {
        "sales": 498,
-       "model_median_abs_pct_error": 0.13495573982396192,
-       "model_median_ratio": 0.8968947662087696,
+       "model_median_abs_pct_error": 0.1331497291708254,
+       "model_median_ratio": 0.9072177388970761,
        "assessor_median_ratio": 0.954484002964204,
        "assessor_median_abs_pct_error": 0.099550505050505,
-       "interval_coverage": 0.8815261044176707,
-       "likely_range_coverage": 0.46184738955823296,
-       "median_range_pct": 1.1306274824937372
+       "interval_coverage": 0.8775100401606426,
+       "likely_range_coverage": 0.46987951807228917,
+       "median_range_pct": 1.1320260361571712
       }
      ]
     }
@@ -1410,23 +1410,23 @@
      "model_margin": 0.0,
      "comp_margin": 0.1,
      "min_comps": 5,
-     "flagged_share_all_parcels": 0.031619684986142094,
-     "not_enough_data_share": 0.15813222470087204,
-     "flagged_test_sales": 29,
-     "flagged_sold_at_or_above_assessed": 0.2413793103448276,
-     "flagged_median_sale_to_assessed": 0.9080962800875274,
-     "in_line_sold_below_90pct_of_assessed": 0.2978494623655914
+     "flagged_share_all_parcels": 0.0326167782059082,
+     "not_enough_data_share": 0.15801392550530657,
+     "flagged_test_sales": 27,
+     "flagged_sold_at_or_above_assessed": 0.18518518518518517,
+     "flagged_median_sale_to_assessed": 0.8521796132415601,
+     "in_line_sold_below_90pct_of_assessed": 0.2964554242749731
     },
     "2026": {
      "model_margin": 0.0,
      "comp_margin": 0.1,
      "min_comps": 5,
-     "flagged_share_all_parcels": 0.048828289996114015,
-     "not_enough_data_share": 0.15214489668339332,
-     "flagged_test_sales": 52,
-     "flagged_sold_at_or_above_assessed": 0.1346153846153846,
-     "flagged_median_sale_to_assessed": 0.863940217027937,
-     "in_line_sold_below_90pct_of_assessed": 0.33802133850630456
+     "flagged_share_all_parcels": 0.05021372936624596,
+     "not_enough_data_share": 0.15211110547924375,
+     "flagged_test_sales": 49,
+     "flagged_sold_at_or_above_assessed": 0.08163265306122448,
+     "flagged_median_sale_to_assessed": 0.85,
+     "in_line_sold_below_90pct_of_assessed": 0.3365617433414044
     }
    },
    "fairness": {
@@ -1655,63 +1655,63 @@
      "train_sales": 1543,
      "test_sales": 236,
      "sales": 236,
-     "model_median_abs_pct_error": 0.1746687760447736,
-     "model_median_ratio": 0.9172149029290282,
+     "model_median_abs_pct_error": 0.15610979059313557,
+     "model_median_ratio": 0.9530706691887949,
      "assessor_median_ratio": 1.0014249009110705,
      "assessor_median_abs_pct_error": 0.12596363636363628,
-     "interval_coverage": 0.9703389830508474,
-     "likely_range_coverage": 0.4067796610169492,
-     "median_range_pct": 2.1744166074996087,
+     "interval_coverage": 0.961864406779661,
+     "likely_range_coverage": 0.4406779661016949,
+     "median_range_pct": 2.235688224162767,
      "by_price_quintile": [
       {
        "sales": 48,
-       "model_median_abs_pct_error": 0.44860621999722206,
-       "model_median_ratio": 1.448606219997222,
+       "model_median_abs_pct_error": 0.47243146243229284,
+       "model_median_ratio": 1.4724314624322927,
        "assessor_median_ratio": 1.4577022653721683,
        "assessor_median_abs_pct_error": 0.4577022653721683,
-       "interval_coverage": 0.9166666666666666,
-       "likely_range_coverage": 0.3333333333333333,
-       "median_range_pct": 2.9753525092500808
+       "interval_coverage": 0.8541666666666666,
+       "likely_range_coverage": 0.3125,
+       "median_range_pct": 3.047978159262361
       },
       {
        "sales": 50,
-       "model_median_abs_pct_error": 0.12035328347374497,
-       "model_median_ratio": 0.9810994273446382,
+       "model_median_abs_pct_error": 0.1135354355115506,
+       "model_median_ratio": 0.9882218563984517,
        "assessor_median_ratio": 1.0023574468085106,
        "assessor_median_abs_pct_error": 0.12398148148148147,
        "interval_coverage": 1.0,
-       "likely_range_coverage": 0.6,
-       "median_range_pct": 2.3427243089743977
+       "likely_range_coverage": 0.64,
+       "median_range_pct": 2.3962685715819383
       },
       {
        "sales": 46,
-       "model_median_abs_pct_error": 0.14533297431787978,
-       "model_median_ratio": 0.8713331386212778,
+       "model_median_abs_pct_error": 0.13028939858060684,
+       "model_median_ratio": 0.8924465424730081,
        "assessor_median_ratio": 0.9367692307692308,
        "assessor_median_abs_pct_error": 0.08708103500150433,
        "interval_coverage": 1.0,
-       "likely_range_coverage": 0.391304347826087,
-       "median_range_pct": 1.843974519155228
+       "likely_range_coverage": 0.4782608695652174,
+       "median_range_pct": 2.152678524383889
       },
       {
        "sales": 45,
-       "model_median_abs_pct_error": 0.15974773422690502,
-       "model_median_ratio": 0.8521693088386793,
+       "model_median_abs_pct_error": 0.14303873421513447,
+       "model_median_ratio": 0.864838308835471,
        "assessor_median_ratio": 0.9691056910569106,
        "assessor_median_abs_pct_error": 0.07162790697674415,
-       "interval_coverage": 0.9777777777777777,
-       "likely_range_coverage": 0.37777777777777777,
-       "median_range_pct": 1.8724446499966323
+       "interval_coverage": 1.0,
+       "likely_range_coverage": 0.4222222222222222,
+       "median_range_pct": 1.9830033000273097
       },
       {
        "sales": 47,
-       "model_median_abs_pct_error": 0.19577838412702542,
-       "model_median_ratio": 0.8311435413311683,
+       "model_median_abs_pct_error": 0.1717733434509181,
+       "model_median_ratio": 0.8566900240062668,
        "assessor_median_ratio": 0.9444444444444444,
        "assessor_median_abs_pct_error": 0.08297872340425527,
        "interval_coverage": 0.9574468085106383,
-       "likely_range_coverage": 0.3191489361702128,
-       "median_range_pct": 1.8785354791800448
+       "likely_range_coverage": 0.3404255319148936,
+       "median_range_pct": 1.9604876368532262
       }
      ]
     },
@@ -1719,63 +1719,63 @@
      "train_sales": 1657,
      "test_sales": 287,
      "sales": 287,
-     "model_median_abs_pct_error": 0.15988713491148676,
-     "model_median_ratio": 0.9936861446997955,
+     "model_median_abs_pct_error": 0.1589656683539733,
+     "model_median_ratio": 0.9978210934427594,
      "assessor_median_ratio": 1.0061538461538462,
      "assessor_median_abs_pct_error": 0.15225605690153365,
-     "interval_coverage": 0.8989547038327527,
-     "likely_range_coverage": 0.40069686411149824,
-     "median_range_pct": 1.3966851229060788,
+     "interval_coverage": 0.926829268292683,
+     "likely_range_coverage": 0.49477351916376305,
+     "median_range_pct": 1.450771079525818,
      "by_price_quintile": [
       {
        "sales": 60,
-       "model_median_abs_pct_error": 0.6395797368027641,
-       "model_median_ratio": 1.639579736802764,
+       "model_median_abs_pct_error": 0.6255520579641528,
+       "model_median_ratio": 1.625552057964153,
        "assessor_median_ratio": 1.6275,
        "assessor_median_abs_pct_error": 0.6275000000000001,
-       "interval_coverage": 0.7166666666666667,
-       "likely_range_coverage": 0.21666666666666667,
-       "median_range_pct": 2.0456970441615967
+       "interval_coverage": 0.75,
+       "likely_range_coverage": 0.25,
+       "median_range_pct": 2.0768423455528087
       },
       {
        "sales": 55,
-       "model_median_abs_pct_error": 0.15590366823343005,
-       "model_median_ratio": 1.1103527060164773,
+       "model_median_abs_pct_error": 0.13088399710171328,
+       "model_median_ratio": 1.119077987061967,
        "assessor_median_ratio": 1.05921568627451,
        "assessor_median_abs_pct_error": 0.09764705882352942,
-       "interval_coverage": 0.9636363636363636,
-       "likely_range_coverage": 0.4909090909090909,
-       "median_range_pct": 1.4472682789915892
+       "interval_coverage": 0.9818181818181818,
+       "likely_range_coverage": 0.5818181818181818,
+       "median_range_pct": 1.4201726367835232
       },
       {
        "sales": 58,
-       "model_median_abs_pct_error": 0.11030787452486174,
-       "model_median_ratio": 0.9512588571047818,
+       "model_median_abs_pct_error": 0.12185754324805087,
+       "model_median_ratio": 0.9561429277801246,
        "assessor_median_ratio": 0.9409438257176468,
        "assessor_median_abs_pct_error": 0.13486338797814207,
-       "interval_coverage": 0.9655172413793104,
-       "likely_range_coverage": 0.5172413793103449,
-       "median_range_pct": 1.296987853501082
+       "interval_coverage": 0.9827586206896551,
+       "likely_range_coverage": 0.5689655172413793,
+       "median_range_pct": 1.370963604333316
       },
       {
        "sales": 58,
-       "model_median_abs_pct_error": 0.11563947113919726,
-       "model_median_ratio": 0.9166239895229908,
+       "model_median_abs_pct_error": 0.12285432468079566,
+       "model_median_ratio": 0.9199558587644097,
        "assessor_median_ratio": 0.9230864197530864,
        "assessor_median_abs_pct_error": 0.12177867455310964,
-       "interval_coverage": 0.9655172413793104,
-       "likely_range_coverage": 0.46551724137931033,
-       "median_range_pct": 1.1854893993486988
+       "interval_coverage": 0.9827586206896551,
+       "likely_range_coverage": 0.5517241379310345,
+       "median_range_pct": 1.1611804226540623
       },
       {
        "sales": 56,
-       "model_median_abs_pct_error": 0.15249754734730547,
-       "model_median_ratio": 0.8514567992267639,
+       "model_median_abs_pct_error": 0.14025165485234348,
+       "model_median_ratio": 0.8682652820716896,
        "assessor_median_ratio": 0.9422432631967516,
        "assessor_median_abs_pct_error": 0.09654870984728808,
-       "interval_coverage": 0.8928571428571429,
-       "likely_range_coverage": 0.32142857142857145,
-       "median_range_pct": 1.3605954771070128
+       "interval_coverage": 0.9464285714285714,
+       "likely_range_coverage": 0.5357142857142857,
+       "median_range_pct": 1.3786565369349941
       }
      ]
     }
@@ -1796,7 +1796,7 @@
      "model_margin": 0.0,
      "comp_margin": 0.1,
      "min_comps": 5,
-     "flagged_share_all_parcels": 0.0010822510822510823,
+     "flagged_share_all_parcels": 0.0012626262626262627,
      "not_enough_data_share": 0.5820707070707071,
      "flagged_test_sales": 0,
      "flagged_sold_at_or_above_assessed": null,
@@ -1932,63 +1932,63 @@
      "train_sales": 1869,
      "test_sales": 303,
      "sales": 303,
-     "model_median_abs_pct_error": 0.09514395642825735,
-     "model_median_ratio": 0.9814177592849369,
+     "model_median_abs_pct_error": 0.09567231594894765,
+     "model_median_ratio": 0.9900286889017318,
      "assessor_median_ratio": 0.9819444444444444,
      "assessor_median_abs_pct_error": 0.0871621621621621,
-     "interval_coverage": 0.9405940594059405,
-     "likely_range_coverage": 0.5181518151815182,
-     "median_range_pct": 1.0596230165303044,
+     "interval_coverage": 0.9207920792079208,
+     "likely_range_coverage": 0.5247524752475248,
+     "median_range_pct": 1.0037606455390122,
      "by_price_quintile": [
       {
        "sales": 61,
-       "model_median_abs_pct_error": 0.1254514064142691,
-       "model_median_ratio": 1.0714864688965997,
+       "model_median_abs_pct_error": 0.1365553817679206,
+       "model_median_ratio": 1.093894319227772,
        "assessor_median_ratio": 1.0641379310344827,
        "assessor_median_abs_pct_error": 0.16833333333333333,
-       "interval_coverage": 0.8688524590163934,
-       "likely_range_coverage": 0.4426229508196721,
-       "median_range_pct": 1.3691828761677383
+       "interval_coverage": 0.8524590163934426,
+       "likely_range_coverage": 0.47540983606557374,
+       "median_range_pct": 1.2489247006339
       },
       {
        "sales": 60,
-       "model_median_abs_pct_error": 0.06098192087844101,
-       "model_median_ratio": 0.9902439270837957,
+       "model_median_abs_pct_error": 0.05954344320975152,
+       "model_median_ratio": 1.0032621271421185,
        "assessor_median_ratio": 0.9804033048592634,
        "assessor_median_abs_pct_error": 0.07491717523975588,
-       "interval_coverage": 0.9833333333333333,
-       "likely_range_coverage": 0.6,
-       "median_range_pct": 1.0490943425922472
+       "interval_coverage": 0.9166666666666666,
+       "likely_range_coverage": 0.6333333333333333,
+       "median_range_pct": 0.9785199172123906
       },
       {
        "sales": 61,
-       "model_median_abs_pct_error": 0.08264735877351792,
-       "model_median_ratio": 0.9921594759987206,
+       "model_median_abs_pct_error": 0.09143827457305931,
+       "model_median_ratio": 0.9972677262694902,
        "assessor_median_ratio": 1.015137614678899,
        "assessor_median_abs_pct_error": 0.08205714285714283,
-       "interval_coverage": 0.9344262295081968,
+       "interval_coverage": 0.9180327868852459,
        "likely_range_coverage": 0.5081967213114754,
-       "median_range_pct": 0.9213276065820915
+       "median_range_pct": 0.8400394578594694
       },
       {
        "sales": 61,
-       "model_median_abs_pct_error": 0.07489473451066164,
-       "model_median_ratio": 0.9713611808319254,
+       "model_median_abs_pct_error": 0.06678034601574012,
+       "model_median_ratio": 0.9810496734983353,
        "assessor_median_ratio": 0.9650875613083758,
        "assessor_median_abs_pct_error": 0.06550632911392407,
-       "interval_coverage": 0.9836065573770492,
-       "likely_range_coverage": 0.5901639344262295,
-       "median_range_pct": 0.9258728700326211
+       "interval_coverage": 0.9672131147540983,
+       "likely_range_coverage": 0.6065573770491803,
+       "median_range_pct": 0.9246866116109791
       },
       {
        "sales": 60,
-       "model_median_abs_pct_error": 0.12143463083522149,
-       "model_median_ratio": 0.9158748586174899,
+       "model_median_abs_pct_error": 0.12469973268204237,
+       "model_median_ratio": 0.9125085236263635,
        "assessor_median_ratio": 0.9293166184506589,
        "assessor_median_abs_pct_error": 0.0811919015759267,
-       "interval_coverage": 0.9333333333333333,
-       "likely_range_coverage": 0.45,
-       "median_range_pct": 1.2298524347835418
+       "interval_coverage": 0.95,
+       "likely_range_coverage": 0.4,
+       "median_range_pct": 1.132400701176181
       }
      ]
     },
@@ -1996,63 +1996,63 @@
      "train_sales": 1974,
      "test_sales": 329,
      "sales": 329,
-     "model_median_abs_pct_error": 0.10827126114496766,
-     "model_median_ratio": 0.9907402447784719,
+     "model_median_abs_pct_error": 0.10788521933390405,
+     "model_median_ratio": 0.9970158663184305,
      "assessor_median_ratio": 0.9855555555555555,
      "assessor_median_abs_pct_error": 0.09751824817518251,
-     "interval_coverage": 0.9057750759878419,
-     "likely_range_coverage": 0.47416413373860183,
-     "median_range_pct": 0.9607030444003313,
+     "interval_coverage": 0.8966565349544073,
+     "likely_range_coverage": 0.45896656534954405,
+     "median_range_pct": 0.9849846001440534,
      "by_price_quintile": [
       {
        "sales": 66,
-       "model_median_abs_pct_error": 0.22774598253794098,
-       "model_median_ratio": 1.2277459825379409,
+       "model_median_abs_pct_error": 0.20884483294956557,
+       "model_median_ratio": 1.2088448329495656,
        "assessor_median_ratio": 1.1384197581471613,
        "assessor_median_abs_pct_error": 0.18217454722255988,
-       "interval_coverage": 0.7878787878787878,
-       "likely_range_coverage": 0.3939393939393939,
-       "median_range_pct": 1.2471736842358165
+       "interval_coverage": 0.7424242424242424,
+       "likely_range_coverage": 0.3333333333333333,
+       "median_range_pct": 1.165804186188566
       },
       {
        "sales": 67,
-       "model_median_abs_pct_error": 0.09226847304361163,
-       "model_median_ratio": 1.0182880996395345,
+       "model_median_abs_pct_error": 0.09044952706299825,
+       "model_median_ratio": 1.0283477498376876,
        "assessor_median_ratio": 1.013095238095238,
        "assessor_median_abs_pct_error": 0.096551724137931,
-       "interval_coverage": 0.9402985074626866,
-       "likely_range_coverage": 0.582089552238806,
-       "median_range_pct": 0.9611982739188405
+       "interval_coverage": 0.9104477611940298,
+       "likely_range_coverage": 0.4925373134328358,
+       "median_range_pct": 0.9783569820327329
       },
       {
        "sales": 65,
-       "model_median_abs_pct_error": 0.06707249792106651,
-       "model_median_ratio": 0.9907402447784719,
+       "model_median_abs_pct_error": 0.07168818183175196,
+       "model_median_ratio": 0.9929305815241823,
        "assessor_median_ratio": 0.9897872340425532,
        "assessor_median_abs_pct_error": 0.08600000000000008,
-       "interval_coverage": 0.9692307692307692,
-       "likely_range_coverage": 0.5692307692307692,
-       "median_range_pct": 0.8742677401907368
+       "interval_coverage": 0.9846153846153847,
+       "likely_range_coverage": 0.5846153846153846,
+       "median_range_pct": 0.8914305120844914
       },
       {
        "sales": 66,
-       "model_median_abs_pct_error": 0.10569197785146422,
-       "model_median_ratio": 0.9292787780954599,
+       "model_median_abs_pct_error": 0.09770414924485427,
+       "model_median_ratio": 0.93772559597109,
        "assessor_median_ratio": 0.9565613764766308,
        "assessor_median_abs_pct_error": 0.08123076923076922,
        "interval_coverage": 0.9090909090909091,
-       "likely_range_coverage": 0.48484848484848486,
-       "median_range_pct": 0.90473970761199
+       "likely_range_coverage": 0.5303030303030303,
+       "median_range_pct": 0.9280146089217131
       },
       {
        "sales": 65,
-       "model_median_abs_pct_error": 0.1254822640272898,
-       "model_median_ratio": 0.8973349218372492,
+       "model_median_abs_pct_error": 0.12804537965432194,
+       "model_median_ratio": 0.8873576420099164,
        "assessor_median_ratio": 0.9448,
        "assessor_median_abs_pct_error": 0.08021978021978027,
-       "interval_coverage": 0.9230769230769231,
-       "likely_range_coverage": 0.3384615384615385,
-       "median_range_pct": 0.976632147470017
+       "interval_coverage": 0.9384615384615385,
+       "likely_range_coverage": 0.35384615384615387,
+       "median_range_pct": 1.0019975077342127
       }
      ]
     }
@@ -2064,16 +2064,16 @@
      "min_comps": 5,
      "flagged_share_all_parcels": 0.0011784511784511784,
      "not_enough_data_share": 0.3346801346801347,
-     "flagged_test_sales": 2,
+     "flagged_test_sales": 1,
      "flagged_sold_at_or_above_assessed": 1.0,
-     "flagged_median_sale_to_assessed": 1.0758603230347572,
-     "in_line_sold_below_90pct_of_assessed": 0.1717171717171717
+     "flagged_median_sale_to_assessed": 1.0674886437378326,
+     "in_line_sold_below_90pct_of_assessed": 0.1708542713567839
     },
     "2026": {
      "model_margin": 0.0,
      "comp_margin": 0.1,
      "min_comps": 5,
-     "flagged_share_all_parcels": 0.0026899798251513113,
+     "flagged_share_all_parcels": 0.0018493611297915266,
      "not_enough_data_share": 0.3402824478816409,
      "flagged_test_sales": 1,
      "flagged_sold_at_or_above_assessed": 0.0,

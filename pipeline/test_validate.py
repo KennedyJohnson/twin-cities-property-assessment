@@ -89,6 +89,7 @@ def write_inputs(root: Path) -> Path:
             path = root / "ramsey_2026.csv.gz"
         else:
             path = root / {"sale_history": "sale_history.csv.gz", "ramsey_sales": "ramsey_sales.csv.gz",
+                           "ramsey_attrib": "ramsey_attrib.csv.gz", "stpaul_permits": "stpaul_permits.csv.gz",
                            "permits": "permits_sfd.csv.gz", "inspections": "inspections.csv.gz",
                            "rental": "rental_licenses.csv.gz"}[kind]
         date_field = validate.DATE_FIELD.get(kind)

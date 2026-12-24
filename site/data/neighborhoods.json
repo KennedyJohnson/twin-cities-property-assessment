@@ -5,469 +5,469 @@
   "ARMATAGE": {
    "homes": 1868,
    "compared": 1862,
-   "median_ratio": 0.992,
+   "median_ratio": 0.996,
    "share_high": 0.044,
-   "share_low": 0.045
+   "share_low": 0.044
   },
   "AUDUBON PARK": {
    "homes": 1660,
    "compared": 1653,
-   "median_ratio": 0.959,
-   "share_high": 0.038,
-   "share_low": 0.104
+   "median_ratio": 0.961,
+   "share_high": 0.035,
+   "share_low": 0.099
   },
   "BANCROFT": {
    "homes": 1023,
    "compared": 1023,
-   "median_ratio": 0.989,
-   "share_high": 0.088,
-   "share_low": 0.154
+   "median_ratio": 0.993,
+   "share_high": 0.084,
+   "share_low": 0.145
   },
   "BELTRAMI": {
    "homes": 213,
    "compared": 196,
-   "median_ratio": 0.925,
-   "share_high": 0.02,
-   "share_low": 0.296
+   "median_ratio": 0.929,
+   "share_high": 0.015,
+   "share_low": 0.281
   },
   "BOTTINEAU": {
    "homes": 209,
    "compared": 202,
    "median_ratio": 0.98,
-   "share_high": 0.064,
-   "share_low": 0.084
+   "share_high": 0.054,
+   "share_low": 0.089
   },
   "BRYANT": {
    "homes": 750,
    "compared": 748,
-   "median_ratio": 0.958,
-   "share_high": 0.067,
-   "share_low": 0.144
+   "median_ratio": 0.954,
+   "share_high": 0.068,
+   "share_low": 0.142
   },
   "BRYN MAWR": {
    "homes": 1104,
    "compared": 1064,
-   "median_ratio": 0.974,
+   "median_ratio": 0.978,
    "share_high": 0.116,
-   "share_low": 0.026
+   "share_low": 0.025
   },
   "CEDAR RIVERSIDE": {
    "homes": 44,
    "compared": 33,
-   "median_ratio": 0.9,
+   "median_ratio": 0.914,
    "share_high": 0.0,
    "share_low": 0.242
   },
   "CEDAR-ISLES-DEAN": {
    "homes": 482,
    "compared": 438,
-   "median_ratio": 1.016,
-   "share_high": 0.192,
-   "share_low": 0.084
+   "median_ratio": 1.017,
+   "share_high": 0.199,
+   "share_low": 0.066
   },
   "CENTRAL": {
    "homes": 1064,
    "compared": 1059,
-   "median_ratio": 0.923,
-   "share_high": 0.075,
-   "share_low": 0.261
+   "median_ratio": 0.916,
+   "share_high": 0.069,
+   "share_low": 0.273
   },
   "CLEVELAND": {
    "homes": 1151,
    "compared": 1148,
-   "median_ratio": 0.928,
-   "share_high": 0.082,
-   "share_low": 0.158
+   "median_ratio": 0.931,
+   "share_high": 0.088,
+   "share_low": 0.148
   },
   "COLUMBIA PARK": {
    "homes": 569,
    "compared": 549,
-   "median_ratio": 0.977,
-   "share_high": 0.062,
-   "share_low": 0.1
+   "median_ratio": 0.979,
+   "share_high": 0.06,
+   "share_low": 0.104
   },
   "COMO": {
    "homes": 909,
    "compared": 874,
-   "median_ratio": 0.994,
-   "share_high": 0.12,
-   "share_low": 0.114
+   "median_ratio": 1.0,
+   "share_high": 0.116,
+   "share_low": 0.111
   },
   "COOPER": {
    "homes": 1244,
    "compared": 1224,
-   "median_ratio": 0.977,
+   "median_ratio": 0.981,
    "share_high": 0.05,
-   "share_low": 0.062
+   "share_low": 0.065
   },
   "CORCORAN": {
    "homes": 837,
    "compared": 831,
-   "median_ratio": 0.953,
-   "share_high": 0.049,
-   "share_low": 0.154
+   "median_ratio": 0.949,
+   "share_high": 0.064,
+   "share_low": 0.168
   },
   "DIAMOND LAKE": {
    "homes": 2004,
    "compared": 1991,
-   "median_ratio": 0.971,
-   "share_high": 0.055,
+   "median_ratio": 0.975,
+   "share_high": 0.056,
    "share_low": 0.104
   },
   "EAST BDE MAKA SKA": {
    "homes": 341,
    "compared": 331,
-   "median_ratio": 0.957,
-   "share_high": 0.106,
-   "share_low": 0.057
+   "median_ratio": 0.96,
+   "share_high": 0.112,
+   "share_low": 0.051
   },
   "EAST HARRIET": {
    "homes": 760,
    "compared": 699,
-   "median_ratio": 1.007,
+   "median_ratio": 0.992,
    "share_high": 0.086,
-   "share_low": 0.021
+   "share_low": 0.024
   },
   "EAST ISLES": {
    "homes": 312,
    "compared": 302,
-   "median_ratio": 1.017,
-   "share_high": 0.228,
-   "share_low": 0.053
+   "median_ratio": 1.012,
+   "share_high": 0.255,
+   "share_low": 0.05
   },
   "EAST PHILLIPS": {
    "homes": 367,
    "compared": 353,
-   "median_ratio": 0.932,
-   "share_high": 0.116,
-   "share_low": 0.224
+   "median_ratio": 0.931,
+   "share_high": 0.119,
+   "share_low": 0.229
   },
   "ERICSSON": {
    "homes": 1196,
    "compared": 1190,
-   "median_ratio": 0.947,
+   "median_ratio": 0.951,
    "share_high": 0.045,
-   "share_low": 0.108
+   "share_low": 0.103
   },
   "FIELD": {
    "homes": 938,
    "compared": 928,
-   "median_ratio": 0.968,
-   "share_high": 0.02,
-   "share_low": 0.115
+   "median_ratio": 0.964,
+   "share_high": 0.022,
+   "share_low": 0.129
   },
   "FOLWELL": {
    "homes": 1606,
    "compared": 1604,
-   "median_ratio": 0.909,
-   "share_high": 0.103,
-   "share_low": 0.214
+   "median_ratio": 0.911,
+   "share_high": 0.106,
+   "share_low": 0.224
   },
   "FULTON": {
    "homes": 2274,
    "compared": 2234,
-   "median_ratio": 1.003,
-   "share_high": 0.123,
-   "share_low": 0.033
+   "median_ratio": 1.006,
+   "share_high": 0.124,
+   "share_low": 0.034
   },
   "HALE": {
    "homes": 1197,
    "compared": 1193,
-   "median_ratio": 0.986,
-   "share_high": 0.078,
-   "share_low": 0.056
+   "median_ratio": 0.989,
+   "share_high": 0.072,
+   "share_low": 0.053
   },
   "HARRISON": {
    "homes": 412,
    "compared": 387,
-   "median_ratio": 0.906,
-   "share_high": 0.065,
-   "share_low": 0.243
+   "median_ratio": 0.903,
+   "share_high": 0.07,
+   "share_low": 0.258
   },
   "HAWTHORNE": {
    "homes": 725,
    "compared": 720,
    "median_ratio": 0.907,
-   "share_high": 0.149,
-   "share_low": 0.265
+   "share_high": 0.147,
+   "share_low": 0.267
   },
   "HIAWATHA": {
    "homes": 1648,
    "compared": 1636,
-   "median_ratio": 0.998,
-   "share_high": 0.101,
-   "share_low": 0.094
+   "median_ratio": 0.999,
+   "share_high": 0.1,
+   "share_low": 0.093
   },
   "HOLLAND": {
    "homes": 766,
    "compared": 748,
-   "median_ratio": 0.998,
+   "median_ratio": 1.0,
    "share_high": 0.102,
-   "share_low": 0.143
+   "share_low": 0.136
   },
   "HOWE": {
    "homes": 2408,
    "compared": 2398,
-   "median_ratio": 0.966,
-   "share_high": 0.053,
-   "share_low": 0.109
+   "median_ratio": 0.964,
+   "share_high": 0.052,
+   "share_low": 0.111
   },
   "JORDAN": {
    "homes": 1788,
    "compared": 1781,
-   "median_ratio": 0.907,
+   "median_ratio": 0.905,
    "share_high": 0.129,
-   "share_low": 0.253
+   "share_low": 0.254
   },
   "KEEWAYDIN": {
    "homes": 1252,
    "compared": 1245,
    "median_ratio": 0.923,
    "share_high": 0.037,
-   "share_low": 0.123
+   "share_low": 0.119
   },
   "KENNY": {
    "homes": 1517,
    "compared": 1504,
-   "median_ratio": 0.959,
-   "share_high": 0.037,
-   "share_low": 0.076
+   "median_ratio": 0.961,
+   "share_high": 0.035,
+   "share_low": 0.073
   },
   "KENWOOD": {
    "homes": 452,
    "compared": 434,
-   "median_ratio": 1.033,
+   "median_ratio": 1.028,
    "share_high": 0.247,
    "share_low": 0.078
   },
   "KING FIELD": {
    "homes": 2049,
    "compared": 2040,
-   "median_ratio": 0.949,
-   "share_high": 0.045,
-   "share_low": 0.122
+   "median_ratio": 0.95,
+   "share_high": 0.044,
+   "share_low": 0.12
   },
   "LIND-BOHANON": {
    "homes": 1656,
    "compared": 1624,
-   "median_ratio": 0.929,
-   "share_high": 0.049,
-   "share_low": 0.256
+   "median_ratio": 0.935,
+   "share_high": 0.051,
+   "share_low": 0.253
   },
   "LINDEN HILLS": {
    "homes": 2265,
    "compared": 2191,
-   "median_ratio": 0.991,
-   "share_high": 0.145,
+   "median_ratio": 0.99,
+   "share_high": 0.141,
    "share_low": 0.073
   },
   "LOGAN PARK": {
    "homes": 204,
    "compared": 201,
-   "median_ratio": 0.994,
-   "share_high": 0.164,
-   "share_low": 0.109
+   "median_ratio": 1.0,
+   "share_high": 0.174,
+   "share_low": 0.1
   },
   "LONGFELLOW": {
    "homes": 1164,
    "compared": 1157,
-   "median_ratio": 0.926,
-   "share_high": 0.009,
-   "share_low": 0.196
+   "median_ratio": 0.929,
+   "share_high": 0.008,
+   "share_low": 0.213
   },
   "LORING PARK": {
    "homes": 49,
    "compared": 42,
-   "median_ratio": 1.077,
-   "share_high": 0.048,
+   "median_ratio": 1.056,
+   "share_high": 0.024,
    "share_low": 0.0
   },
   "LOWRY HILL": {
    "homes": 561,
    "compared": 518,
-   "median_ratio": 1.006,
-   "share_high": 0.125,
-   "share_low": 0.042
+   "median_ratio": 1.013,
+   "share_high": 0.118,
+   "share_low": 0.041
   },
   "LOWRY HILL EAST": {
    "homes": 269,
    "compared": 264,
-   "median_ratio": 0.936,
-   "share_high": 0.019,
-   "share_low": 0.182
+   "median_ratio": 0.935,
+   "share_high": 0.015,
+   "share_low": 0.163
   },
   "LYNDALE": {
    "homes": 543,
    "compared": 541,
-   "median_ratio": 0.93,
+   "median_ratio": 0.926,
    "share_high": 0.007,
-   "share_low": 0.238
+   "share_low": 0.244
   },
   "LYNNHURST": {
    "homes": 1982,
    "compared": 1957,
-   "median_ratio": 1.029,
-   "share_high": 0.184,
-   "share_low": 0.026
+   "median_ratio": 1.015,
+   "share_high": 0.168,
+   "share_low": 0.022
   },
   "MARCY-HOLMES": {
    "homes": 293,
    "compared": 259,
-   "median_ratio": 0.956,
-   "share_high": 0.093,
-   "share_low": 0.201
+   "median_ratio": 0.966,
+   "share_high": 0.097,
+   "share_low": 0.174
   },
   "MARSHALL TERRACE": {
    "homes": 326,
    "compared": 323,
-   "median_ratio": 0.95,
-   "share_high": 0.062,
-   "share_low": 0.087
+   "median_ratio": 0.951,
+   "share_high": 0.059,
+   "share_low": 0.074
   },
   "MCKINLEY": {
    "homes": 908,
    "compared": 904,
-   "median_ratio": 0.903,
-   "share_high": 0.1,
-   "share_low": 0.231
+   "median_ratio": 0.905,
+   "share_high": 0.093,
+   "share_low": 0.227
   },
   "MIDTOWN PHILLIPS": {
    "homes": 401,
    "compared": 392,
-   "median_ratio": 0.955,
-   "share_high": 0.176,
-   "share_low": 0.171
+   "median_ratio": 0.956,
+   "share_high": 0.194,
+   "share_low": 0.176
   },
   "MINNEHAHA": {
    "homes": 1448,
    "compared": 1406,
-   "median_ratio": 0.953,
-   "share_high": 0.063,
-   "share_low": 0.119
+   "median_ratio": 0.955,
+   "share_high": 0.057,
+   "share_low": 0.111
   },
   "MORRIS PARK": {
    "homes": 1242,
    "compared": 1236,
-   "median_ratio": 0.986,
+   "median_ratio": 0.99,
    "share_high": 0.04,
-   "share_low": 0.121
+   "share_low": 0.11
   },
   "NEAR NORTH": {
    "homes": 769,
    "compared": 746,
-   "median_ratio": 0.938,
-   "share_high": 0.103,
-   "share_low": 0.251
+   "median_ratio": 0.933,
+   "share_high": 0.111,
+   "share_low": 0.253
   },
   "NICOLLET ISLAND - EAST BANK": {
    "homes": 12,
    "compared": 11,
-   "median_ratio": 1.875,
+   "median_ratio": 1.888,
    "share_high": 0.818,
    "share_low": 0.0
   },
   "NORTHEAST PARK": {
    "homes": 156,
    "compared": 153,
-   "median_ratio": 0.92,
-   "share_high": 0.039,
-   "share_low": 0.301
+   "median_ratio": 0.928,
+   "share_high": 0.033,
+   "share_low": 0.294
   },
   "NORTHLOOP": {
    "homes": 59,
    "compared": 50,
-   "median_ratio": 1.115,
+   "median_ratio": 1.095,
    "share_high": 0.42,
    "share_low": 0.0
   },
   "NORTHROP": {
    "homes": 1594,
    "compared": 1583,
-   "median_ratio": 0.945,
-   "share_high": 0.039,
-   "share_low": 0.09
+   "median_ratio": 0.95,
+   "share_high": 0.037,
+   "share_low": 0.085
   },
   "PAGE": {
    "homes": 659,
    "compared": 634,
-   "median_ratio": 0.976,
-   "share_high": 0.055,
-   "share_low": 0.069
+   "median_ratio": 0.984,
+   "share_high": 0.047,
+   "share_low": 0.066
   },
   "PHILLIPS WEST": {
    "homes": 106,
    "compared": 101,
-   "median_ratio": 0.73,
+   "median_ratio": 0.757,
    "share_high": 0.0,
    "share_low": 0.564
   },
   "POWDERHORN PARK": {
    "homes": 1258,
    "compared": 1254,
-   "median_ratio": 0.933,
-   "share_high": 0.056,
-   "share_low": 0.269
+   "median_ratio": 0.924,
+   "share_high": 0.057,
+   "share_low": 0.275
   },
   "PROSPECT PARK - EAST RIVER ROAD": {
    "homes": 615,
    "compared": 582,
-   "median_ratio": 0.957,
-   "share_high": 0.11,
-   "share_low": 0.11
+   "median_ratio": 0.954,
+   "share_high": 0.1,
+   "share_low": 0.105
   },
   "REGINA": {
    "homes": 847,
    "compared": 847,
    "median_ratio": 0.976,
-   "share_high": 0.028,
-   "share_low": 0.09
+   "share_high": 0.027,
+   "share_low": 0.12
   },
   "SAINT PAUL: COMO": {
    "homes": 4587,
-   "compared": 4548,
+   "compared": 4549,
    "median_ratio": 1.157,
-   "share_high": 0.385,
-   "share_low": 0.007
+   "share_high": 0.392,
+   "share_low": 0.006
   },
   "SAINT PAUL: DAYTONS BLUFF": {
    "homes": 3292,
    "compared": 3255,
-   "median_ratio": 1.071,
-   "share_high": 0.187,
-   "share_low": 0.017
+   "median_ratio": 1.084,
+   "share_high": 0.194,
+   "share_low": 0.015
   },
   "SAINT PAUL: DOWNTOWN": {
    "homes": 45,
    "compared": 38,
-   "median_ratio": 1.223,
-   "share_high": 0.632,
+   "median_ratio": 1.207,
+   "share_high": 0.658,
    "share_low": 0.0
   },
   "SAINT PAUL: GREATER EAST SIDE": {
    "homes": 6763,
    "compared": 6730,
-   "median_ratio": 1.074,
-   "share_high": 0.245,
-   "share_low": 0.01
+   "median_ratio": 1.075,
+   "share_high": 0.236,
+   "share_low": 0.009
   },
   "SAINT PAUL: HAMLINE MIDWAY": {
    "homes": 2932,
    "compared": 2902,
-   "median_ratio": 1.058,
-   "share_high": 0.186,
-   "share_low": 0.022
+   "median_ratio": 1.054,
+   "share_high": 0.171,
+   "share_low": 0.021
   },
   "SAINT PAUL: HIGHLAND": {
    "homes": 5899,
-   "compared": 5845,
-   "median_ratio": 1.155,
-   "share_high": 0.376,
-   "share_low": 0.013
+   "compared": 5846,
+   "median_ratio": 1.154,
+   "share_high": 0.382,
+   "share_low": 0.014
   },
   "SAINT PAUL: MAC GROVELAND": {
    "homes": 5732,
    "compared": 5688,
-   "median_ratio": 1.185,
+   "median_ratio": 1.178,
    "share_high": 0.462,
    "share_low": 0.008
   },
@@ -475,211 +475,211 @@
    "homes": 3880,
    "compared": 3850,
    "median_ratio": 1.096,
-   "share_high": 0.206,
+   "share_high": 0.209,
    "share_low": 0.018
   },
   "SAINT PAUL: PAYNE PHALEN": {
    "homes": 5922,
    "compared": 5841,
-   "median_ratio": 1.08,
-   "share_high": 0.152,
-   "share_low": 0.009
+   "median_ratio": 1.086,
+   "share_high": 0.155,
+   "share_low": 0.008
   },
   "SAINT PAUL: ST ANTHONY PARK": {
    "homes": 1168,
    "compared": 1116,
-   "median_ratio": 1.268,
+   "median_ratio": 1.263,
    "share_high": 0.315,
-   "share_low": 0.016
+   "share_low": 0.009
   },
   "SAINT PAUL: SUMMIT HILL": {
    "homes": 1183,
    "compared": 1147,
    "median_ratio": 1.165,
-   "share_high": 0.37,
-   "share_low": 0.024
+   "share_high": 0.355,
+   "share_low": 0.025
   },
   "SAINT PAUL: SUMMIT UNIVERSITY": {
    "homes": 2068,
    "compared": 2049,
-   "median_ratio": 1.137,
-   "share_high": 0.305,
-   "share_low": 0.042
+   "median_ratio": 1.142,
+   "share_high": 0.304,
+   "share_low": 0.039
   },
   "SAINT PAUL: SUNRAY BATTLECREEK-HIGHWOOD": {
    "homes": 4495,
    "compared": 4338,
-   "median_ratio": 1.085,
-   "share_high": 0.232,
+   "median_ratio": 1.084,
+   "share_high": 0.23,
    "share_low": 0.009
   },
   "SAINT PAUL: THOMAS DALE": {
    "homes": 2257,
    "compared": 2233,
-   "median_ratio": 1.073,
-   "share_high": 0.162,
-   "share_low": 0.022
+   "median_ratio": 1.086,
+   "share_high": 0.165,
+   "share_low": 0.017
   },
   "SAINT PAUL: UNION PARK": {
    "homes": 3253,
    "compared": 3200,
-   "median_ratio": 1.158,
-   "share_high": 0.388,
+   "median_ratio": 1.159,
+   "share_high": 0.387,
    "share_low": 0.019
   },
   "SAINT PAUL: WEST 7TH": {
    "homes": 2551,
    "compared": 2494,
-   "median_ratio": 1.079,
-   "share_high": 0.156,
-   "share_low": 0.015
+   "median_ratio": 1.085,
+   "share_high": 0.176,
+   "share_low": 0.013
   },
   "SAINT PAUL: WEST SIDE": {
    "homes": 3160,
    "compared": 3105,
-   "median_ratio": 1.088,
-   "share_high": 0.218,
+   "median_ratio": 1.095,
+   "share_high": 0.217,
    "share_low": 0.007
   },
   "SEWARD": {
    "homes": 989,
    "compared": 959,
-   "median_ratio": 0.949,
-   "share_high": 0.062,
-   "share_low": 0.127
+   "median_ratio": 0.951,
+   "share_high": 0.054,
+   "share_low": 0.13
   },
   "SHERIDAN": {
    "homes": 366,
    "compared": 359,
-   "median_ratio": 1.027,
-   "share_high": 0.134,
-   "share_low": 0.05
+   "median_ratio": 1.03,
+   "share_high": 0.125,
+   "share_low": 0.056
   },
   "SHINGLE CREEK": {
    "homes": 1063,
    "compared": 1061,
-   "median_ratio": 0.939,
-   "share_high": 0.059,
+   "median_ratio": 0.942,
+   "share_high": 0.057,
    "share_low": 0.185
   },
   "SOUTH UPTOWN": {
    "homes": 536,
    "compared": 531,
-   "median_ratio": 0.992,
-   "share_high": 0.032,
-   "share_low": 0.075
+   "median_ratio": 0.988,
+   "share_high": 0.038,
+   "share_low": 0.073
   },
   "ST ANTHONY EAST": {
    "homes": 263,
    "compared": 258,
-   "median_ratio": 0.974,
-   "share_high": 0.062,
-   "share_low": 0.066
+   "median_ratio": 0.972,
+   "share_high": 0.058,
+   "share_low": 0.07
   },
   "ST ANTHONY WEST": {
    "homes": 265,
    "compared": 265,
-   "median_ratio": 0.968,
-   "share_high": 0.147,
-   "share_low": 0.064
+   "median_ratio": 0.972,
+   "share_high": 0.155,
+   "share_low": 0.057
   },
   "STANDISH": {
    "homes": 2293,
    "compared": 2285,
-   "median_ratio": 0.962,
-   "share_high": 0.041,
-   "share_low": 0.124
+   "median_ratio": 0.965,
+   "share_high": 0.043,
+   "share_low": 0.117
   },
   "STEVEN'S SQUARE - LORING HEIGHTS": {
    "homes": 30,
    "compared": 23,
-   "median_ratio": 1.023,
+   "median_ratio": 1.06,
    "share_high": 0.043,
-   "share_low": 0.087
+   "share_low": 0.13
   },
   "SUMNER-GLENWOOD": {
    "homes": 42,
    "compared": 23,
-   "median_ratio": 1.017,
-   "share_high": 0.087,
+   "median_ratio": 1.023,
+   "share_high": 0.043,
    "share_low": 0.0
   },
   "TANGLETOWN": {
    "homes": 1264,
    "compared": 1255,
-   "median_ratio": 0.97,
-   "share_high": 0.1,
-   "share_low": 0.086
+   "median_ratio": 0.956,
+   "share_high": 0.087,
+   "share_low": 0.066
   },
   "VENTURA VILLAGE": {
    "homes": 156,
    "compared": 147,
-   "median_ratio": 0.938,
-   "share_high": 0.048,
+   "median_ratio": 0.93,
+   "share_high": 0.041,
    "share_low": 0.259
   },
   "VICTORY": {
    "homes": 1849,
    "compared": 1842,
    "median_ratio": 0.945,
-   "share_high": 0.069,
-   "share_low": 0.137
+   "share_high": 0.072,
+   "share_low": 0.134
   },
   "WAITE PARK": {
    "homes": 2252,
    "compared": 2241,
-   "median_ratio": 0.96,
-   "share_high": 0.034,
-   "share_low": 0.114
+   "median_ratio": 0.962,
+   "share_high": 0.029,
+   "share_low": 0.115
   },
   "WEBBER-CAMDEN": {
    "homes": 1433,
    "compared": 1426,
-   "median_ratio": 0.942,
-   "share_high": 0.093,
-   "share_low": 0.217
+   "median_ratio": 0.944,
+   "share_high": 0.095,
+   "share_low": 0.222
   },
   "WENONAH": {
    "homes": 1344,
    "compared": 1335,
-   "median_ratio": 0.963,
-   "share_high": 0.029,
-   "share_low": 0.121
+   "median_ratio": 0.966,
+   "share_high": 0.028,
+   "share_low": 0.112
   },
   "WEST MAKA SKA": {
    "homes": 42,
    "compared": 35,
-   "median_ratio": 1.288,
-   "share_high": 0.543,
+   "median_ratio": 1.285,
+   "share_high": 0.514,
    "share_low": 0.0
   },
   "WHITTIER": {
    "homes": 344,
    "compared": 332,
-   "median_ratio": 0.958,
-   "share_high": 0.033,
-   "share_low": 0.169
+   "median_ratio": 0.961,
+   "share_high": 0.03,
+   "share_low": 0.184
   },
   "WILLARD-HAY": {
    "homes": 2215,
    "compared": 2207,
-   "median_ratio": 0.953,
-   "share_high": 0.156,
-   "share_low": 0.163
+   "median_ratio": 0.956,
+   "share_high": 0.157,
+   "share_low": 0.162
   },
   "WINDOM": {
    "homes": 1031,
    "compared": 1021,
-   "median_ratio": 0.979,
-   "share_high": 0.025,
-   "share_low": 0.096
+   "median_ratio": 0.985,
+   "share_high": 0.023,
+   "share_low": 0.085
   },
   "WINDOM PARK": {
    "homes": 1157,
    "compared": 1148,
-   "median_ratio": 0.961,
-   "share_high": 0.051,
-   "share_low": 0.123
+   "median_ratio": 0.963,
+   "share_high": 0.043,
+   "share_low": 0.124
   }
  }
 }

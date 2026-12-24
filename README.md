@@ -23,8 +23,8 @@ Trained only on data before each year's January 2 valuation date, then scored on
 
 | Assessment year | Sales tested | Model's typical error | City's typical error | In the 90% range | In the 50% range |
 |---|---|---|---|---|---|
-| 2025 | 2,013 | 8.6% | 13.6% | 90.3% | 49.6% |
-| 2026 | 2,085 | 8.4% | 11.8% | 91.0% | 50.5% |
+| 2025 | 2,013 | 8.6% | 13.6% | 89.8% | 49.0% |
+| 2026 | 2,085 | 8.4% | 11.8% | 90.4% | 52.1% |
 
 ## Run it
 
@@ -36,6 +36,8 @@ python fetch_hennepin.py            # Hennepin parcels and latest sales (houses,
 python fetch_minneapolis.py         # Minneapolis assessment years (latest + prior)
 python fetch_ramsey.py              # Saint Paul assessment years from Ramsey County
 python fetch_ramsey_sales.py        # Ramsey current parcel sales and condo unit numbers
+python fetch_ramsey_attrib.py       # Ramsey building attributes (style, exterior, basement, garage, ...)
+python fetch_stpaul_permits.py      # Saint Paul building permits
 python fetch_sale_history.py        # MetroGIS annual snapshots (Hennepin + Ramsey)
 python fetch_permits.py
 python fetch_condition.py           # inspections and rental licenses (Minneapolis)
@@ -52,6 +54,8 @@ python -m http.server -d ../site 8000
 | [Hennepin County GIS – County Parcels](https://gis-hennepin.opendata.arcgis.com/datasets/7975aabf6e1e42998a40a4b085ffefdf_1) | Latest sales, sale type, unit numbers, addresses (furnished "as is", no warranty) |
 | [Ramsey County Assessor Parcel Data](https://opendata.ramseycountymn.gov/Housing-Property-and-Development/Assessor-Parcel-Data/4fwy-py9e) | Saint Paul building characteristics, assessed values, prior sales |
 | [Ramsey County GIS – Parcel Points](https://maps.co.ramsey.mn.us/arcgis/rest/services/OpenData/OpenData/FeatureServer/11) | Saint Paul latest sales and condo unit numbers |
+| [Ramsey County GIS – Attributed Parcel Data](https://maps.co.ramsey.mn.us/arcgis/rest/services/ParcelData/AttributedData/MapServer/4) | Saint Paul building attributes (style, exterior wall, basement, garage, rooms, effective year built) |
+| [St Paul Open Information – Building Permits](https://information-stpaul.hub.arcgis.com/datasets/stpaul::-building-permits-dataset) | Saint Paul permit history (major work, fees) |
 | [MetroGIS Regional Parcel Dataset](https://metrogis.org/how-do-i-get/parcel-data/) | Earlier sales (Hennepin and Ramsey) |
 | [Minneapolis open data](https://opendata.minneapolismn.gov/): CCS Permits, CaseInspections, Active Rental Licenses | Renovation and condition signals |
 | [Cook County Assessor's Office open-source model](https://github.com/ccao-data/model-res-avm) | Approach for the price index, nearby-sales features and boosted trees |
@@ -64,7 +68,7 @@ python -m http.server -d ../site 8000
 - **Model:** scikit-learn's `HistGradientBoostingRegressor`, 600 iterations, on log price with the monthly price index removed ([pipeline/model.py](pipeline/model.py)). The published estimate averages five models (different seeds, tree sizes and feature subsampling), each fit with **absolute-error (median) loss**: a renovated or distressed sale sharing a leaf with ordinary homes can't drag the estimate, and median percentage error is what the backtest reports.
 - **Ranges:** quantile-loss models plus split-conformal calibration (CQR, above); the point estimate and the bands are separate fits.
 - **Index:** monthly hedonic index — residual medians from a model that can't see time, smoothed over three months, then projected with trend and seasonality.
-- **Coverage:** each city and property type (`house`, `duplex`, `condo`) has its own model and comparable-sales pool. Minneapolis houses include fee-simple townhomes; condos include co-ops. Saint Paul is missing Minneapolis-only permit/inspection/rental features (left as neutral defaults) and its public sale records have no deed-type field.
+- **Coverage:** each city and property type (`house`, `duplex`, `condo`) has its own model and comparable-sales pool. Minneapolis houses include fee-simple townhomes; condos include co-ops. Saint Paul uses Ramsey building attributes and city permits, but lacks Minneapolis inspection/rental features (left as neutral defaults) and deed-type sale codes. Point models use per-segment column subsampling and stronger leaf regularization for the smaller segments.
 - **Libraries:** pandas and scikit-learn; plain JavaScript in the browser.
 
 **Similar tools:** [Redfin Estimate](https://www.redfin.com/redfin-estimate) and [Hennepin County's property search](https://www.hennepin.us/en/residents/property/property-information-search) (the official value this compares against). Those give a single number; this puts that number next to nearby sales and shows both errors on a backtest.

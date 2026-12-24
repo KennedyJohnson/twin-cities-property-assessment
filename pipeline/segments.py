@@ -184,7 +184,11 @@ def _load_minneapolis(ptype, asmt_year):
         m["_search"] = m["_search"].fillna(m.HOUSE_NO.astype("Int64").astype(str) + " " + m.ADRSTR.astype(str))
         m["key"] = m["_search"]
         m = m[~m.key.duplicated(keep=False)]
-        idx = _match_minneapolis_units(m, h, h_units_all)
+        idx = pd.Series(np.asarray(_match_minneapolis_units(m, h, h_units_all)), index=m.index)
+        # A county PID matched by two city units is ambiguous (e.g. N/S street directions): drop both.
+        matched_pid = h["PID"].to_numpy()[idx.clip(lower=0).to_numpy()]
+        dup = pd.Series(matched_pid, index=m.index).where(idx.ge(0)).duplicated(keep=False) & idx.ge(0)
+        idx = idx.mask(dup, -1)
         m = _attach(m, h, idx, county_cols)
         m["matched"] = pd.Series(np.asarray(idx), index=m.index).ge(0)
         raw_u = h["CONDO_NO"].astype("string").str.strip()
@@ -225,6 +229,17 @@ def _load_ramsey(ptype, asmt_year):
     sales["pin_num"] = _digits(sales.ParcelID)
     s = sales[["pin_num", "UnitNumber", "LastSaleDate", "SalePrice"]]
     r = r.merge(s, on="pin_num", how="left")
+    att_path = DATA / "ramsey_attrib.csv.gz"
+    if att_path.exists():
+        att = pd.read_csv(att_path, low_memory=False)
+        att["pin_num"] = _digits(att.ParcelID)
+        att = att.drop_duplicates("pin_num").set_index("pin_num")
+        cols = ["HomeStyleDescription", "ExteriorWallDescription", "HeatType", "TopologyDescription",
+                "UtilityDescription", "BasementYN", "GarageYN", "GarageSquareFeet", "RoomTotal", "FamilyRoom",
+                "EffectiveYearBuilt", "LivingAreaSquareFeet", "Stories", "BedRoom",
+                "YearBuilt", "ParcelFrontage"]
+        att = att[[c for c in cols if c in att]].rename(columns={c: f"_att_{c}" for c in cols if c in att})
+        r = r.merge(att, left_on="pin_num", right_index=True, how="left")
     # Street address and ZIP from Ramsey's address fields.
     street = r.street_address_1.astype("string").str.upper().str.split().str.join(" ").str.strip()
     zc = r.street_address_2.astype("string").str.extract(r"\b(\d{5})(?:-\d{4})?\b")[0]
@@ -264,6 +279,23 @@ def _load_ramsey(ptype, asmt_year):
     for c in ("BASEMENTAREA", "STORIES", "GARAGESTALLS", "FIREPLACES", "ZONING",
               "CONSTRUCTIONTYPE", "EXTERIORWALL", "PRIMARYHEATING", "ROOF"):
         out[c] = np.nan
+    if "_att_HomeStyleDescription" in r:
+        out["HOME_STYLE"] = r["_att_HomeStyleDescription"].astype("string").str.strip()
+        out["EXT_WALL_SP"] = r["_att_ExteriorWallDescription"].astype("string").str.strip()
+        out["HEAT_TYPE"] = r["_att_HeatType"].astype("string").str.strip()
+        out["TOPOLOGY"] = r["_att_TopologyDescription"].astype("string").str.strip()
+        out["UTILITY"] = r["_att_UtilityDescription"].astype("string").str.strip()
+        out["HAS_BASEMENT"] = r["_att_BasementYN"].astype("string").str.strip().eq("Y").astype(float)
+        out["HAS_GARAGE"] = r["_att_GarageYN"].astype("string").str.strip().eq("Y").astype(float)
+        out["GARAGE_SQFT"] = pd.to_numeric(r["_att_GarageSquareFeet"], errors="coerce")
+        out["ROOMS"] = pd.to_numeric(r["_att_RoomTotal"], errors="coerce")
+        out["FAMILY_ROOM"] = pd.to_numeric(r["_att_FamilyRoom"], errors="coerce")
+        out["EFFECTIVE_YEAR"] = pd.to_numeric(r["_att_EffectiveYearBuilt"], errors="coerce")
+        out["PARCEL_FRONTAGE"] = pd.to_numeric(r["_att_ParcelFrontage"], errors="coerce")
+        out["STORIES"] = out["STORIES"].fillna(pd.to_numeric(r["_att_Stories"], errors="coerce"))
+        out["ABOVEGROUNDAREA"] = out["ABOVEGROUNDAREA"].fillna(pd.to_numeric(r["_att_LivingAreaSquareFeet"], errors="coerce"))
+        out["TOTALBEDROOMS"] = out["TOTALBEDROOMS"].fillna(pd.to_numeric(r["_att_BedRoom"], errors="coerce"))
+        out["YEARBUILT"] = out["YEARBUILT"].fillna(pd.to_numeric(r["_att_YearBuilt"], errors="coerce"))
     # Ramsey's current parcel layer carries the latest sale; fall back to the annual file.
     sale_date = r.LastSaleDate.where(r.LastSaleDate.notna(), pd.to_datetime(r.latest_sale_date, errors="coerce"))
     sale_price = pd.to_numeric(r.SalePrice, errors="coerce")
