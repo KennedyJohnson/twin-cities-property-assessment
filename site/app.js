@@ -315,12 +315,13 @@
       el("text", { x: L, y: H - 6 }, s2, "← cheaper homes");
       el("text", { x: W - R, y: H - 6, "text-anchor": "end" }, s2, "more expensive homes →");
       $("decile").replaceChildren(s2);
-      const mae = (a) => a.reduce((t, g) => t + Math.abs(g.median_ratio - 1), 0) / a.length;
-      const gap = d.length >= 6 ? mae(d.slice(-3)) - mae(d.slice(0, 3)) : 0;
-      $("fair-note").innerHTML = Math.abs(gap) > 0.03
-        ? (gap > 0
-          ? `<p class="fair-note"><b>Cheaper homes tend to be valued closer to their sale price than expensive homes.</b> In this group, the cheapest three tiers are off by about ${Math.round(mae(d.slice(0, 3)) * 100)}% versus ${Math.round(mae(d.slice(-3)) * 100)}% for the most expensive three. That means owners of cheaper homes can pay a bit more tax relative to what their home is worth. This pattern is common across the U.S.</p>`
-          : `<p class="fair-note"><b>Cheaper homes tend to be valued further from their sale price than expensive homes.</b> In this group, the cheapest three tiers are off by about ${Math.round(mae(d.slice(0, 3)) * 100)}% versus ${Math.round(mae(d.slice(-3)) * 100)}% for the most expensive three. That can mean owners of cheaper homes pay more tax relative to what their home is worth.</p>`)
+      const avg = (a) => a.reduce((t, g) => t + g.median_ratio, 0) / a.length;
+      const gap = d.length >= 6 ? avg(d.slice(0, 3)) - avg(d.slice(-3)) : 0;
+      const cheapPct = Math.round(avg(d.slice(0, 3)) * 100), expPct = Math.round(avg(d.slice(-3)) * 100);
+      $("fair-note").innerHTML = gap > 0.03
+        ? `<p class="fair-note"><b>Cheaper homes tend to be valued higher relative to their sale price than expensive homes.</b> In this group, the city's values for the cheapest three tiers averaged about ${cheapPct}% of sale price versus ${expPct}% for the most expensive three. That means owners of cheaper homes can pay more tax relative to what their home is worth.</p>`
+        : gap < -0.03
+        ? `<p class="fair-note"><b>Cheaper homes tend to be valued lower relative to their sale price than expensive homes.</b> In this group, the city's values for the cheapest three tiers averaged about ${cheapPct}% of sale price versus ${expPct}% for the most expensive three. That means owners of cheaper homes may pay less tax relative to what their home is worth.</p>`
         : "";
 
       const bt = seg.backtest || {};
