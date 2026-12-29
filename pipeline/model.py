@@ -347,7 +347,8 @@ def fit_interval_model(train, value_date, params=None):
     # The point estimate is a conditional median (absolute loss). With ~15k sales and 31 leaves, a
     # renovated or distressed sale shares a leaf with ordinary homes; the median ignores those tails,
     # and median error is what the backtest reports.
-    mids = [_hgb(seed, loss="absolute_error", **kw).fit(Xa, ya_adj)
+    seg = params or {}
+    mids = [_hgb(seed, loss="absolute_error", **(kw | seg)).fit(Xa, ya_adj)
             for seed, kw in enumerate(POINT_MODELS)]
     return dict(mids=mids, ranges=ranges, idx=idx_a, pool=train, value_date=value_date)
 
